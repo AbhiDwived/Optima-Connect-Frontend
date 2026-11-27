@@ -78,11 +78,11 @@ export default function HeroCategorySidebar({
                 <span className="flex-1 truncate font-medium">{main.name}</span>
                 <ChevronRight className="w-4 h-4 text-gray-300 group-hover/main:text-[#C24500]" />
               </Link>
-              <div className="hidden group-hover/main:block absolute left-full top-0 ml-1 w-[min(640px,55vw)] h-full bg-white border border-gray-200 rounded-xl shadow-lg p-4 overflow-y-auto">
+              <div className="hidden group-hover/main:block absolute left-full top-0 ml-1 w-80 h-full bg-white border border-gray-200 rounded-xl shadow-lg p-4 overflow-y-auto">
                 <Link href={`/category/${main.slug}`} prefetch={false} className="block text-base font-bold text-[#0B3366] hover:text-[#C24500] mb-3">
                   {main.name} →
                 </Link>
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
+                <ul className="flex flex-col gap-0.5">
                   {main.children.map((sub) => (
                     <li key={sub._id}>
                       <Link
