@@ -7,6 +7,7 @@
 
 export const REDIRECT_MAP: Record<string, string> = {
   // Categories merged / removed / renamed in the 2026-11-27 category restructure (v1 + v2)
+  "/category/other-power-tools": "/category/power-tools",
   "/category/depth-micrometer": "/category/micrometers",
   "/category/digital-indicator": "/category/dial-indicators",
   "/category/soldering-elements": "/category/soldering-spares",
