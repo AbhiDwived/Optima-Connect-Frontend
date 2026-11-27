@@ -1,64 +1,70 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import CategoryImage from "./CategoryImage";
 import { getOptimizedImageUrl } from "@/lib/utils/imageUrlHelper";
 import type { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 
-interface FlyoutProduct {
+interface MenuProduct {
   _id: string;
   name: string;
   urlSlug?: string;
   price?: number;
   finalPrice?: number;
   isPriceOnRequest?: boolean;
-  productImages?: string[];
+  image?: string;
 }
+type MenuData = Record<string, MenuProduct[]>;
 
-const PRODUCTS_PER_SUB = 8;
-const cache = new Map<string, FlyoutProduct[]>();
+// One request per main category, shared across the page and kept for the visit.
+const menuCache = new Map<string, Promise<MenuData>>();
+function loadMenu(mainSlug: string): Promise<MenuData> {
+  let p = menuCache.get(mainSlug);
+  if (!p) {
+    p = fetch(`${process.env.NEXT_PUBLIC_API_URL}/product/menu/${mainSlug}`)
+      .then((r) => r.json())
+      .then((j) => (j?.data && typeof j.data === "object" ? (j.data as MenuData) : {}))
+      .catch(() => {
+        menuCache.delete(mainSlug);
+        return {} as MenuData;
+      });
+    menuCache.set(mainSlug, p);
+  }
+  return p;
+}
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
 /**
- * Sub-category list for one main category (single column). Hovering a sub-category
- * opens a third column with its top products (highest price first).
+ * Sub-categories of one main category (single column). Hovering a sub-category opens a
+ * third column with ALL of its products, highest price first. Data for the whole main
+ * category loads when the visitor hovers the main category, so sub-category hovers are instant.
  */
 export default function SubCategoryFlyout({ main }: { main: CategoryTreeNode }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [data, setData] = useState<MenuData | null>(null);
   const [active, setActive] = useState<string | null>(null);
-  const [products, setProducts] = useState<FlyoutProduct[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const latest = useRef<string | null>(null);
 
-  const show = async (slug: string) => {
-    setActive(slug);
-    latest.current = slug;
-    const hit = cache.get(slug);
-    if (hit) {
-      setProducts(hit);
-      return;
-    }
-    setProducts(null);
-    setLoading(true);
-    try {
-      const api = process.env.NEXT_PUBLIC_API_URL;
-      const res = await fetch(`${api}/product/category/${slug}?compact=true&page=1&limit=${PRODUCTS_PER_SUB}&sort=price_desc`);
-      const json = await res.json();
-      const list: FlyoutProduct[] = Array.isArray(json?.data) ? json.data : [];
-      cache.set(slug, list);
-      if (latest.current === slug) setProducts(list);
-    } catch {
-      if (latest.current === slug) setProducts([]);
-    } finally {
-      if (latest.current === slug) setLoading(false);
-    }
-  };
+  useEffect(() => {
+    const li = rootRef.current?.parentElement;
+    if (!li) return;
+    const prefetch = () => {
+      loadMenu(main.slug).then(setData);
+    };
+    li.addEventListener("mouseenter", prefetch);
+    return () => li.removeEventListener("mouseenter", prefetch);
+  }, [main.slug]);
 
   const activeSub = main.children.find((c) => c.slug === active);
+  const products = active && data ? data[active] || [] : null;
 
   return (
-    <div className="hidden group-hover/main:flex absolute left-full top-0 pl-1 h-full z-30" onMouseLeave={() => setActive(null)}>
+    <div
+      ref={rootRef}
+      className="hidden group-hover/main:flex absolute left-full top-0 pl-1 h-full z-30"
+      onMouseLeave={() => setActive(null)}
+    >
       {/* Column 2: sub-categories */}
       <div className="w-72 h-full bg-white border border-gray-200 rounded-xl shadow-lg p-3 flex flex-col">
         <Link href={`/category/${main.slug}`} prefetch={false} className="block text-base font-bold text-[#0B3366] hover:text-[#C24500] mb-2 px-2">
@@ -66,7 +72,7 @@ export default function SubCategoryFlyout({ main }: { main: CategoryTreeNode }) 
         </Link>
         <ul className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-0.5">
           {main.children.map((sub) => (
-            <li key={sub._id} onMouseEnter={() => show(sub.slug)}>
+            <li key={sub._id} onMouseEnter={() => setActive(sub.slug)}>
               <Link
                 href={`/category/${sub.slug}`}
                 prefetch={false}
@@ -85,17 +91,17 @@ export default function SubCategoryFlyout({ main }: { main: CategoryTreeNode }) 
         </ul>
       </div>
 
-      {/* Column 3: products of the hovered sub-category */}
+      {/* Column 3: all products of the hovered sub-category */}
       {activeSub && (
         <div className="w-80 h-full ml-1 bg-white border border-gray-200 rounded-xl shadow-lg p-3 flex flex-col">
           <Link href={`/category/${activeSub.slug}`} prefetch={false} className="block text-sm font-bold text-[#0B3366] hover:text-[#C24500] mb-2 px-2 truncate">
-            {activeSub.name} → View all{activeSub.productCount ? ` ${activeSub.productCount}` : ""}
+            {activeSub.name}
+            {products ? ` (${products.length})` : ""} → View page
           </Link>
           <ul className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-0.5">
-            {loading && !products && <li className="px-2 py-3 text-sm text-gray-400">Loading…</li>}
+            {!products && <li className="px-2 py-3 text-sm text-gray-400">Loading…</li>}
             {products?.length === 0 && <li className="px-2 py-3 text-sm text-gray-400">No products yet.</li>}
             {products?.map((p) => {
-              const img = p.productImages?.[0];
               const price = p.finalPrice || p.price || 0;
               return (
                 <li key={p._id}>
@@ -106,9 +112,10 @@ export default function SubCategoryFlyout({ main }: { main: CategoryTreeNode }) 
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={img ? getOptimizedImageUrl(img, "400") || img : "/placeholder-category.svg"}
+                      src={p.image ? getOptimizedImageUrl(p.image, "400") || p.image : "/placeholder-category.svg"}
                       alt=""
                       loading="lazy"
+                      decoding="async"
                       className="w-10 h-10 shrink-0 object-contain rounded border border-gray-100 bg-white"
                     />
                     <span className="flex-1 min-w-0">
