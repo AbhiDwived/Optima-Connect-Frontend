@@ -1,0 +1,1002 @@
+[
+  {
+    "name": "Home",
+    "url": "http://localhost:3005/",
+    "rawHtmlKB": "1125.0",
+    "gzipHtmlKB": "105.3",
+    "jsFiles": 24,
+    "jsTransferKB": "0.0",
+    "dom": 2921,
+    "hiddenDom": 274,
+    "hiddenDomPct": "9.4%",
+    "apiCallsCount": 0,
+    "apiCalls": [],
+    "smallTouchTargets": 354,
+    "cls": "0.000",
+    "shifts": [],
+    "smallDetails": [
+      {
+        "tag": "A",
+        "text": "Become a Seller",
+        "width": 105,
+        "height": 18,
+        "className": "text-xs text-gray-600 hover:text-gray-900 whitespa"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "width": 32,
+        "height": 25,
+        "className": "text-gray-400 hover:text-gray-600 rounded w-11 h-1"
+      },
+      {
+        "tag": "A",
+        "text": "Home",
+        "width": 63,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Products",
+        "width": 80,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Shops",
+        "width": 63,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Become a Seller",
+        "width": 129,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Blog",
+        "width": 359,
+        "height": 36,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Customer Service",
+        "width": 170,
+        "height": 33,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Contact Us",
+        "width": 72,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "FAQs",
+        "width": 37,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Shipping Policy",
+        "width": 103,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Return & Refund Policy",
+        "width": 322,
+        "height": 36,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Seller Guide",
+        "width": 80,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Why Become a Seller?",
+        "width": 147,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "width": 153,
+        "height": 21,
+        "className": "pl-11 pr-8 py-2 h-10 w-full rounded-full bg-white "
+      }
+    ],
+    "hiddenDetails": [
+      {
+        "tag": "HEAD",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "META",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "META",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      }
+    ]
+  },
+  {
+    "name": "Category",
+    "url": "http://localhost:3005/category/multimeter",
+    "rawHtmlKB": "377.6",
+    "gzipHtmlKB": "42.2",
+    "jsFiles": 24,
+    "jsTransferKB": "0.0",
+    "dom": 1058,
+    "hiddenDom": 141,
+    "hiddenDomPct": "13.3%",
+    "apiCallsCount": 0,
+    "apiCalls": [],
+    "smallTouchTargets": 115,
+    "cls": "0.000",
+    "shifts": [],
+    "smallDetails": [
+      {
+        "tag": "A",
+        "text": "Become a Seller",
+        "width": 105,
+        "height": 18,
+        "className": "text-xs text-gray-600 hover:text-gray-900 whitespa"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "width": 32,
+        "height": 25,
+        "className": "text-gray-400 hover:text-gray-600 rounded w-11 h-1"
+      },
+      {
+        "tag": "A",
+        "text": "Home",
+        "width": 63,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Products",
+        "width": 80,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Shops",
+        "width": 63,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Become a Seller",
+        "width": 129,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Blog",
+        "width": 359,
+        "height": 36,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Customer Service",
+        "width": 170,
+        "height": 33,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Contact Us",
+        "width": 72,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "FAQs",
+        "width": 37,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Shipping Policy",
+        "width": 103,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Return & Refund Policy",
+        "width": 322,
+        "height": 36,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Seller Guide",
+        "width": 80,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Why Become a Seller?",
+        "width": 147,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "width": 153,
+        "height": 21,
+        "className": "pl-11 pr-8 py-2 h-10 w-full rounded-full bg-white "
+      }
+    ],
+    "hiddenDetails": [
+      {
+        "tag": "HEAD",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "META",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "META",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      }
+    ]
+  },
+  {
+    "name": "Brand",
+    "url": "http://localhost:3005/brand/polymak",
+    "rawHtmlKB": "470.2",
+    "gzipHtmlKB": "50.7",
+    "jsFiles": 24,
+    "jsTransferKB": "0.0",
+    "dom": 1389,
+    "hiddenDom": 143,
+    "hiddenDomPct": "10.3%",
+    "apiCallsCount": 0,
+    "apiCalls": [],
+    "smallTouchTargets": 160,
+    "cls": "0.000",
+    "shifts": [],
+    "smallDetails": [
+      {
+        "tag": "A",
+        "text": "Become a Seller",
+        "width": 105,
+        "height": 18,
+        "className": "text-xs text-gray-600 hover:text-gray-900 whitespa"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "width": 32,
+        "height": 25,
+        "className": "text-gray-400 hover:text-gray-600 rounded w-11 h-1"
+      },
+      {
+        "tag": "A",
+        "text": "Home",
+        "width": 63,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Products",
+        "width": 80,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Shops",
+        "width": 63,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Become a Seller",
+        "width": 129,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Blog",
+        "width": 359,
+        "height": 36,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Customer Service",
+        "width": 170,
+        "height": 33,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Contact Us",
+        "width": 72,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "FAQs",
+        "width": 37,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Shipping Policy",
+        "width": 103,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Return & Refund Policy",
+        "width": 322,
+        "height": 36,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Seller Guide",
+        "width": 80,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Why Become a Seller?",
+        "width": 147,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "width": 153,
+        "height": 21,
+        "className": "pl-11 pr-8 py-2 h-10 w-full rounded-full bg-white "
+      }
+    ],
+    "hiddenDetails": [
+      {
+        "tag": "HEAD",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "META",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "META",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      }
+    ]
+  },
+  {
+    "name": "Product",
+    "url": "http://localhost:3005/product/ingersoll-rand-adg20kmx-air-angle-die-grinder",
+    "rawHtmlKB": "190.9",
+    "gzipHtmlKB": "31.6",
+    "jsFiles": 34,
+    "jsTransferKB": "0.0",
+    "dom": 749,
+    "hiddenDom": 126,
+    "hiddenDomPct": "16.8%",
+    "apiCallsCount": 0,
+    "apiCalls": [],
+    "smallTouchTargets": 89,
+    "cls": "0.000",
+    "shifts": [],
+    "smallDetails": [
+      {
+        "tag": "A",
+        "text": "Become a Seller",
+        "width": 105,
+        "height": 18,
+        "className": "text-xs text-gray-600 hover:text-gray-900 whitespa"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "width": 32,
+        "height": 25,
+        "className": "text-gray-400 hover:text-gray-600 rounded w-11 h-1"
+      },
+      {
+        "tag": "A",
+        "text": "Home",
+        "width": 63,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Products",
+        "width": 80,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Shops",
+        "width": 63,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Become a Seller",
+        "width": 129,
+        "height": 18,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Blog",
+        "width": 359,
+        "height": 36,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Customer Service",
+        "width": 170,
+        "height": 33,
+        "className": "relative flex items-center gap-1.5 text-white text"
+      },
+      {
+        "tag": "A",
+        "text": "Contact Us",
+        "width": 72,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "FAQs",
+        "width": 37,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Shipping Policy",
+        "width": 103,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Return & Refund Policy",
+        "width": 322,
+        "height": 36,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Seller Guide",
+        "width": 80,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "A",
+        "text": "Why Become a Seller?",
+        "width": 147,
+        "height": 18,
+        "className": "block px-3 py-2 text-sm text-gray-700 hover:text-["
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "width": 153,
+        "height": 21,
+        "className": "pl-11 pr-8 py-2 h-10 w-full rounded-full bg-white "
+      }
+    ],
+    "hiddenDetails": [
+      {
+        "tag": "HEAD",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "META",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "META",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "LINK",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      },
+      {
+        "tag": "SCRIPT",
+        "className": "",
+        "id": ""
+      }
+    ]
+  }
+]

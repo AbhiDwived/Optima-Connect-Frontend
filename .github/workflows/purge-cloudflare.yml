@@ -1,0 +1,21 @@
+name: Purge Cloudflare cache
+
+# Run after a deploy is live. Trigger it manually, or from the deploy tool with
+#   POST https://api.github.com/repos/<owner>/<repo>/dispatches  {"event_type":"deploy-finished"}
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deploy-finished]
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/purge-cloudflare-cache.mjs
+        env:
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}

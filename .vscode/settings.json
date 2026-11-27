@@ -1,0 +1,19 @@
+{
+  "cSpell.words": [
+    "bkash",
+    "chartjs",
+    "Optima Connect",
+    "আপডেট",
+    "এখানে",
+    "কমেন্ট",
+    "করছি",
+    "কিনা",
+    "দরকার",
+    "নতুন",
+    "স্টেট",
+    "হচ্ছে"
+  ],
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore"
+}

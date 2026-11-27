@@ -1,0 +1,6 @@
+{
+  "base": "http://localhost:3005",
+  "urls": [
+    "/"
+  ]
+}

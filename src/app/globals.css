@@ -1,0 +1,448 @@
+@config "../../tailwind.storefront.config.ts";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body {
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 100vh;
+}
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 450px;
+}
+:root {
+  color-scheme: light;
+  --navbar-height: 52px;
+  --fixed-header-height: var(--navbar-height);
+  --primary-gradient: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  --secondary-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --accent-gradient: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  --shadow-light: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 25px 50px rgba(0, 0, 0, 0.25);
+  --border-radius: 20px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --navbar-height: 64px;
+  }
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+}
+::selection {
+  background: rgba(249, 115, 22, 0.3);
+  color: #1f2937;
+}
+::-moz-selection {
+  background: rgba(249, 115, 22, 0.3);
+  color: #1f2937;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.focus-visible:focus {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* Explicit dimensions for images to eliminate layout shifts (CLS) */
+img {
+  max-width: 100%;
+}
+img[loading="lazy"]:not([width]):not([height]) {
+  aspect-ratio: 1 / 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.btn-primary {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+  box-shadow: 0 12px 30px rgba(249, 115, 22, 0.5);
+  transform: translateY(-3px) scale(1.05);
+}
+.btn-primary:active {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+}
+.btn-secondary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+  transform: translateY(-3px) scale(1.05);
+}
+.btn-secondary:active {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.5);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.thin-scrollbar {
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+  border: none;
+  box-shadow: none;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #1f2937;
+}
+.footer-heading {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: white !important;
+  background-clip: unset !important;
+  color: white !important;
+}
+.navbar-header {
+  height: var(--navbar-height);
+}
+.navbar-logo-body {
+  --logo-panel-h: var(--navbar-height);
+  --logo-cap-r: calc(var(--logo-panel-h) / 2);
+  --logo-orange-ring: 4px;
+  --logo-cap-offset: 2px;
+  --logo-cap-gap: 2px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--logo-panel-h);
+  padding: 0
+    calc(var(--logo-cap-offset) + var(--logo-cap-r) + var(--logo-cap-gap))
+    0
+    8px;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+.navbar-logo-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: calc(var(--logo-cap-offset) + var(--logo-cap-r) - 1px);
+  height: 100%;
+  background-color: #ffffff;
+  z-index: 1;
+}
+.navbar-logo-body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: var(--logo-cap-offset);
+  width: var(--logo-cap-r);
+  height: var(--logo-panel-h);
+  background-color: #ffffff;
+  border-radius: 0 var(--logo-cap-r) var(--logo-cap-r) 0;
+  z-index: 2;
+}
+.navbar-logo-image {
+  position: relative;
+  z-index: 3;
+  height: 1.75rem;
+  width: auto;
+  aspect-ratio: 440 / 128;
+}
+.navbar-logo-arc {
+  position: absolute;
+  top: 0;
+  right: calc(var(--logo-cap-offset) - var(--logo-orange-ring));
+  width: calc(var(--logo-cap-r) + var(--logo-orange-ring));
+  height: var(--logo-panel-h);
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+  display: block;
+}
+.main-with-navbar {
+  padding-top: var(--fixed-header-height);
+}
+@media (min-width: 640px) {
+  .navbar-logo-body {
+    --logo-orange-ring: 5px;
+    --logo-cap-gap: 3px;
+    padding-left: 16px;
+  }
+  .navbar-logo-image {
+    height: 2.5rem;
+  }
+}
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 420px;
+}
+.shiny-text {
+  color: #fefdfdac;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 40%,
+    rgb(255, 255, 255) 50%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  display: inline-block;
+  animation: shine 5s linear infinite;
+}
+@keyframes shine {
+  0% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+.shiny-text.disabled {
+  animation: none;
+}
+
+/* Dynamic & Rich Content Internal Links (Top Content, Bottom Content, FAQs, Description) */
+.dynamic-rich-text a,
+#category-lcp-summary a,
+.category-faq-answer a,
+.category-seo-description a,
+.category-page-content a,
+.brand-faq-answer a,
+.brand-seo-description a,
+.brand-page-content a {
+  color: #9a3412 !important;
+  text-decoration: underline !important;
+  font-weight: 500 !important;
+}
+
+.dynamic-rich-text a:hover,
+#category-lcp-summary a:hover,
+.category-faq-answer a:hover,
+.category-seo-description a:hover,
+.category-page-content a:hover,
+.brand-faq-answer a:hover,
+.brand-seo-description a:hover,
+.brand-page-content a:hover {
+  color: #7c2d12 !important;
+  text-decoration: underline !important;
+}
+
+.dynamic-rich-text a span,
+#category-lcp-summary a span,
+.category-faq-answer a span,
+.category-seo-description a span,
+.category-page-content a span,
+.brand-faq-answer a span,
+.brand-seo-description a span,
+.brand-page-content a span {
+  color: inherit !important;
+}
+
+/* Dynamic Rich Text Typography Styling (Headings, Paragraphs, Lists, Tables) */
+.dynamic-rich-text h2 {
+  font-size: 1.125rem !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0.625rem !important;
+  line-height: 1.4 !important;
+}
+
+.dynamic-rich-text h3 {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #1f2937 !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 0.5rem !important;
+  line-height: 1.4 !important;
+}
+
+.dynamic-rich-text h4 {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+  margin-top: 1rem !important;
+  margin-bottom: 0.375rem !important;
+}
+
+.dynamic-rich-text h2 span,
+.dynamic-rich-text h3 span,
+.dynamic-rich-text h4 span {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+}
+
+.dynamic-rich-text p {
+  margin-bottom: 0.75rem !important;
+  line-height: 1.625 !important;
+  color: #374151 !important;
+}
+
+.dynamic-rich-text ul {
+  list-style-type: disc !important;
+  margin-left: 1.25rem !important;
+  margin-bottom: 0.875rem !important;
+  padding-left: 0.5rem !important;
+}
+
+.dynamic-rich-text ol {
+  list-style-type: decimal !important;
+  margin-left: 1.25rem !important;
+  margin-bottom: 0.875rem !important;
+  padding-left: 0.5rem !important;
+}
+
+.dynamic-rich-text li {
+  margin-bottom: 0.375rem !important;
+  line-height: 1.5 !important;
+  color: #374151 !important;
+}
+
+.dynamic-rich-text strong,
+.dynamic-rich-text b {
+  font-weight: 600 !important;
+  color: #111827 !important;
+}
+
+.dynamic-rich-text table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin-top: 1rem !important;
+  margin-bottom: 1.25rem !important;
+  font-size: 0.8125rem !important;
+}
+
+.dynamic-rich-text th,
+.dynamic-rich-text td,
+.category-page-content th,
+.category-page-content td {
+  border: 1px solid #e5e7eb !important;
+  padding: 0.5rem 0.75rem !important;
+  text-align: left !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+.dynamic-rich-text th,
+.dynamic-rich-text table tr:first-child td,
+.category-page-content th,
+.category-page-content table tr:first-child td {
+  background-color: #f9fafb !important;
+  background: #f9fafb !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+}
+
+/* Product-card class bundles. The same long utility lists were repeated on every card (and again in the
+   RSC payload), so they are defined once here. Each bundle is the exact utility list that used to be inlined. */
+@layer components {
+  .ig-card-hoverbar {
+    @apply hidden lg:flex pointer-events-none absolute bottom-0 left-0 right-0 z-30 items-stretch translate-y-full overflow-hidden shadow-md transition-transform duration-300 ease-in-out group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:pointer-events-auto group-focus-within:translate-y-0;
+  }
+  .ig-card-inquiry-btn {
+    @apply flex-1 bg-orange-700 hover:bg-orange-800 text-white text-center min-h-[44px] py-2.5 sm:py-3.5 px-2 flex items-center justify-center text-xs sm:text-sm font-medium transition-colors cursor-pointer;
+  }
+  .ig-card-wa-btn {
+    @apply bg-[#25D366] hover:bg-[#1EBE5D] text-white px-3.5 sm:px-4 min-w-[48px] min-h-[44px] flex items-center justify-center transition-colors border-l border-white/20 cursor-pointer;
+  }
+  .ig-wish-btn {
+    @apply w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200 transition-colors cursor-pointer text-gray-500 hover:text-red-500 hover:border-red-300; /* `shadow-xs` was dropped: it is not a Tailwind v3 class, so it never produced any CSS */
+  }
+  .ig-card-link {
+    @apply flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F85606] rounded-b-lg flex flex-col justify-between;
+  }
+  .ig-card-stock {
+    @apply text-xs font-semibold group-hover:opacity-0 transition-opacity duration-300;
+  }
+  .ig-card-badge {
+    @apply bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded shadow-sm select-none;
+  }
+  .ig-popular-link {
+    @apply block w-full truncate whitespace-nowrap flex items-center py-0.5 px-0.5 text-xs sm:text-[13px] font-medium text-gray-700 hover:text-orange-700 hover:underline transition-colors;
+  }
+}

@@ -1,0 +1,18 @@
+# Nixpacks configuration for high-speed Next.js build on Dokploy
+[phases.setup]
+nixPkgs = ["nodejs_22", "npm-10_x"]
+
+[phases.install]
+cmds = ["npm ci"]
+cacheDirectories = ["/root/.npm"]
+
+[phases.build]
+cmds = [
+  "npm run build",
+  "cp -r public .next/standalone/public",
+  "mkdir -p .next/standalone/.next && cp -r .next/static .next/standalone/.next/static"
+]
+cacheDirectories = [".next/cache"]
+
+[start]
+cmd = "NODE_ENV=production node .next/standalone/server.js"

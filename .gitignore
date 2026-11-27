@@ -1,0 +1,54 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Temporary FUSE files
+.fuse_hidden*
+
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# uploads
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# self-hosted TinyMCE assets (restored via postinstall from node_modules/tinymce)
+/public/tinymce
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+
+.env
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# perf audit output
+/scripts/perf-results
+
+# Claude agent worktrees & temp data
+.claude/

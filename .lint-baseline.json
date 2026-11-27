@@ -1,0 +1,52 @@
+{
+  "description": "DEV-P1-03 lint baseline — saved 2026-08-27. These are the maximum allowed counts for each rule. CI fails if any count exceeds its baseline.",
+  "savedAt": "2026-08-26",
+  "totalErrors": 680,
+  "totalWarnings": 582,
+  "rules": {
+    "@typescript-eslint/no-explicit-any": {
+      "errors": 630,
+      "warnings": 0
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "errors": 0,
+      "warnings": 492
+    },
+    "@next/next/no-img-element": {
+      "errors": 0,
+      "warnings": 27
+    },
+    "react-hooks/exhaustive-deps": {
+      "errors": 0,
+      "warnings": 63
+    },
+    "react/no-unescaped-entities": {
+      "errors": 50,
+      "warnings": 0
+    },
+    "@typescript-eslint/no-namespace": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "prefer-const": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "@typescript-eslint/no-empty-object-type": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "@next/next/no-html-link-for-pages": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "jsx-a11y/alt-text": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "react-hooks/rules-of-hooks": {
+      "errors": 0,
+      "warnings": 0
+    }
+  }
+}

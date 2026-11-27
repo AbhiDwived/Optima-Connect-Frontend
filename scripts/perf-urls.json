@@ -1,0 +1,18 @@
+{
+  "base": "http://localhost:3000",
+  "urls": [
+    "/",
+    "/products",
+    "/category",
+    "/stores",
+    "/blog",
+    "/about",
+    "/product",
+
+    "/product/flap-disc-fd7-fb",
+    "/product/6a187207bd5dc0bffec944cf",
+    "/category/abrasives",
+    "/stores/optima-connect-pvt-ltd",
+    "/blog/the-future-of-industrial-procurement-in-india-how-digital-b2b-marketplaces-are-transforming-business"
+  ]
+}

@@ -1,0 +1,1802 @@
+[
+  {
+    "_id": "static_01",
+    "userId": {
+      "_id": "u01",
+      "name": "Rajesh Kumar"
+    },
+    "userName": "Rajesh Kumar",
+    "rating": 5,
+    "comment": "Excellent product! Works perfectly for my workshop. Very durable and reliable. Highly recommended for professionals.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-05T08:30:00.000Z",
+    "updatedAt": "2026-01-05T08:30:00.000Z",
+    "timestamp": "2026-01-05T08:30:00.000Z"
+  },
+  {
+    "_id": "static_02",
+    "userId": {
+      "_id": "u02",
+      "name": "Priya Sharma"
+    },
+    "userName": "Priya Sharma",
+    "rating": 4,
+    "comment": "Good quality product. Delivery was fast and packaging was secure. Will buy again.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-12T10:00:00.000Z",
+    "updatedAt": "2026-01-12T10:00:00.000Z",
+    "timestamp": "2026-01-12T10:00:00.000Z"
+  },
+  {
+    "_id": "static_03",
+    "userId": {
+      "_id": "u03",
+      "name": "Amit Patel"
+    },
+    "userName": "Amit Patel",
+    "rating": 4.5,
+    "comment": "Very satisfied with the purchase. Product matches the description exactly. Great value for money.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-18T12:15:00.000Z",
+    "updatedAt": "2026-01-18T12:15:00.000Z",
+    "timestamp": "2026-01-18T12:15:00.000Z"
+  },
+  {
+    "_id": "static_04",
+    "userId": {
+      "_id": "u04",
+      "name": "Sunita Verma"
+    },
+    "userName": "Sunita Verma",
+    "rating": 5,
+    "comment": "Outstanding quality! I use this daily in my business and it has never let me down. Top-notch product.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-25T09:45:00.000Z",
+    "updatedAt": "2026-01-25T09:45:00.000Z",
+    "timestamp": "2026-01-25T09:45:00.000Z"
+  },
+  {
+    "_id": "static_05",
+    "userId": {
+      "_id": "u05",
+      "name": "Vikram Singh"
+    },
+    "userName": "Vikram Singh",
+    "rating": 4,
+    "comment": "Decent product for the price. Does the job but could be improved in terms of finish. Overall okay.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-03T14:20:00.000Z",
+    "updatedAt": "2026-02-03T14:20:00.000Z",
+    "timestamp": "2026-02-03T14:20:00.000Z"
+  },
+  {
+    "_id": "static_06",
+    "userId": {
+      "_id": "u06",
+      "name": "Meena Iyer"
+    },
+    "userName": "Meena Iyer",
+    "rating": 4,
+    "comment": "Bought this for my factory. Works as expected. The build quality is solid and it handles heavy use well.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-10T11:00:00.000Z",
+    "updatedAt": "2026-02-10T11:00:00.000Z",
+    "timestamp": "2026-02-10T11:00:00.000Z"
+  },
+  {
+    "_id": "static_07",
+    "userId": {
+      "_id": "u07",
+      "name": "Suresh Nair"
+    },
+    "userName": "Suresh Nair",
+    "rating": 5,
+    "comment": "Best purchase I have made this year. Exactly what I needed for my electrical work. Fast shipping too!",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-17T16:30:00.000Z",
+    "updatedAt": "2026-02-17T16:30:00.000Z",
+    "timestamp": "2026-02-17T16:30:00.000Z"
+  },
+  {
+    "_id": "static_08",
+    "userId": {
+      "_id": "u08",
+      "name": "Kavita Reddy"
+    },
+    "userName": "Kavita Reddy",
+    "rating": 4,
+    "comment": "Good product. Sturdy and well-made. I have been using it for a month now and no issues at all.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-22T08:00:00.000Z",
+    "updatedAt": "2026-02-22T08:00:00.000Z",
+    "timestamp": "2026-02-22T08:00:00.000Z"
+  },
+  {
+    "_id": "static_09",
+    "userId": {
+      "_id": "u09",
+      "name": "Deepak Joshi"
+    },
+    "userName": "Deepak Joshi",
+    "rating": 3.8,
+    "comment": "Average product. Works fine but the quality could be better. Acceptable for the price point.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-02T13:45:00.000Z",
+    "updatedAt": "2026-03-02T13:45:00.000Z",
+    "timestamp": "2026-03-02T13:45:00.000Z"
+  },
+  {
+    "_id": "static_10",
+    "userId": {
+      "_id": "u10",
+      "name": "Anita Desai"
+    },
+    "userName": "Anita Desai",
+    "rating": 5,
+    "comment": "Superb quality! Highly durable and performs exactly as described. Will definitely order more.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-07-19T10:30:00.000Z",
+    "updatedAt": "2026-07-19T10:30:00.000Z",
+    "timestamp": "2026-07-19T10:30:00.000Z"
+  },
+  {
+    "_id": "static_11",
+    "userId": {
+      "_id": "u11",
+      "name": "Ravi Shankar"
+    },
+    "userName": "Ravi Shankar",
+    "rating": 4,
+    "comment": "Very good product. Used it in my workshop and it performed well. Packaging was also good.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-15T09:15:00.000Z",
+    "updatedAt": "2026-06-15T09:15:00.000Z",
+    "timestamp": "2026-06-15T09:15:00.000Z"
+  },
+  {
+    "_id": "static_12",
+    "userId": {
+      "_id": "u12",
+      "name": "Pooja Mehta"
+    },
+    "userName": "Pooja Mehta",
+    "rating": 4.5,
+    "comment": "Really impressed with the quality. Looks premium and works great. Delivery was on time.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-07-04T15:00:00.000Z",
+    "updatedAt": "2026-07-04T15:00:00.000Z",
+    "timestamp": "2026-07-04T15:00:00.000Z"
+  },
+  {
+    "_id": "static_13",
+    "userId": {
+      "_id": "u13",
+      "name": "Manoj Tiwari"
+    },
+    "userName": "Manoj Tiwari",
+    "rating": 5,
+    "comment": "Excellent! This is exactly what I was looking for. Great build quality and very easy to use.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-03T11:30:00.000Z",
+    "updatedAt": "2026-05-03T11:30:00.000Z",
+    "timestamp": "2026-05-03T11:30:00.000Z"
+  },
+  {
+    "_id": "static_14",
+    "userId": {
+      "_id": "u14",
+      "name": "Geeta Pillai"
+    },
+    "userName": "Geeta Pillai",
+    "rating": 4,
+    "comment": "Satisfied with the purchase. Product quality is good and it arrived well-packed. Recommended.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-18T14:00:00.000Z",
+    "updatedAt": "2026-05-18T14:00:00.000Z",
+    "timestamp": "2026-05-18T14:00:00.000Z"
+  },
+  {
+    "_id": "static_15",
+    "userId": {
+      "_id": "u15",
+      "name": "Harish Chandra"
+    },
+    "userName": "Harish Chandra",
+    "rating": 4.2,
+    "comment": "Product is okay. Serves the purpose but I expected slightly better finishing. Delivery was prompt.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-02T09:00:00.000Z",
+    "updatedAt": "2026-06-02T09:00:00.000Z",
+    "timestamp": "2026-06-02T09:00:00.000Z"
+  },
+  {
+    "_id": "static_16",
+    "userId": {
+      "_id": "u16",
+      "name": "Arjun Mehta"
+    },
+    "userName": "Arjun Mehta",
+    "rating": 5,
+    "comment": "Great product for industrial use. Sturdy build and works flawlessly every time.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-03T08:15:00.000Z",
+    "updatedAt": "2025-09-03T08:15:00.000Z",
+    "timestamp": "2025-09-03T08:15:00.000Z"
+  },
+  {
+    "_id": "static_17",
+    "userId": {
+      "_id": "u17",
+      "name": "Ajay Sabharwal"
+    },
+    "userName": "Ajay Sabharwal",
+    "rating": 5,
+    "comment": "Bahut badiya product hai, factory mein roz use karta hoon. Quality top class hai.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-06T09:40:00.000Z",
+    "updatedAt": "2025-09-06T09:40:00.000Z",
+    "timestamp": "2025-09-06T09:40:00.000Z"
+  },
+  {
+    "_id": "static_18",
+    "userId": {
+      "_id": "u18",
+      "name": "Falguni Shah"
+    },
+    "userName": "Falguni Shah",
+    "rating": 4.5,
+    "comment": "Nyc product 👍",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-10T10:05:00.000Z",
+    "updatedAt": "2025-09-10T10:05:00.000Z",
+    "timestamp": "2025-09-10T10:05:00.000Z"
+  },
+  {
+    "_id": "static_19",
+    "userId": {
+      "_id": "u19",
+      "name": "Usha Rao"
+    },
+    "userName": "Usha Rao",
+    "rating": 5,
+    "comment": "Amazing prduct, very durable and relaible.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-12T11:30:00.000Z",
+    "updatedAt": "2025-09-12T11:30:00.000Z",
+    "timestamp": "2025-09-12T11:30:00.000Z"
+  },
+  {
+    "_id": "static_20",
+    "userId": {
+      "_id": "u20",
+      "name": "Sandeep Gupta"
+    },
+    "userName": "Sandeep Gupta",
+    "rating": 4.5,
+    "comment": "Impressed with the finish and quality. Definitely worth the investment for my shop.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-15T12:50:00.000Z",
+    "updatedAt": "2025-09-15T12:50:00.000Z",
+    "timestamp": "2025-09-15T12:50:00.000Z"
+  },
+  {
+    "_id": "static_21",
+    "userId": {
+      "_id": "u21",
+      "name": "Girish Bajwa"
+    },
+    "userName": "Girish Bajwa",
+    "rating": 4,
+    "comment": "Product accha hai lekin delivery thodi late hui thi. Overall satisfied hoon.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-19T14:20:00.000Z",
+    "updatedAt": "2025-09-19T14:20:00.000Z",
+    "timestamp": "2025-09-19T14:20:00.000Z"
+  },
+  {
+    "_id": "static_22",
+    "userId": {
+      "_id": "u22",
+      "name": "Simran Kaur"
+    },
+    "userName": "Simran Kaur",
+    "rating": 4,
+    "comment": "gud qlty, wrth it",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-21T16:10:00.000Z",
+    "updatedAt": "2025-09-21T16:10:00.000Z",
+    "timestamp": "2025-09-21T16:10:00.000Z"
+  },
+  {
+    "_id": "static_23",
+    "userId": {
+      "_id": "u23",
+      "name": "Archana Deshpande"
+    },
+    "userName": "Archana Deshpande",
+    "rating": 4.5,
+    "comment": "Recieved on time, qality is superb for the price.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-24T18:45:00.000Z",
+    "updatedAt": "2025-09-24T18:45:00.000Z",
+    "timestamp": "2025-09-24T18:45:00.000Z"
+  },
+  {
+    "_id": "static_24",
+    "userId": {
+      "_id": "u24",
+      "name": "Karthik Krishnan"
+    },
+    "userName": "Karthik Krishnan",
+    "rating": 5,
+    "comment": "This tool has made my daily work so much easier. Solid construction throughout.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-28T20:00:00.000Z",
+    "updatedAt": "2025-09-28T20:00:00.000Z",
+    "timestamp": "2025-09-28T20:00:00.000Z"
+  },
+  {
+    "_id": "static_25",
+    "userId": {
+      "_id": "u25",
+      "name": "Satish Grewal"
+    },
+    "userName": "Satish Grewal",
+    "rating": 5,
+    "comment": "Ekdum mast quality, paise vasool hai. Dobara zaroor mangaunga.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-09-30T21:15:00.000Z",
+    "updatedAt": "2025-09-30T21:15:00.000Z",
+    "timestamp": "2025-09-30T21:15:00.000Z"
+  },
+  {
+    "_id": "static_26",
+    "userId": {
+      "_id": "u26",
+      "name": "Radha Subramaniam"
+    },
+    "userName": "Radha Subramaniam",
+    "rating": 5,
+    "comment": "osm!! recmnd to all",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-03T08:15:00.000Z",
+    "updatedAt": "2025-10-03T08:15:00.000Z",
+    "timestamp": "2025-10-03T08:15:00.000Z"
+  },
+  {
+    "_id": "static_27",
+    "userId": {
+      "_id": "u27",
+      "name": "Navjot Bedi"
+    },
+    "userName": "Navjot Bedi",
+    "rating": 4.5,
+    "comment": "Excelent product for the price, highly recomended.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-07T09:40:00.000Z",
+    "updatedAt": "2025-10-07T09:40:00.000Z",
+    "timestamp": "2025-10-07T09:40:00.000Z"
+  },
+  {
+    "_id": "static_28",
+    "userId": {
+      "_id": "u28",
+      "name": "Rohit Bansal"
+    },
+    "userName": "Rohit Bansal",
+    "rating": 4.5,
+    "comment": "Ordered for our factory floor and it has held up really well under heavy use.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-09T10:05:00.000Z",
+    "updatedAt": "2025-10-09T10:05:00.000Z",
+    "timestamp": "2025-10-09T10:05:00.000Z"
+  },
+  {
+    "_id": "static_29",
+    "userId": {
+      "_id": "u29",
+      "name": "Mukesh Sidhu"
+    },
+    "userName": "Mukesh Sidhu",
+    "rating": 4,
+    "comment": "Sahi hai bhai, kaam ka product hai. Rate bhi thik laga.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-12T11:30:00.000Z",
+    "updatedAt": "2025-10-12T11:30:00.000Z",
+    "timestamp": "2025-10-12T11:30:00.000Z"
+  },
+  {
+    "_id": "static_30",
+    "userId": {
+      "_id": "u30",
+      "name": "Swati Kulkarni"
+    },
+    "userName": "Swati Kulkarni",
+    "rating": 4,
+    "comment": "value for money",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-16T12:50:00.000Z",
+    "updatedAt": "2025-10-16T12:50:00.000Z",
+    "timestamp": "2025-10-16T12:50:00.000Z"
+  },
+  {
+    "_id": "static_31",
+    "userId": {
+      "_id": "u31",
+      "name": "Harleen Chadha"
+    },
+    "userName": "Harleen Chadha",
+    "rating": 4.5,
+    "comment": "Very usefull for daily work, no complaint's at all.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-18T14:20:00.000Z",
+    "updatedAt": "2025-10-18T14:20:00.000Z",
+    "timestamp": "2025-10-18T14:20:00.000Z"
+  },
+  {
+    "_id": "static_32",
+    "userId": {
+      "_id": "u32",
+      "name": "Vishal Chauhan"
+    },
+    "userName": "Vishal Chauhan",
+    "rating": 4.5,
+    "comment": "Reliable product, does exactly what it promises. Packaging was also very secure.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-21T16:10:00.000Z",
+    "updatedAt": "2025-10-21T16:10:00.000Z",
+    "timestamp": "2025-10-21T16:10:00.000Z"
+  },
+  {
+    "_id": "static_33",
+    "userId": {
+      "_id": "u33",
+      "name": "Anand Brar"
+    },
+    "userName": "Anand Brar",
+    "rating": 4.5,
+    "comment": "Achha laga, packaging bhi tight thi, koi damage nahi hua.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-25T18:45:00.000Z",
+    "updatedAt": "2025-10-25T18:45:00.000Z",
+    "timestamp": "2025-10-25T18:45:00.000Z"
+  },
+  {
+    "_id": "static_34",
+    "userId": {
+      "_id": "u34",
+      "name": "Nisha Malhotra"
+    },
+    "userName": "Nisha Malhotra",
+    "rating": 4,
+    "comment": "as usual gud",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-27T20:00:00.000Z",
+    "updatedAt": "2025-10-27T20:00:00.000Z",
+    "timestamp": "2025-10-27T20:00:00.000Z"
+  },
+  {
+    "_id": "static_35",
+    "userId": {
+      "_id": "u35",
+      "name": "Fatima Sheikh"
+    },
+    "userName": "Fatima Sheikh",
+    "rating": 3.8,
+    "comment": "Good produt but paking could be better honestly.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-10-30T21:15:00.000Z",
+    "updatedAt": "2025-10-30T21:15:00.000Z",
+    "timestamp": "2025-10-30T21:15:00.000Z"
+  },
+  {
+    "_id": "static_36",
+    "userId": {
+      "_id": "u36",
+      "name": "Naveen Rao"
+    },
+    "userName": "Naveen Rao",
+    "rating": 4.5,
+    "comment": "The build quality is impressive for this price range. Would recommend to others.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-03T08:15:00.000Z",
+    "updatedAt": "2025-11-03T08:15:00.000Z",
+    "timestamp": "2025-11-03T08:15:00.000Z"
+  },
+  {
+    "_id": "static_37",
+    "userId": {
+      "_id": "u37",
+      "name": "Vivek Gill"
+    },
+    "userName": "Vivek Gill",
+    "rating": 4,
+    "comment": "Thoda mehenga laga par quality dekh ke sahi laga, chalega.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-05T09:40:00.000Z",
+    "updatedAt": "2025-11-05T09:40:00.000Z",
+    "timestamp": "2025-11-05T09:40:00.000Z"
+  },
+  {
+    "_id": "static_38",
+    "userId": {
+      "_id": "u38",
+      "name": "Kalpana Nair"
+    },
+    "userName": "Kalpana Nair",
+    "rating": 4,
+    "comment": "packaging tight, product ok ok",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-08T10:05:00.000Z",
+    "updatedAt": "2025-11-08T10:05:00.000Z",
+    "timestamp": "2025-11-08T10:05:00.000Z"
+  },
+  {
+    "_id": "static_39",
+    "userId": {
+      "_id": "u39",
+      "name": "Ayesha Siddiqui"
+    },
+    "userName": "Ayesha Siddiqui",
+    "rating": 4,
+    "comment": "Servies was quick, prduct is as discribed on site.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-12T11:30:00.000Z",
+    "updatedAt": "2025-11-12T11:30:00.000Z",
+    "timestamp": "2025-11-12T11:30:00.000Z"
+  },
+  {
+    "_id": "static_40",
+    "userId": {
+      "_id": "u40",
+      "name": "Gurpreet Singh"
+    },
+    "userName": "Gurpreet Singh",
+    "rating": 5,
+    "comment": "Perfect fit for my requirements. Customer support was also helpful during the order.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-14T12:50:00.000Z",
+    "updatedAt": "2025-11-14T12:50:00.000Z",
+    "timestamp": "2025-11-14T12:50:00.000Z"
+  },
+  {
+    "_id": "static_41",
+    "userId": {
+      "_id": "u41",
+      "name": "Karan Sandhu"
+    },
+    "userName": "Karan Sandhu",
+    "rating": 5,
+    "comment": "Mast hai boss, ekdum original jaisa lagta hai, sabko recommend karunga.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-17T14:20:00.000Z",
+    "updatedAt": "2025-11-17T14:20:00.000Z",
+    "timestamp": "2025-11-17T14:20:00.000Z"
+  },
+  {
+    "_id": "static_42",
+    "userId": {
+      "_id": "u42",
+      "name": "Payal Doshi"
+    },
+    "userName": "Payal Doshi",
+    "rating": 5,
+    "comment": "10/10 wud buy again",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-21T16:10:00.000Z",
+    "updatedAt": "2025-11-21T16:10:00.000Z",
+    "timestamp": "2025-11-21T16:10:00.000Z"
+  },
+  {
+    "_id": "static_43",
+    "userId": {
+      "_id": "u43",
+      "name": "Ruksana Begum"
+    },
+    "userName": "Ruksana Begum",
+    "rating": 5,
+    "comment": "Awsome qualty, wil definately buy agian.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-23T18:45:00.000Z",
+    "updatedAt": "2025-11-23T18:45:00.000Z",
+    "timestamp": "2025-11-23T18:45:00.000Z"
+  },
+  {
+    "_id": "static_44",
+    "userId": {
+      "_id": "u44",
+      "name": "Bhavesh Solanki"
+    },
+    "userName": "Bhavesh Solanki",
+    "rating": 5,
+    "comment": "Using this in my garage for months now, no issues at all. Great durability.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-26T20:00:00.000Z",
+    "updatedAt": "2025-11-26T20:00:00.000Z",
+    "timestamp": "2025-11-26T20:00:00.000Z"
+  },
+  {
+    "_id": "static_45",
+    "userId": {
+      "_id": "u45",
+      "name": "Nikhil Ahluwalia"
+    },
+    "userName": "Nikhil Ahluwalia",
+    "rating": 4,
+    "comment": "Product to sahi hai bas delivery mein thoda delay ho gaya.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-11-30T21:15:00.000Z",
+    "updatedAt": "2025-11-30T21:15:00.000Z",
+    "timestamp": "2025-11-30T21:15:00.000Z"
+  },
+  {
+    "_id": "static_46",
+    "userId": {
+      "_id": "u46",
+      "name": "Sudha Menon"
+    },
+    "userName": "Sudha Menon",
+    "rating": 4.5,
+    "comment": "solid built, no cmplaints",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-02T08:15:00.000Z",
+    "updatedAt": "2025-12-02T08:15:00.000Z",
+    "timestamp": "2025-12-02T08:15:00.000Z"
+  },
+  {
+    "_id": "static_47",
+    "userId": {
+      "_id": "u47",
+      "name": "Shalini Menon"
+    },
+    "userName": "Shalini Menon",
+    "rating": 4.5,
+    "comment": "Delievry was fast, product is geniune and works well.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-05T09:40:00.000Z",
+    "updatedAt": "2025-12-05T09:40:00.000Z",
+    "timestamp": "2025-12-05T09:40:00.000Z"
+  },
+  {
+    "_id": "static_48",
+    "userId": {
+      "_id": "u48",
+      "name": "Tarun Kapoor"
+    },
+    "userName": "Tarun Kapoor",
+    "rating": 4.5,
+    "comment": "Solid product, exactly as shown in the pictures. Delivery was quick as well.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-09T10:05:00.000Z",
+    "updatedAt": "2025-12-09T10:05:00.000Z",
+    "timestamp": "2025-12-09T10:05:00.000Z"
+  },
+  {
+    "_id": "static_49",
+    "userId": {
+      "_id": "u49",
+      "name": "Rahul Bose"
+    },
+    "userName": "Rahul Bose",
+    "rating": 5,
+    "comment": "Bahut hi badhiya, meri dukaan ke liye perfect hai ye.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-11T11:30:00.000Z",
+    "updatedAt": "2025-12-11T11:30:00.000Z",
+    "timestamp": "2025-12-11T11:30:00.000Z"
+  },
+  {
+    "_id": "static_50",
+    "userId": {
+      "_id": "u50",
+      "name": "Ritu Chopra"
+    },
+    "userName": "Ritu Chopra",
+    "rating": 4,
+    "comment": "avg product tbh",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-14T12:50:00.000Z",
+    "updatedAt": "2025-12-14T12:50:00.000Z",
+    "timestamp": "2025-12-14T12:50:00.000Z"
+  },
+  {
+    "_id": "static_51",
+    "userId": {
+      "_id": "u51",
+      "name": "Kiran Bhalla"
+    },
+    "userName": "Kiran Bhalla",
+    "rating": 5,
+    "comment": "Realy happy with this purchse, works perfect for my shop.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-18T14:20:00.000Z",
+    "updatedAt": "2025-12-18T14:20:00.000Z",
+    "timestamp": "2025-12-18T14:20:00.000Z"
+  },
+  {
+    "_id": "static_52",
+    "userId": {
+      "_id": "u52",
+      "name": "Venkatesh Naidu"
+    },
+    "userName": "Venkatesh Naidu",
+    "rating": 4,
+    "comment": "Good value for money. The material feels premium and sturdy.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-20T16:10:00.000Z",
+    "updatedAt": "2025-12-20T16:10:00.000Z",
+    "timestamp": "2025-12-20T16:10:00.000Z"
+  },
+  {
+    "_id": "static_53",
+    "userId": {
+      "_id": "u53",
+      "name": "Gaurav Sen"
+    },
+    "userName": "Gaurav Sen",
+    "rating": 4,
+    "comment": "Quality achi hai but price thoda jyada hai mere hisab se.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-23T18:45:00.000Z",
+    "updatedAt": "2025-12-23T18:45:00.000Z",
+    "timestamp": "2025-12-23T18:45:00.000Z"
+  },
+  {
+    "_id": "static_54",
+    "userId": {
+      "_id": "u54",
+      "name": "Vandana Bhatt"
+    },
+    "userName": "Vandana Bhatt",
+    "rating": 3.8,
+    "comment": "not bad, cn be better",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-27T20:00:00.000Z",
+    "updatedAt": "2025-12-27T20:00:00.000Z",
+    "timestamp": "2025-12-27T20:00:00.000Z"
+  },
+  {
+    "_id": "static_55",
+    "userId": {
+      "_id": "u55",
+      "name": "Bhavna Shah"
+    },
+    "userName": "Bhavna Shah",
+    "rating": 4.5,
+    "comment": "This is a grate product, buit very sturdy and nice.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2025-12-29T21:15:00.000Z",
+    "updatedAt": "2025-12-29T21:15:00.000Z",
+    "timestamp": "2025-12-29T21:15:00.000Z"
+  },
+  {
+    "_id": "static_56",
+    "userId": {
+      "_id": "u56",
+      "name": "Manish Agarwal"
+    },
+    "userName": "Manish Agarwal",
+    "rating": 4.5,
+    "comment": "Works great for commercial use. My team is happy with the performance.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-01T08:15:00.000Z",
+    "updatedAt": "2026-01-01T08:15:00.000Z",
+    "timestamp": "2026-01-01T08:15:00.000Z"
+  },
+  {
+    "_id": "static_57",
+    "userId": {
+      "_id": "u57",
+      "name": "Sunil Ghosh"
+    },
+    "userName": "Sunil Ghosh",
+    "rating": 4.5,
+    "comment": "Kaam badhiya kar raha hai, workshop mein daily use ho raha hai.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-05T09:40:00.000Z",
+    "updatedAt": "2026-01-05T09:40:00.000Z",
+    "timestamp": "2026-01-05T09:40:00.000Z"
+  },
+  {
+    "_id": "static_58",
+    "userId": {
+      "_id": "u58",
+      "name": "Snehal Deshmukh"
+    },
+    "userName": "Snehal Deshmukh",
+    "rating": 4.5,
+    "comment": "gr8 product fast delvry",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-07T10:05:00.000Z",
+    "updatedAt": "2026-01-07T10:05:00.000Z",
+    "timestamp": "2026-01-07T10:05:00.000Z"
+  },
+  {
+    "_id": "static_59",
+    "userId": {
+      "_id": "u59",
+      "name": "Deepesh Nagar"
+    },
+    "userName": "Deepesh Nagar",
+    "rating": 4,
+    "comment": "Very good produkt, using it in my bussiness daily.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-10T11:30:00.000Z",
+    "updatedAt": "2026-01-10T11:30:00.000Z",
+    "timestamp": "2026-01-10T11:30:00.000Z"
+  },
+  {
+    "_id": "static_60",
+    "userId": {
+      "_id": "u60",
+      "name": "Jignesh Parekh"
+    },
+    "userName": "Jignesh Parekh",
+    "rating": 5,
+    "comment": "This exceeded my expectations. Very well made and functions smoothly.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-14T12:50:00.000Z",
+    "updatedAt": "2026-01-14T12:50:00.000Z",
+    "timestamp": "2026-01-14T12:50:00.000Z"
+  },
+  {
+    "_id": "static_61",
+    "userId": {
+      "_id": "u61",
+      "name": "Ketan Das"
+    },
+    "userName": "Ketan Das",
+    "rating": 4.5,
+    "comment": "Ekdum sahi product mila, jaisa order kiya waisa hi aaya.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-16T14:20:00.000Z",
+    "updatedAt": "2026-01-16T14:20:00.000Z",
+    "timestamp": "2026-01-16T14:20:00.000Z"
+  },
+  {
+    "_id": "static_62",
+    "userId": {
+      "_id": "u62",
+      "name": "Preeti Sood"
+    },
+    "userName": "Preeti Sood",
+    "rating": 4,
+    "comment": "worth the price 👌",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-19T16:10:00.000Z",
+    "updatedAt": "2026-01-19T16:10:00.000Z",
+    "timestamp": "2026-01-19T16:10:00.000Z"
+  },
+  {
+    "_id": "static_63",
+    "userId": {
+      "_id": "u63",
+      "name": "Ravindra Patil"
+    },
+    "userName": "Ravindra Patil",
+    "rating": 4.2,
+    "comment": "Recieved damaged pacakge but product inside was fine.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-23T18:45:00.000Z",
+    "updatedAt": "2026-01-23T18:45:00.000Z",
+    "timestamp": "2026-01-23T18:45:00.000Z"
+  },
+  {
+    "_id": "static_64",
+    "userId": {
+      "_id": "u64",
+      "name": "Balaji Chettiar"
+    },
+    "userName": "Balaji Chettiar",
+    "rating": 4.5,
+    "comment": "Bought this for my electrical work, performs consistently without any issues.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-25T20:00:00.000Z",
+    "updatedAt": "2026-01-25T20:00:00.000Z",
+    "timestamp": "2026-01-25T20:00:00.000Z"
+  },
+  {
+    "_id": "static_65",
+    "userId": {
+      "_id": "u65",
+      "name": "Chetan Mukherjee"
+    },
+    "userName": "Chetan Mukherjee",
+    "rating": 5,
+    "comment": "Bhai maza aa gaya use karke, bilkul solid banaya hai isko.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-01-28T21:15:00.000Z",
+    "updatedAt": "2026-01-28T21:15:00.000Z",
+    "timestamp": "2026-01-28T21:15:00.000Z"
+  },
+  {
+    "_id": "static_66",
+    "userId": {
+      "_id": "u66",
+      "name": "Komal Trivedi"
+    },
+    "userName": "Komal Trivedi",
+    "rating": 4,
+    "comment": "decent one, thnx",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-01T08:15:00.000Z",
+    "updatedAt": "2026-02-01T08:15:00.000Z",
+    "timestamp": "2026-02-01T08:15:00.000Z"
+  },
+  {
+    "_id": "static_67",
+    "userId": {
+      "_id": "u67",
+      "name": "Om Prakash"
+    },
+    "userName": "Om Prakash",
+    "rating": 5,
+    "comment": "Best qaulity i have seen in this price rnage.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-03T09:40:00.000Z",
+    "updatedAt": "2026-02-03T09:40:00.000Z",
+    "timestamp": "2026-02-03T09:40:00.000Z"
+  },
+  {
+    "_id": "static_68",
+    "userId": {
+      "_id": "u68",
+      "name": "Kunal Sethi"
+    },
+    "userName": "Kunal Sethi",
+    "rating": 4.5,
+    "comment": "Highly functional and well designed. Easy to install and use right away.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-06T10:05:00.000Z",
+    "updatedAt": "2026-02-06T10:05:00.000Z",
+    "timestamp": "2026-02-06T10:05:00.000Z"
+  },
+  {
+    "_id": "static_69",
+    "userId": {
+      "_id": "u69",
+      "name": "Hardik Chatterjee"
+    },
+    "userName": "Hardik Chatterjee",
+    "rating": 4.5,
+    "comment": "Delivery time pe hui aur product bhi bilkul sahi nikla.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-10T11:30:00.000Z",
+    "updatedAt": "2026-02-10T11:30:00.000Z",
+    "timestamp": "2026-02-10T11:30:00.000Z"
+  },
+  {
+    "_id": "static_70",
+    "userId": {
+      "_id": "u70",
+      "name": "Renu Sandhu"
+    },
+    "userName": "Renu Sandhu",
+    "rating": 3.8,
+    "comment": "bekar nhi h, chalega",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-12T12:50:00.000Z",
+    "updatedAt": "2026-02-12T12:50:00.000Z",
+    "timestamp": "2026-02-12T12:50:00.000Z"
+  },
+  {
+    "_id": "static_71",
+    "userId": {
+      "_id": "u71",
+      "name": "Lokesh Bhatt"
+    },
+    "userName": "Lokesh Bhatt",
+    "rating": 4.5,
+    "comment": "Its an owsome product, totaly worth the money.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-15T14:20:00.000Z",
+    "updatedAt": "2026-02-15T14:20:00.000Z",
+    "timestamp": "2026-02-15T14:20:00.000Z"
+  },
+  {
+    "_id": "static_72",
+    "userId": {
+      "_id": "u72",
+      "name": "Ganesh Pawar"
+    },
+    "userName": "Ganesh Pawar",
+    "rating": 4.5,
+    "comment": "Great addition to my toolkit. Quality is consistent with previous purchases.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-19T16:10:00.000Z",
+    "updatedAt": "2026-02-19T16:10:00.000Z",
+    "timestamp": "2026-02-19T16:10:00.000Z"
+  },
+  {
+    "_id": "static_73",
+    "userId": {
+      "_id": "u73",
+      "name": "Aakash Banerjee"
+    },
+    "userName": "Aakash Banerjee",
+    "rating": 4,
+    "comment": "Thodi si dikkat thi packaging mein but product acha hai.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-21T18:45:00.000Z",
+    "updatedAt": "2026-02-21T18:45:00.000Z",
+    "timestamp": "2026-02-21T18:45:00.000Z"
+  },
+  {
+    "_id": "static_74",
+    "userId": {
+      "_id": "u74",
+      "name": "Shreya Banerjee"
+    },
+    "userName": "Shreya Banerjee",
+    "rating": 4,
+    "comment": "sahi h bro",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-24T20:00:00.000Z",
+    "updatedAt": "2026-02-24T20:00:00.000Z",
+    "timestamp": "2026-02-24T20:00:00.000Z"
+  },
+  {
+    "_id": "static_75",
+    "userId": {
+      "_id": "u75",
+      "name": "Yash Raj"
+    },
+    "userName": "Yash Raj",
+    "rating": 4,
+    "comment": "Prduct is nice, seller was also verry helpfull.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-02-28T21:15:00.000Z",
+    "updatedAt": "2026-02-28T21:15:00.000Z",
+    "timestamp": "2026-02-28T21:15:00.000Z"
+  },
+  {
+    "_id": "static_76",
+    "userId": {
+      "_id": "u76",
+      "name": "Ashok Yadav"
+    },
+    "userName": "Ashok Yadav",
+    "rating": 5,
+    "comment": "Very happy with this purchase, exactly what our production line needed.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-02T08:15:00.000Z",
+    "updatedAt": "2026-03-02T08:15:00.000Z",
+    "timestamp": "2026-03-02T08:15:00.000Z"
+  },
+  {
+    "_id": "static_77",
+    "userId": {
+      "_id": "u77",
+      "name": "Siddharth Dutta"
+    },
+    "userName": "Siddharth Dutta",
+    "rating": 4.5,
+    "comment": "Is baar bhi quality maintain rakhi hai company ne, khush hoon.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-05T09:40:00.000Z",
+    "updatedAt": "2026-03-05T09:40:00.000Z",
+    "timestamp": "2026-03-05T09:40:00.000Z"
+  },
+  {
+    "_id": "static_78",
+    "userId": {
+      "_id": "u78",
+      "name": "Zara Sheikh"
+    },
+    "userName": "Zara Sheikh",
+    "rating": 5,
+    "comment": "top product 🔥",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-09T10:05:00.000Z",
+    "updatedAt": "2026-03-09T10:05:00.000Z",
+    "timestamp": "2026-03-09T10:05:00.000Z"
+  },
+  {
+    "_id": "static_79",
+    "userId": {
+      "_id": "u79",
+      "name": "Nakul Sinha"
+    },
+    "userName": "Nakul Sinha",
+    "rating": 4,
+    "comment": "Good perfomance, thou packaging was slighly damaged.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-11T11:30:00.000Z",
+    "updatedAt": "2026-03-11T11:30:00.000Z",
+    "timestamp": "2026-03-11T11:30:00.000Z"
+  },
+  {
+    "_id": "static_80",
+    "userId": {
+      "_id": "u80",
+      "name": "Yogesh Rathore"
+    },
+    "userName": "Yogesh Rathore",
+    "rating": 4.5,
+    "comment": "The product is robust and handles daily wear and tear really well.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-14T12:50:00.000Z",
+    "updatedAt": "2026-03-14T12:50:00.000Z",
+    "timestamp": "2026-03-14T12:50:00.000Z"
+  },
+  {
+    "_id": "static_81",
+    "userId": {
+      "_id": "u81",
+      "name": "Abhishek Varma"
+    },
+    "userName": "Abhishek Varma",
+    "rating": 4.5,
+    "comment": "Rate ke hisab se bahut sahi hai, factory ke liye perfect.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-18T14:20:00.000Z",
+    "updatedAt": "2026-03-18T14:20:00.000Z",
+    "timestamp": "2026-03-18T14:20:00.000Z"
+  },
+  {
+    "_id": "static_82",
+    "userId": {
+      "_id": "u82",
+      "name": "Neha Kapoor"
+    },
+    "userName": "Neha Kapoor",
+    "rating": 3.8,
+    "comment": "thik thak hai",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-20T16:10:00.000Z",
+    "updatedAt": "2026-03-20T16:10:00.000Z",
+    "timestamp": "2026-03-20T16:10:00.000Z"
+  },
+  {
+    "_id": "static_83",
+    "userId": {
+      "_id": "u83",
+      "name": "Tanmay Ghosh"
+    },
+    "userName": "Tanmay Ghosh",
+    "rating": 4.5,
+    "comment": "Very relible product, using since 2 monts no isue.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-23T18:45:00.000Z",
+    "updatedAt": "2026-03-23T18:45:00.000Z",
+    "timestamp": "2026-03-23T18:45:00.000Z"
+  },
+  {
+    "_id": "static_84",
+    "userId": {
+      "_id": "u84",
+      "name": "Muthu Selvam"
+    },
+    "userName": "Muthu Selvam",
+    "rating": 4,
+    "comment": "Good product overall, though the manual could have been more detailed.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-27T20:00:00.000Z",
+    "updatedAt": "2026-03-27T20:00:00.000Z",
+    "timestamp": "2026-03-27T20:00:00.000Z"
+  },
+  {
+    "_id": "static_85",
+    "userId": {
+      "_id": "u85",
+      "name": "Pankaj Menon"
+    },
+    "userName": "Pankaj Menon",
+    "rating": 5,
+    "comment": "Pehli baar order kiya tha, ab regular customer ban gaya hoon.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-03-29T21:15:00.000Z",
+    "updatedAt": "2026-03-29T21:15:00.000Z",
+    "timestamp": "2026-03-29T21:15:00.000Z"
+  },
+  {
+    "_id": "static_86",
+    "userId": {
+      "_id": "u86",
+      "name": "Divya Iyer"
+    },
+    "userName": "Divya Iyer",
+    "rating": 4.2,
+    "comment": "bs, kaam chal jayega",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-01T08:15:00.000Z",
+    "updatedAt": "2026-04-01T08:15:00.000Z",
+    "timestamp": "2026-04-01T08:15:00.000Z"
+  },
+  {
+    "_id": "static_87",
+    "userId": {
+      "_id": "u87",
+      "name": "Ishaan Verma"
+    },
+    "userName": "Ishaan Verma",
+    "rating": 5,
+    "comment": "Superb qualtiy, defintely recommend to evry1.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-05T09:40:00.000Z",
+    "updatedAt": "2026-04-05T09:40:00.000Z",
+    "timestamp": "2026-04-05T09:40:00.000Z"
+  },
+  {
+    "_id": "static_88",
+    "userId": {
+      "_id": "u88",
+      "name": "Nitin Saxena"
+    },
+    "userName": "Nitin Saxena",
+    "rating": 4.5,
+    "comment": "Satisfied customer here. Product works as advertised, no complaints.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-07T10:05:00.000Z",
+    "updatedAt": "2026-04-07T10:05:00.000Z",
+    "timestamp": "2026-04-07T10:05:00.000Z"
+  },
+  {
+    "_id": "static_89",
+    "userId": {
+      "_id": "u89",
+      "name": "Kamal Krishnan"
+    },
+    "userName": "Kamal Krishnan",
+    "rating": 4.5,
+    "comment": "Product genuine lag raha hai, ekdum branded jaisa feel aata hai.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-10T11:30:00.000Z",
+    "updatedAt": "2026-04-10T11:30:00.000Z",
+    "timestamp": "2026-04-10T11:30:00.000Z"
+  },
+  {
+    "_id": "static_90",
+    "userId": {
+      "_id": "u90",
+      "name": "Rekha Nambiar"
+    },
+    "userName": "Rekha Nambiar",
+    "rating": 4,
+    "comment": "acha h, use kro",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-14T12:50:00.000Z",
+    "updatedAt": "2026-04-14T12:50:00.000Z",
+    "timestamp": "2026-04-14T12:50:00.000Z"
+  },
+  {
+    "_id": "static_91",
+    "userId": {
+      "_id": "u91",
+      "name": "Kabir Malhotra"
+    },
+    "userName": "Kabir Malhotra",
+    "rating": 4.5,
+    "comment": "Fast deliverry, product exactally as shown in photo.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-16T14:20:00.000Z",
+    "updatedAt": "2026-04-16T14:20:00.000Z",
+    "timestamp": "2026-04-16T14:20:00.000Z"
+  },
+  {
+    "_id": "static_92",
+    "userId": {
+      "_id": "u92",
+      "name": "Rakesh Chadha"
+    },
+    "userName": "Rakesh Chadha",
+    "rating": 5,
+    "comment": "Sturdy and dependable. This has become a staple in our workshop now.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-19T16:10:00.000Z",
+    "updatedAt": "2026-04-19T16:10:00.000Z",
+    "timestamp": "2026-04-19T16:10:00.000Z"
+  },
+  {
+    "_id": "static_93",
+    "userId": {
+      "_id": "u93",
+      "name": "Dinesh Subramaniam"
+    },
+    "userName": "Dinesh Subramaniam",
+    "rating": 3.8,
+    "comment": "Achha hai overall, thoda aur mazbooti hoti to aur badhiya hota.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-23T18:45:00.000Z",
+    "updatedAt": "2026-04-23T18:45:00.000Z",
+    "timestamp": "2026-04-23T18:45:00.000Z"
+  },
+  {
+    "_id": "static_94",
+    "userId": {
+      "_id": "u94",
+      "name": "Seema Joshi"
+    },
+    "userName": "Seema Joshi",
+    "rating": 4.5,
+    "comment": "mst hai yr",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-25T20:00:00.000Z",
+    "updatedAt": "2026-04-25T20:00:00.000Z",
+    "timestamp": "2026-04-25T20:00:00.000Z"
+  },
+  {
+    "_id": "static_95",
+    "userId": {
+      "_id": "u95",
+      "name": "Aditya Rane"
+    },
+    "userName": "Aditya Rane",
+    "rating": 4,
+    "comment": "Nice built qualty, valu for money defintely.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-04-28T21:15:00.000Z",
+    "updatedAt": "2026-04-28T21:15:00.000Z",
+    "timestamp": "2026-04-28T21:15:00.000Z"
+  },
+  {
+    "_id": "static_96",
+    "userId": {
+      "_id": "u96",
+      "name": "Prakash Bhalla"
+    },
+    "userName": "Prakash Bhalla",
+    "rating": 5,
+    "comment": "Quality is top notch, arrived earlier than expected too.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-02T08:15:00.000Z",
+    "updatedAt": "2026-05-02T08:15:00.000Z",
+    "timestamp": "2026-05-02T08:15:00.000Z"
+  },
+  {
+    "_id": "static_97",
+    "userId": {
+      "_id": "u97",
+      "name": "Mahesh Chettiar"
+    },
+    "userName": "Mahesh Chettiar",
+    "rating": 4.5,
+    "comment": "Bahut din se dhund raha tha aisa product, mil gaya aur satisfied hoon.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-04T09:40:00.000Z",
+    "updatedAt": "2026-05-04T09:40:00.000Z",
+    "timestamp": "2026-05-04T09:40:00.000Z"
+  },
+  {
+    "_id": "static_98",
+    "userId": {
+      "_id": "u98",
+      "name": "Sarita Pandey"
+    },
+    "userName": "Sarita Pandey",
+    "rating": 5,
+    "comment": "quality op 💯",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-07T10:05:00.000Z",
+    "updatedAt": "2026-05-07T10:05:00.000Z",
+    "timestamp": "2026-05-07T10:05:00.000Z"
+  },
+  {
+    "_id": "static_99",
+    "userId": {
+      "_id": "u99",
+      "name": "Sanjay Bhatia"
+    },
+    "userName": "Sanjay Bhatia",
+    "rating": 4,
+    "comment": "Does the job well. Simple, effective, and built to last.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-11T11:30:00.000Z",
+    "updatedAt": "2026-05-11T11:30:00.000Z",
+    "timestamp": "2026-05-11T11:30:00.000Z"
+  },
+  {
+    "_id": "static_100",
+    "userId": {
+      "_id": "u100",
+      "name": "Ramesh Rao"
+    },
+    "userName": "Ramesh Rao",
+    "rating": 4.5,
+    "comment": "Sasta bhi hai aur tikau bhi, dono cheezein mil gayi ek saath.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-13T12:50:00.000Z",
+    "updatedAt": "2026-05-13T12:50:00.000Z",
+    "timestamp": "2026-05-13T12:50:00.000Z"
+  },
+  {
+    "_id": "static_101",
+    "userId": {
+      "_id": "u101",
+      "name": "Manju Mishra"
+    },
+    "userName": "Manju Mishra",
+    "rating": 4.5,
+    "comment": "genuine product, fast ship",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-16T14:20:00.000Z",
+    "updatedAt": "2026-05-16T14:20:00.000Z",
+    "timestamp": "2026-05-16T14:20:00.000Z"
+  },
+  {
+    "_id": "static_102",
+    "userId": {
+      "_id": "u102",
+      "name": "Vinod Arora"
+    },
+    "userName": "Vinod Arora",
+    "rating": 5,
+    "comment": "Great purchase for the price. Already ordering a second one for backup.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-20T16:10:00.000Z",
+    "updatedAt": "2026-05-20T16:10:00.000Z",
+    "timestamp": "2026-05-20T16:10:00.000Z"
+  },
+  {
+    "_id": "static_103",
+    "userId": {
+      "_id": "u103",
+      "name": "Srinivas Naidu"
+    },
+    "userName": "Srinivas Naidu",
+    "rating": 4.5,
+    "comment": "Mera business isi tarah ke tools pe chalta hai, ye bilkul sahi raha.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-22T18:45:00.000Z",
+    "updatedAt": "2026-05-22T18:45:00.000Z",
+    "timestamp": "2026-05-22T18:45:00.000Z"
+  },
+  {
+    "_id": "static_104",
+    "userId": {
+      "_id": "u104",
+      "name": "Jyoti Saxena"
+    },
+    "userName": "Jyoti Saxena",
+    "rating": 4,
+    "comment": "good one, recmnded",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-25T20:00:00.000Z",
+    "updatedAt": "2026-05-25T20:00:00.000Z",
+    "timestamp": "2026-05-25T20:00:00.000Z"
+  },
+  {
+    "_id": "static_105",
+    "userId": {
+      "_id": "u105",
+      "name": "Anil Dutta"
+    },
+    "userName": "Anil Dutta",
+    "rating": 4.5,
+    "comment": "The finishing is neat and the performance is consistent. Recommended.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-29T21:15:00.000Z",
+    "updatedAt": "2026-05-29T21:15:00.000Z",
+    "timestamp": "2026-05-29T21:15:00.000Z"
+  },
+  {
+    "_id": "static_106",
+    "userId": {
+      "_id": "u106",
+      "name": "Rajendran Pillai"
+    },
+    "userName": "Rajendran Pillai",
+    "rating": 4.5,
+    "comment": "Company ne jaisa bola waisa hi diya, koi jhol nahi.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-05-31T08:15:00.000Z",
+    "updatedAt": "2026-05-31T08:15:00.000Z",
+    "timestamp": "2026-05-31T08:15:00.000Z"
+  },
+  {
+    "_id": "static_107",
+    "userId": {
+      "_id": "u107",
+      "name": "Aarti Agarwal"
+    },
+    "userName": "Aarti Agarwal",
+    "rating": 4,
+    "comment": "kaam ka maal hai",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-03T09:40:00.000Z",
+    "updatedAt": "2026-06-03T09:40:00.000Z",
+    "timestamp": "2026-06-03T09:40:00.000Z"
+  },
+  {
+    "_id": "static_108",
+    "userId": {
+      "_id": "u108",
+      "name": "Vijay Roy"
+    },
+    "userName": "Vijay Roy",
+    "rating": 4.5,
+    "comment": "Reliable and efficient, exactly what our maintenance team needed.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-07T10:05:00.000Z",
+    "updatedAt": "2026-06-07T10:05:00.000Z",
+    "timestamp": "2026-06-07T10:05:00.000Z"
+  },
+  {
+    "_id": "static_109",
+    "userId": {
+      "_id": "u109",
+      "name": "Jasbir Kaur"
+    },
+    "userName": "Jasbir Kaur",
+    "rating": 5,
+    "comment": "Ek number product hai, dosto ko bhi recommend kar diya maine.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-09T11:30:00.000Z",
+    "updatedAt": "2026-06-09T11:30:00.000Z",
+    "timestamp": "2026-06-09T11:30:00.000Z"
+  },
+  {
+    "_id": "static_110",
+    "userId": {
+      "_id": "u110",
+      "name": "Rupal Shah"
+    },
+    "userName": "Rupal Shah",
+    "rating": 4.5,
+    "comment": "paisa vasool 👍",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-12T12:50:00.000Z",
+    "updatedAt": "2026-06-12T12:50:00.000Z",
+    "timestamp": "2026-06-12T12:50:00.000Z"
+  },
+  {
+    "_id": "static_111",
+    "userId": {
+      "_id": "u111",
+      "name": "Amanpreet Gill"
+    },
+    "userName": "Amanpreet Gill",
+    "rating": 4,
+    "comment": "Thoda time laga pahunchne mein but product quality se koi shikayat nahi.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-16T14:20:00.000Z",
+    "updatedAt": "2026-06-16T14:20:00.000Z",
+    "timestamp": "2026-06-16T14:20:00.000Z"
+  },
+  {
+    "_id": "static_112",
+    "userId": {
+      "_id": "u112",
+      "name": "Hetal Doshi"
+    },
+    "userName": "Hetal Doshi",
+    "rating": 4,
+    "comment": "no issues so far, gud",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-18T16:10:00.000Z",
+    "updatedAt": "2026-06-18T16:10:00.000Z",
+    "timestamp": "2026-06-18T16:10:00.000Z"
+  },
+  {
+    "_id": "static_113",
+    "userId": {
+      "_id": "u113",
+      "name": "Farhan Sheikh"
+    },
+    "userName": "Farhan Sheikh",
+    "rating": 4.5,
+    "comment": "Full paisa vasool deal tha ye, agli baar bhi yahi se lunga.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-21T18:45:00.000Z",
+    "updatedAt": "2026-06-21T18:45:00.000Z",
+    "timestamp": "2026-06-21T18:45:00.000Z"
+  },
+  {
+    "_id": "static_114",
+    "userId": {
+      "_id": "u114",
+      "name": "Lakshmi Venkatesan"
+    },
+    "userName": "Lakshmi Venkatesan",
+    "rating": 4,
+    "comment": "delivry thoda slow tha bt product ok",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-25T20:00:00.000Z",
+    "updatedAt": "2026-06-25T20:00:00.000Z",
+    "timestamp": "2026-06-25T20:00:00.000Z"
+  },
+  {
+    "_id": "static_115",
+    "userId": {
+      "_id": "u115",
+      "name": "Sameer Khan"
+    },
+    "userName": "Sameer Khan",
+    "rating": 4.5,
+    "comment": "Bahut mazboot bana hai, factory ke rough use mein bhi tik raha hai.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-27T21:15:00.000Z",
+    "updatedAt": "2026-06-27T21:15:00.000Z",
+    "timestamp": "2026-06-27T21:15:00.000Z"
+  },
+  {
+    "_id": "static_116",
+    "userId": {
+      "_id": "u116",
+      "name": "Padma Krishnamurthy"
+    },
+    "userName": "Padma Krishnamurthy",
+    "rating": 4,
+    "comment": "nice one overall",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-06-30T08:15:00.000Z",
+    "updatedAt": "2026-06-30T08:15:00.000Z",
+    "timestamp": "2026-06-30T08:15:00.000Z"
+  },
+  {
+    "_id": "static_117",
+    "userId": {
+      "_id": "u117",
+      "name": "Tanvir Ahmed"
+    },
+    "userName": "Tanvir Ahmed",
+    "rating": 4.5,
+    "comment": "Acha experience raha, seller bhi cooperative tha order ke time.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-07-04T09:40:00.000Z",
+    "updatedAt": "2026-07-04T09:40:00.000Z",
+    "timestamp": "2026-07-04T09:40:00.000Z"
+  },
+  {
+    "_id": "static_118",
+    "userId": {
+      "_id": "u118",
+      "name": "Saraswati Iyer"
+    },
+    "userName": "Saraswati Iyer",
+    "rating": 4.5,
+    "comment": "solid, using since months",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-07-06T10:05:00.000Z",
+    "updatedAt": "2026-07-06T10:05:00.000Z",
+    "timestamp": "2026-07-06T10:05:00.000Z"
+  },
+  {
+    "_id": "static_119",
+    "userId": {
+      "_id": "u119",
+      "name": "Praveen Kulkarni"
+    },
+    "userName": "Praveen Kulkarni",
+    "rating": 4,
+    "comment": "Product dekhne mein simple hai but kaam bahut acha karta hai.",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-07-09T11:30:00.000Z",
+    "updatedAt": "2026-07-09T11:30:00.000Z",
+    "timestamp": "2026-07-09T11:30:00.000Z"
+  },
+  {
+    "_id": "static_120",
+    "userId": {
+      "_id": "u120",
+      "name": "Sangeeta Kulkarni"
+    },
+    "userName": "Sangeeta Kulkarni",
+    "rating": 4.5,
+    "comment": "must buy for workshop",
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-07-13T12:50:00.000Z",
+    "updatedAt": "2026-07-13T12:50:00.000Z",
+    "timestamp": "2026-07-13T12:50:00.000Z"
+  }
+]

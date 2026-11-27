@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="optimaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A3D62" />
+      <stop offset="100%" stop-color="#1E90FF" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="32" fill="url(#optimaGrad)"/>
+  <circle cx="100" cy="85" r="42" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="180 30" stroke-linecap="round"/>
+  <circle cx="100" cy="85" r="22" fill="#F39C12"/>
+  <text x="100" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">OPTIMA</text>
+  <text x="100" y="174" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#F39C12" text-anchor="middle" letter-spacing="3">CONNECT</text>
+</svg>
