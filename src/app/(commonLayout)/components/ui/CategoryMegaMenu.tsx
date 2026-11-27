@@ -171,7 +171,7 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
 
           {/* Column 3: all products of the hovered sub-category */}
           {sub && (
-            <div className="w-96 h-full bg-white border border-gray-200 -ml-px shadow-lg p-3 flex flex-col rounded-r-xl">
+            <div className="w-[300px] h-full bg-white border border-gray-200 -ml-px shadow-lg p-2.5 flex flex-col rounded-r-xl">
               <Link href={`/category/${sub.slug}`} prefetch={false} className="block text-sm font-bold text-[#0B3366] hover:text-[#C24500] mb-2 px-2 truncate">
                 {sub.name}
                 {products ? ` (${products.length})` : ""} → View page
@@ -188,9 +188,9 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
                       <Link
                         href={`/product/${p.urlSlug || p._id}`}
                         prefetch={false}
-                        className="flex items-center gap-3 px-2 py-2 rounded-md hover:bg-orange-50/60 group/p"
+                        className="flex items-center gap-2 px-1.5 py-2 rounded-md hover:bg-orange-50/60 group/p"
                       >
-                        <span className="relative h-10 w-10 flex-shrink-0 rounded-lg bg-gray-50 border border-gray-200/70 overflow-hidden">
+                        <span className="relative h-9 w-9 flex-shrink-0 rounded-lg bg-gray-50 border border-gray-200/70 overflow-hidden">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={p.image ? getOptimizedImageUrl(p.image, "400") || p.image : "/placeholder-category.svg"}
