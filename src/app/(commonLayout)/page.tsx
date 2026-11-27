@@ -187,14 +187,14 @@ async function HomepageCatalogSections({ homeData }: { homeData?: any }) {
 
   return (
     <>
-      <NewArrivals limit={7} initialProducts={data?.newArrivals} />
+      <NewArrivals limit={12} initialProducts={data?.newArrivals} />
       {slugs.slice(0, 3).map((slug, i) => {
         const sc = showcaseMap.get(slug);
         return (
           <div className="cv-auto" key={`showcase-a-${slug}-${i}`}>
             <CategoryShowcase
               category={slug}
-              limit={7}
+              limit={12}
               initialProducts={sc?.products}
               initialFacets={sc?.facets}
               prefetchedCategories={carouselCategories}
@@ -204,7 +204,7 @@ async function HomepageCatalogSections({ homeData }: { homeData?: any }) {
         );
       })}
       <div className="cv-auto">
-        <FeaturedProducts limit={7} initialProducts={data?.featuredProducts} />
+        <FeaturedProducts limit={12} initialProducts={data?.featuredProducts} />
       </div>
       {slugs.slice(3, 6).map((slug, i) => {
         const sc = showcaseMap.get(slug);
@@ -212,7 +212,7 @@ async function HomepageCatalogSections({ homeData }: { homeData?: any }) {
           <div className="cv-auto" key={`showcase-b-${slug}-${i}`}>
             <CategoryShowcase
               category={slug}
-              limit={7}
+              limit={12}
               initialProducts={sc?.products}
               initialFacets={sc?.facets}
               prefetchedCategories={carouselCategories}
@@ -222,7 +222,7 @@ async function HomepageCatalogSections({ homeData }: { homeData?: any }) {
         );
       })}
       <div className="cv-auto">
-        <Bestsellers limit={7} initialProducts={data?.bestsellers} />
+        <Bestsellers limit={12} initialProducts={data?.bestsellers} />
       </div>
       <div className="cv-auto px-2 sm:px-4">
         <TopBrandsSection

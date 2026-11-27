@@ -35,7 +35,7 @@ interface FeaturedProductsProps {
   initialProducts?: Product[];
 }
 
-export default async function FeaturedProducts({ limit = 7, initialProducts }: FeaturedProductsProps) {
+export default async function FeaturedProducts({ limit = 12, initialProducts }: FeaturedProductsProps) {
   const [featured, bestsellers] = await Promise.all([
     initialProducts ? Promise.resolve(initialProducts) : getFeaturedProducts(limit),
     getRankedBestsellers(),
@@ -50,7 +50,7 @@ export default async function FeaturedProducts({ limit = 7, initialProducts }: F
       <h2 className="text-2xl sm:text-3xl font-bold text-left mb-8 sm:mb-10 text-gray-800">
         Featured Products
       </h2>
-      <ServerProductGrid products={products} columns={7} singleRow />
+      <ServerProductGrid products={products} columns={12} singleRow />
     </section>
   );
 }

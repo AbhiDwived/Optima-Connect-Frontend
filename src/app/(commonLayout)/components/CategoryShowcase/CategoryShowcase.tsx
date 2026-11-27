@@ -114,7 +114,7 @@ function formatCategoryName(slug: string): string {
 
 export default async function CategoryShowcase({
   category,
-  limit = 7,
+  limit = 12,
   prefetchedBrands,
   prefetchedCategories,
   initialProducts,
@@ -148,7 +148,7 @@ export default async function CategoryShowcase({
 
   let products = (productsRes || []).map(pruneProductForCard);
   if (products.length === 0) {
-    const fallback = await fetchJson<Product>(`/product?limit=7&compact=true`, 3600);
+    const fallback = await fetchJson<Product>(`/product?limit=12&compact=true`, 3600);
     products = fallback.map(pruneProductForCard);
   }
 
@@ -326,7 +326,7 @@ export default async function CategoryShowcase({
           </div>
         )}
 
-        <ServerProductGrid products={gridProducts} columns={7} singleRow />
+        <ServerProductGrid products={gridProducts} columns={12} singleRow />
     </section>
   );
 }

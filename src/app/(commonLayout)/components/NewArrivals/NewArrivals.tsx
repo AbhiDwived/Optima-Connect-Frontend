@@ -35,7 +35,7 @@ interface NewArrivalsProps {
   initialProducts?: Product[];
 }
 
-export default async function NewArrivals({ limit = 7, initialProducts }: NewArrivalsProps) {
+export default async function NewArrivals({ limit = 12, initialProducts }: NewArrivalsProps) {
   const rawProducts = initialProducts ?? (await getNewArrivals(limit));
   const products = rawProducts.slice(0, limit).map(pruneProductForCard);
   if (products.length === 0) return null;
@@ -54,7 +54,7 @@ export default async function NewArrivals({ limit = 7, initialProducts }: NewArr
           View all
         </Link>
       </div>
-      <ServerProductGrid products={products} columns={7} singleRow eagerCount={0} />
+      <ServerProductGrid products={products} columns={12} singleRow eagerCount={0} />
     </section>
   );
 }

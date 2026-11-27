@@ -1,3 +1,4 @@
+import ProductRowScroller from "./ProductRowScroller";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -56,9 +57,8 @@ export default function ServerProductGrid({
     ? `w-full px-1 py-1 flex sm:grid overflow-x-auto sm:overflow-visible gap-1.5 sm:gap-2 lg:gap-3 scrollbar-none snap-x snap-mandatory ${gridColsClass}`
     : `w-full px-1 py-1 grid gap-1 sm:gap-2 lg:gap-3 ${gridColsClass}`;
 
-  return (
-    <div className={containerClass}>
-      {currentProducts.map((product, index) => {
+  const isRow = singleRow && columns === 12;
+  const cards = currentProducts.map((product, index) => {
         const firstVariant = product.variants?.[0];
         const variantDiscount = firstVariant?.discount;
         const variantPrice = firstVariant?.baseprice || firstVariant?.price;
@@ -110,7 +110,7 @@ export default function ServerProductGrid({
           <div
             key={product._id}
             className={`relative bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition-transform duration-300 hover:scale-[1.03] group flex flex-col ${
-              singleRow ? "shrink-0 w-[145px] sm:w-auto snap-start" : ""
+              isRow ? "shrink-0 w-[150px] sm:w-[170px] xl:w-[178px] snap-start" : singleRow ? "shrink-0 w-[145px] sm:w-auto snap-start" : ""
             }`}
           >
             <div className="flex items-center justify-between px-2 pt-1.5 min-h-[44px]">
@@ -230,7 +230,8 @@ export default function ServerProductGrid({
             />
           </div>
         );
-      })}
-    </div>
-  );
+      });
+
+  if (isRow) return <ProductRowScroller>{cards}</ProductRowScroller>;
+  return <div className={containerClass}>{cards}</div>;
 }

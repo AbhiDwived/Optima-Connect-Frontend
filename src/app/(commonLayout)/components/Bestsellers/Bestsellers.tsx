@@ -61,7 +61,7 @@ export const getRankedBestsellers = cache(async (limit = 12): Promise<Product[]>
     .map((entry) => pruneProductForCard(entry.product));
 });
 
-export default async function Bestsellers({ limit = 7, initialProducts }: BestsellersProps) {
+export default async function Bestsellers({ limit = 12, initialProducts }: BestsellersProps) {
   const rawRanked = (initialProducts && initialProducts.length > 0) ? initialProducts : (await getRankedBestsellers(limit));
   const ranked = rawRanked
     .map(pruneProductForCard)
@@ -80,7 +80,7 @@ export default async function Bestsellers({ limit = 7, initialProducts }: Bestse
         Bestsellers
       </h2>
 
-      <ServerProductGrid products={ranked} columns={7} singleRow />
+      <ServerProductGrid products={ranked} columns={12} singleRow />
     </section>
   );
 }
