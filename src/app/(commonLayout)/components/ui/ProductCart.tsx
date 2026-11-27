@@ -485,39 +485,11 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
                 key={product._id}
                 className={`relative bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition-transform duration-300 hover:scale-[1.03] group flex flex-col ${singleRow ? singleRowItemClass(index, columns) : ""}`}
               >
-                <div className="flex items-center justify-between px-2 pt-1.5 min-h-[44px]">
-                  {isDiscounted ? (
-                    <span className="ig-card-badge">
-                      {effectiveDiscountPercent}% OFF
-                    </span>
-                  ) : (
-                    <span />
-                  )}
-
-                  <button
-                    onClick={(e) => handleWishlist(e, product)}
-                    aria-label={wishlisted.has(String(product._id)) ? "Remove from wishlist" : "Add to wishlist"}
-                    title={wishlisted.has(String(product._id)) ? "Remove from wishlist" : "Add to wishlist"}
-                    className={`w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200 shadow-xs transition-colors cursor-pointer ${
-                      wishlisted.has(String(product._id))
-                        ? "text-red-500 border-red-300"
-                        : "text-gray-500 border-gray-200 hover:text-red-500 hover:border-red-300"
-                    }`}
-                  >
-                    <svg
-                      className="w-4 h-4"
-                      viewBox="0 0 24 24"
-                      fill={wishlisted.has(String(product._id)) ? "currentColor" : "none"}
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-2-3-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-                    </svg>
-                  </button>
-                </div>
+                {isDiscounted && (
+                  <span className="ig-card-badge absolute top-1.5 left-1.5 z-10">
+                    {effectiveDiscountPercent}% OFF
+                  </span>
+                )}
 
                 <Link
                   href={getProductHref(product)}
@@ -525,7 +497,7 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
                   aria-label={product.name?.replace(/[<>"'&]/g, '') || 'View product'}
                   className="block flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F85606] rounded-b-lg"
                 >
-                  <div className="relative w-full h-24 sm:h-36 aspect-square sm:aspect-[4/3] bg-white">
+                  <div className="relative w-full h-24 sm:h-28 mt-5 bg-white">
                     {(() => {
                       const validImage =
                         product.productImages?.find(
@@ -566,7 +538,7 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
                     })()}
                   </div>
 
-                  <div className="p-2 sm:p-3 space-y-0.5">
+                  <div className="px-2 pt-1 pb-2 space-y-0.5">
                     <p className="text-xs sm:text-sm font-semibold text-gray-800 truncate">
                       {product.name?.replace(/[<>"'&]/g, '') || 'Product'}
                     </p>

@@ -6,7 +6,7 @@ import { Star } from "lucide-react";
 import { calculateDiscountPercentage, calculateFinalPrice, formatPrice, getGstRate, MAX_DISPLAY_DISCOUNT_PCT } from "@/lib/utils/productUtils";
 import { getOptimizedImageUrl, getSafeImageUrl } from "@/lib/utils/imageUrlHelper";
 import { getProductAltText, getProductImageTitle } from "@/lib/utils/seoImageHelper";
-import { WishlistButton, CardHoverActions } from "./ProductCardActions";
+import { CardHoverActions } from "./ProductCardActions";
 import type { Product } from "./ProductCart";
 
 interface ServerProductGridProps {
@@ -110,24 +110,14 @@ export default function ServerProductGrid({
           <div
             key={product._id}
             className={`relative bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition-transform duration-300 hover:scale-[1.03] group flex flex-col ${
-              isRow ? "shrink-0 w-[150px] sm:w-[170px] xl:w-[178px] snap-start" : singleRow ? "shrink-0 w-[145px] sm:w-auto snap-start" : ""
+              isRow ? "shrink-0 w-[140px] sm:w-[calc((100%-3rem)/5)] lg:w-[calc((100%-4.5rem)/7)] xl:w-[calc((100%-6rem)/9)] snap-start" : singleRow ? "shrink-0 w-[145px] sm:w-auto snap-start" : ""
             }`}
           >
-            <div className="flex items-center justify-between px-2 pt-1.5 min-h-[44px]">
-              {isDiscounted ? (
-                <span className="ig-card-badge">
-                  {effectiveDiscountPercent}% OFF
-                </span>
-              ) : (
-                <span />
-              )}
-
-              <WishlistButton
-                productId={String(product._id)}
-                productName={product.name || "Product"}
-                className="ig-wish-btn"
-              />
-            </div>
+            {isDiscounted && (
+              <span className="ig-card-badge absolute top-1.5 left-1.5 z-10">
+                {effectiveDiscountPercent}% OFF
+              </span>
+            )}
 
             <Link
               href={productHref}
@@ -135,7 +125,7 @@ export default function ServerProductGrid({
               aria-label={product.name?.replace(/[<>"'&]/g, "") || "View product"}
               className="ig-card-link"
             >
-              <div className="relative w-full h-28 sm:h-36 aspect-square bg-white">
+              <div className="relative w-full h-24 sm:h-28 mt-5 bg-white">
                 {(() => {
                   const safeImage = validImage ? getSafeImageUrl(validImage, "") : "";
                   return safeImage ? (
@@ -159,7 +149,7 @@ export default function ServerProductGrid({
                 })()}
               </div>
 
-              <div className="p-2 sm:p-3 space-y-0.5">
+              <div className="px-2 pt-1 pb-2 space-y-0.5">
                 <p className="text-xs sm:text-sm font-semibold text-gray-800 truncate">
                   {product.name?.replace(/[<>"'&]/g, "") || "Product"}
                 </p>
