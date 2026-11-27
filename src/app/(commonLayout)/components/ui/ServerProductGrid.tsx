@@ -154,12 +154,12 @@ export default function ServerProductGrid({
                   {product.name?.replace(/[<>"'&]/g, "") || "Product"}
                 </p>
 
-                {product.brand && (
-                  <p className="text-xs text-gray-600">{product.brand.replace(/[<>"'&]/g, "")}</p>
-                )}
-
-                <p className="text-xs text-gray-700 font-medium">
-                  {product.category?.replace(/[<>"'&]/g, "") || "Category"}
+                <p className="flex items-center gap-1 text-[11px] leading-tight min-w-0">
+                  {product.brand && (
+                    <span className="text-gray-600 truncate shrink-0 max-w-[50%]">{product.brand.replace(/[<>"'&]/g, "")}</span>
+                  )}
+                  {product.brand && product.category && <span className="text-gray-300">·</span>}
+                  <span className="text-gray-700 font-medium truncate">{product.category?.replace(/[<>"'&]/g, "") || ""}</span>
                 </p>
 
                 <div className="flex items-baseline flex-wrap gap-1.5 pt-0.5">
