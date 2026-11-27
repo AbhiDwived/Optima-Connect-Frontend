@@ -179,21 +179,6 @@ const UserProfile = () => {
                 </>
               )}
 
-              {user?.role === "seller" && (
-                <>
-                  <li>
-                    <Link
-                      href="/dashboard/seller"
-                      prefetch={false}
-                      onClick={handleLinkClick}
-                      className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
-                    >
-                      <LayoutDashboardIcon className="w-5 h-5 text-[#EA580C]" />
-                      Dashboard
-                    </Link>
-                  </li>
-                </>
-              )}
 
               {user?.role === "user" && (
                 <>

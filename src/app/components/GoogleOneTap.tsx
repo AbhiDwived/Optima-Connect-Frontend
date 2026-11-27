@@ -69,7 +69,6 @@ export default function GoogleOneTap() {
                 }
 
                 if (data.role === "admin") router.push("/dashboard/admin");
-                else if (data.role === "seller") router.push("/dashboard/seller");
                 else router.refresh();
               }
             } catch (err) {

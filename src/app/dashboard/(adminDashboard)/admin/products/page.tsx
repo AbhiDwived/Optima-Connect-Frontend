@@ -181,9 +181,17 @@ const AdminProductPage = () => {
 
   return (
     <div className="w-full p-4 sm:p-6 space-y-6">
-      <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
-        Product Management
-      </h1>
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
+          Product Management
+        </h1>
+        <Link
+          href="/dashboard/admin/products/add"
+          className="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg font-semibold"
+        >
+          + Add Product
+        </Link>
+      </div>
 
       <ConfirmationModal
         isOpen={isModalOpen}

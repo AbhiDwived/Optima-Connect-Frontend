@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import toast from "@/app/lib/toast";
 import Axios from "axios";
-import { formatTrackingData } from "../../../../../lib/utils/shiprocketTracking";
+import { formatTrackingData } from "@/lib/utils/shiprocketTracking";
 
 interface TrackingEvent {
   date: string;

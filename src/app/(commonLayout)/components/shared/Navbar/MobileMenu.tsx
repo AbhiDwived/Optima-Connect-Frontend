@@ -175,9 +175,9 @@ const MobileMenu = () => {
                   Profile
                 </Link>
 
-                {(user.role === "admin" || user.role === "seller") && (
+                {user.role === "admin" && (
                   <Link
-                    href={user.role === "admin" ? "/dashboard/admin" : "/dashboard/seller"}
+                    href="/dashboard/admin"
                     prefetch={false}
                     onClick={close}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 transition"

@@ -9,7 +9,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/app/lib/redux/store";
 import Link from "next/link";
 import { Star } from "lucide-react";
-import InactiveProductSkeleton from "../components/skeletons/InactiveProductSkeleton";
+import InactiveProductSkeleton from "@/app/dashboard/components/skeletons/InactiveProductSkeleton";
 
 const InactiveDraftProductPage = () => {
   const [products, setProducts] = useState<any[]>([]);
@@ -32,13 +32,10 @@ const InactiveDraftProductPage = () => {
           }
         );
 
-        const allProducts = response?.data?.data;
-        const sellerProducts = allProducts?.filter(
-          (product: any) => product.sellerEmail === user?.email
-        );
+        const allProducts = response?.data?.data || [];
 
-        setProducts(sellerProducts);
-        setFilteredProducts(sellerProducts);
+        setProducts(allProducts);
+        setFilteredProducts(allProducts);
       } catch (error) {
         toast.error("Error fetching inactive/draft products!");
       } finally {
@@ -152,7 +149,7 @@ const InactiveDraftProductPage = () => {
 
 export default function ProtectedPage() {
   return (
-    <WithAuth requiredRoles={["seller"]}>
+    <WithAuth requiredRoles={["admin"]}>
       <InactiveDraftProductPage />
     </WithAuth>
   );

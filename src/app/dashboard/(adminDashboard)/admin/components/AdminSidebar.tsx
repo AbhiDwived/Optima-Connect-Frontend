@@ -12,6 +12,9 @@ import {
   UserCheck,
   ShieldCheck,
   Package,
+  PackagePlus,
+  Archive,
+  Link2,
   ClipboardList,
   Boxes,
   Tags,
@@ -96,9 +99,19 @@ const NAV_SECTIONS: NavSection[] = [
     title: "Product Catalog",
     items: [
       {
+        label: "Add Product",
+        href: "/dashboard/admin/products/add",
+        icon: PackagePlus,
+      },
+      {
         label: "Products",
         href: "/dashboard/admin/products",
         icon: Package,
+      },
+      {
+        label: "Inactive & Draft",
+        href: "/dashboard/admin/inactive-draft",
+        icon: Archive,
       },
       {
         label: "Pending Products",
@@ -119,6 +132,16 @@ const NAV_SECTIONS: NavSection[] = [
         label: "Brands",
         href: "/dashboard/admin/brands",
         icon: Award,
+      },
+      {
+        label: "Product Slugs",
+        href: "/dashboard/admin/slugs",
+        icon: Link2,
+      },
+      {
+        label: "Sub Slugs",
+        href: "/dashboard/admin/subslugs",
+        icon: Link2,
       },
       {
         label: "Affiliate Products",
@@ -221,6 +244,16 @@ const NAV_SECTIONS: NavSection[] = [
         label: "Blog Management",
         href: "/dashboard/admin/blog",
         icon: Newspaper,
+      },
+    ],
+  },
+  {
+    title: "Store Settings",
+    items: [
+      {
+        label: "Store Profile",
+        href: "/dashboard/admin/store-profile",
+        icon: Store,
       },
     ],
   },

@@ -668,16 +668,10 @@ const AdminAnalytics = () => {
           value={totalUsers.toString()}
           color="text-red-600"
         />
-        <Card
-          icon={<FaUsers />}
-          title="Total Sellers"
-          value={totalsellers.toString()}
-          color="text-amber-600"
-        />
       </div>
 
-      {/* Charts Grid: Row 1 - Sales Trend (Area) & Revenue by Seller (Pie) */}
-      <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Charts Grid: Row 1 - Sales Trend (Area) */}
+      <div className="mt-10 grid grid-cols-1 gap-6">
         {/* Chart 1: Sales Trend Timeline (Area Chart) */}
         <div className="bg-white p-5 sm:p-6 rounded-xl shadow-md border flex flex-col justify-between">
           <div>
@@ -706,21 +700,6 @@ const AdminAnalytics = () => {
                   </select>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                  <span>Seller:</span>
-                  <select
-                    value={trendSeller}
-                    onChange={(e) => setTrendSeller(e.target.value)}
-                    className="border rounded-md px-2.5 py-1 text-xs text-gray-700 bg-white font-medium focus:ring-1 focus:ring-orange-500 max-w-[170px] truncate"
-                  >
-                    <option value="all">All Sellers</option>
-                    {trendSellerOptions.map((s) => (
-                      <option key={s.email} value={s.email}>
-                        {s.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
               </div>
             </div>
             <div className="border-b border-gray-100 mb-4" />
@@ -759,49 +738,6 @@ const AdminAnalytics = () => {
           </div>
         </div>
 
-        {/* Chart 2: Revenue by Seller (Pie Chart) */}
-        <div className="bg-white p-5 sm:p-6 rounded-xl shadow-md border flex flex-col justify-between">
-          <div>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-              <div>
-                <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
-                  📈 Revenue by Seller
-                </h2>
-                <p className="text-xs text-gray-500 mt-0.5">
-                  Comparative contribution and sales market share (Pie Chart)
-                </p>
-              </div>
-            </div>
-            <div className="text-xs text-gray-500 mb-4 pb-3 border-b border-gray-100 flex items-center justify-between">
-              <span>Total Active Sellers: <strong className="text-gray-800">{uniqueSellers}</strong></span>
-              <span>Total Received Revenue: <strong className="text-emerald-600">₹{Math.round(totalSales).toLocaleString("en-IN")}</strong></span>
-            </div>
-          </div>
-
-          <div className="relative min-h-[300px] flex items-center justify-center">
-            {sellerChartData.labels && sellerChartData.labels.length > 0 ? (
-              <div className="w-full h-[300px]">
-                <Pie
-                  data={sellerChartData}
-                  options={{
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                      legend: { display: true, position: "bottom" },
-                      tooltip: {
-                        callbacks: {
-                          label: (ctx: any) => ` ${ctx.label}: ₹${Math.round(ctx.raw || 0).toLocaleString("en-IN")}`,
-                        },
-                      },
-                    },
-                  }}
-                />
-              </div>
-            ) : (
-              <p className="text-gray-400 text-sm text-center py-12">No seller revenue data available yet.</p>
-            )}
-          </div>
-        </div>
       </div>
 
       {/* Charts Grid: Row 2 - Order Fulfillment (Doughnut) & Payment Methods (Bar) */}
@@ -902,52 +838,6 @@ const AdminAnalytics = () => {
 
       <div className="mt-10 bg-white p-6 rounded-xl shadow-md border">
         <h2 className="text-2xl font-semibold text-gray-700 mb-4">
-          👤 seller Information
-        </h2>
-        <div className="overflow-x-auto">
-          <table className="table-auto w-full text-left">
-            <thead className="bg-gray-100">
-              <tr>
-                <th className="px-4 py-2">Name</th>
-                <th className="px-4 py-2">Email</th>
-                <th className="px-4 py-2">Phone</th>
-                <th className="px-4 py-2">Address</th>
-              </tr>
-            </thead>
-            <tbody>
-              {currentUsers
-                .filter((user) => user.role === "seller") 
-                .map((user, index) => (
-                  <tr key={index} className="border-t">
-                    <td className="px-4 py-2">{user.name}</td>
-                    <td className="px-4 py-2">{user.email}</td>
-                    <td className="px-4 py-2">{user.phone}</td>
-                    <td className="px-4 py-2">{user.address}</td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="flex justify-center mt-4">
-          <button
-            onClick={() => paginate(currentPage - 1)}
-            disabled={currentPage === 1}
-            className="px-4 py-2 bg-gray-300 text-gray-800 rounded-md mr-2"
-          >
-            Previous
-          </button>
-          <button
-            onClick={() => paginate(currentPage + 1)}
-            disabled={indexOfLastUser >= users.length}
-            className="px-4 py-2 bg-gray-300 text-gray-800 rounded-md"
-          >
-            Next
-          </button>
-        </div>
-      </div>
-      <div className="mt-10 bg-white p-6 rounded-xl shadow-md border">
-        <h2 className="text-2xl font-semibold text-gray-700 mb-4">
           👤 Users Information
         </h2>
         <div className="overflow-x-auto">
@@ -993,84 +883,6 @@ const AdminAnalytics = () => {
         </div>
       </div>
 
-      <div className="mt-10 bg-white p-6 rounded-xl shadow-md border">
-        <h2 className="text-2xl font-semibold text-gray-700 mb-4">
-          📦 Product Status by Seller
-        </h2>
-        <div className="overflow-x-auto">
-          <table className="table-auto w-full text-left text-sm">
-            <thead className="bg-gray-100 text-gray-700 uppercase text-xs">
-              <tr>
-                <th className="px-4 py-3">Seller</th>
-                <th className="px-4 py-3">Total Sales (₹)</th>
-                <th className="px-4 py-3 text-center">Paid Orders</th>
-                <th className="px-4 py-3 text-center">COD Orders</th>
-                <th className="px-4 py-3 text-center">Delivered</th>
-                <th className="px-4 py-3 text-center">Shipped</th>
-                <th className="px-4 py-3 text-center">Processing</th>
-                <th className="px-4 py-3 text-center">Pending</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {Object.keys(sellerStatusMap).length > 0 ? (
-                Object.keys(sellerStatusMap).map((sellerEmail, index) => {
-                  const status = sellerStatusMap[sellerEmail] || {};
-                  const sales = status.totalSales || 0;
-                  const qty = status.productsSoldQty || 0;
-                  const paidOrdersCount = status.paidOrdersSet?.size || 0;
-                  const codOrdersCount = status.codOrdersSet?.size || 0;
-                  const deliveredOrdersCount = status.deliveredOrdersSet?.size || 0;
-                  const deliveredItems = status.deliveredItems || 0;
-                  const shippedOrdersCount = status.shippedOrdersSet?.size || 0;
-                  const shippedItems = status.shippedItems || 0;
-                  const processingOrdersCount = status.processingOrdersSet?.size || 0;
-                  const processingItems = status.processingItems || 0;
-                  const pendingOrdersCount = status.pendingOrdersSet?.size || 0;
-                  const pendingItems = status.pendingItems || 0;
-
-                  return (
-                    <tr key={index} className="hover:bg-gray-50/80 transition-colors">
-                      <td className="px-4 py-3 font-medium text-gray-900">
-                        <div>{status.sellerName || sellerEmail}</div>
-                        {status.sellerEmail && status.sellerName !== status.sellerEmail && (
-                          <div className="text-[11px] text-gray-400 font-normal">{status.sellerEmail}</div>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 font-semibold text-emerald-600">
-                        ₹{Math.round(sales).toLocaleString("en-IN")}
-                      </td>
-                      <td className="px-4 py-3 text-center text-gray-700 font-semibold">
-                        {paidOrdersCount}
-                      </td>
-                      <td className="px-4 py-3 text-center text-indigo-600 font-semibold">
-                        {codOrdersCount}
-                      </td>
-                      <td className="px-4 py-3 text-center text-green-600 font-semibold">
-                        {deliveredOrdersCount}
-                      </td>
-                      <td className="px-4 py-3 text-center text-purple-600 font-semibold">
-                        {shippedOrdersCount}
-                      </td>
-                      <td className="px-4 py-3 text-center text-blue-600 font-semibold">
-                        {processingOrdersCount}
-                      </td>
-                      <td className="px-4 py-3 text-center text-amber-600 font-semibold">
-                        {pendingOrdersCount}
-                      </td>
-                    </tr>
-                  );
-                })
-              ) : (
-                <tr>
-                  <td colSpan={8} className="px-4 py-6 text-center text-gray-400">
-                    No seller status records found.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
     </div>
   );
 };

@@ -157,7 +157,7 @@ const SellerProfile = () => {
 
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_URL}/seller/profile/${user.email}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/seller/store-profile`,
         { validateStatus: (status) => status < 500 }
       );
 
@@ -272,7 +272,7 @@ const SellerProfile = () => {
 
     try {
       const url = hasProfile 
-        ? `${process.env.NEXT_PUBLIC_API_URL}/seller/update-profile/${user?.email}`
+        ? `${process.env.NEXT_PUBLIC_API_URL}/seller/update-profile/${encodeURIComponent(profileData.userEmail || user?.email || '')}`
         : `${process.env.NEXT_PUBLIC_API_URL}/seller/create-profile`;
       
       const method = hasProfile ? 'put' : 'post';
@@ -286,7 +286,7 @@ const SellerProfile = () => {
       );
 
       if (response.status === 201 || response.status === 200) {
-        toast.success(hasProfile ? "✅ Profile updated successfully!" : "✅ Seller profile created successfully!");
+        toast.success(hasProfile ? "✅ Profile updated successfully!" : "✅ Store profile created successfully!");
         setHasProfile(true);
         setIsEditing(false);
         if (!hasProfile) {
@@ -304,7 +304,7 @@ const SellerProfile = () => {
     return (
       <div className="p-8 bg-white rounded-lg shadow-md max-w-2xl mx-auto">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-800">Seller Profile</h2>
+          <h2 className="text-2xl font-bold text-gray-800">Store Profile</h2>
           <button
             onClick={() => setIsEditing(true)}
             className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition"
@@ -320,12 +320,6 @@ const SellerProfile = () => {
           <div>
             <label className="block text-sm font-medium text-gray-700">Brand Slug</label>
             <p className="mt-1 text-lg text-blue-600">{profileData.brand.slug}</p>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700">Store URL</label>
-            <p className="mt-1 text-lg text-green-600">
-              {window.location.origin}/stores/{profileData.brand.slug}
-            </p>
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700">Description</label>
@@ -386,7 +380,7 @@ const SellerProfile = () => {
     <div className="p-8 bg-white rounded-lg shadow-md max-w-2xl mx-auto">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold text-gray-800">
-          {hasProfile ? 'Edit Seller Profile' : 'Create Seller Profile'}
+          {hasProfile ? 'Edit Store Profile' : 'Create Store Profile'}
         </h2>
         {hasProfile && (
           <button
@@ -808,7 +802,7 @@ const SellerProfile = () => {
         >
           {loading 
             ? (hasProfile ? 'Updating Profile...' : 'Creating Profile...') 
-            : (hasProfile ? 'Update Profile' : 'Create Seller Profile')
+            : (hasProfile ? 'Update Profile' : 'Create Store Profile')
           }
         </button>
       </form>
@@ -818,7 +812,7 @@ const SellerProfile = () => {
 
 export default function ProtectedPage() {
   return (
-    <WithAuth requiredRoles={["seller"]}>
+    <WithAuth requiredRoles={["admin"]}>
       <SellerProfile />
     </WithAuth>
   );

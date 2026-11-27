@@ -33,9 +33,9 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import PaymentCell from "@/app/(commonLayout)/components/shared/pay-seller";
 import AdminOrderSkeleton from "../components/skeleton/AdminOrdersSkeleton";
-import TrackingStatus from "../../../(sellerDashboard)/seller/components/TrackingStatus";
-import OrderTrackingModal from "../../../(sellerDashboard)/seller/components/OrderTrackingModal";
-import ShipOrderModal from "../../../(sellerDashboard)/seller/components/ShipOrderModal";
+import TrackingStatus from "@/app/dashboard/components/orders/TrackingStatus";
+import OrderTrackingModal from "@/app/dashboard/components/orders/OrderTrackingModal";
+import ShipOrderModal from "@/app/dashboard/components/orders/ShipOrderModal";
 import ManualRefundModal from "./ManualRefundModal";
 import PartialDispatchModal from "./PartialDispatchModal";
 import { MultiSelectFilter, FilterOption } from "./MultiSelectFilter";

@@ -334,7 +334,7 @@ const NotificationBell = ({ className = "", onNotificationRead }: NotificationBe
           {notifications.length > 0 && (
             <div className="p-3 border-t border-gray-200 text-center">
               <a
-                href={user?.role === 'seller' ? '/dashboard/seller/notifications' : '/dashboard/user/notifications'}
+                href={'/dashboard/user/notifications'}
                 className="text-sm text-blue-600 hover:text-blue-800 font-medium min-h-[44px] inline-flex items-center justify-center"
                 onClick={() => setIsOpen(false)}
               >

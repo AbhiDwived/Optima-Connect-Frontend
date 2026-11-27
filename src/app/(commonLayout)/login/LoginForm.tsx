@@ -28,7 +28,6 @@ const LoginForm = () => {
 
   const getRedirectPath = (role: string) => {
     if (role === "admin") return "/dashboard/admin";
-    if (role === "seller") return "/dashboard/seller";
     if (role === "marketing") return "/dashboard/marketing";
     return "/";
   };

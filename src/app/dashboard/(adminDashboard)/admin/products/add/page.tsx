@@ -244,29 +244,22 @@ const AddProduct = () => {
   }, []);
 
   const fetchBrandSlug = useCallback(async () => {
-    if (!user?.email || user.role !== 'seller') {
-      setBrandSlug('seller');
-      return;
-    }
-
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_URL}/seller/profile/${user.email}`,
-        { 
+        `${process.env.NEXT_PUBLIC_API_URL}/seller/store-profile`,
+        {
           validateStatus: (status) => status < 500,
           timeout: 5000
         }
       );
-      
+
       if (response.status === 200 && response.data?.success) {
         setBrandSlug(response.data.data?.brand?.slug || 'seller');
       } else {
         setBrandSlug('seller');
       }
-    } catch (error: any) {
+    } catch {
       setBrandSlug('seller');
-      if (error.response?.status >= 500) {
-      }
     }
   }, [user?.email, user?.role]);
 
@@ -555,9 +548,9 @@ const AddProduct = () => {
         setCustomCategory("");
         setTimeout(() => {
           if (productId) {
-            window.location.href = `/dashboard/seller/products/${productId}`;
+            window.location.href = `/dashboard/admin/products/${productId}`;
           } else {
-            window.location.href = "/dashboard/seller/products";
+            window.location.href = "/dashboard/admin/products";
           }
         }, 1500);
       } else {
@@ -1117,7 +1110,7 @@ const AddProduct = () => {
         {loading && (
           <div className="container mx-auto p-6">
             <h1 className="text-4xl font-bold text-center text-navy-blue mb-10">
-              Seller Analytics Dashboard
+              Add Product
             </h1>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
@@ -1525,7 +1518,7 @@ const AddProduct = () => {
 
 export default function ProtectedPage() {
   return (
-    <WithAuth requiredRoles={["seller"]}>
+    <WithAuth requiredRoles={["admin"]}>
       <AddProduct />
     </WithAuth>
   );

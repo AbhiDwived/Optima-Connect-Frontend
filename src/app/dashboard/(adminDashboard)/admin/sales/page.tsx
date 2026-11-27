@@ -43,8 +43,8 @@ import {
   CheckSquare,
   ExternalLink,
 } from "lucide-react";
-import TrackingStatus from "../../../(sellerDashboard)/seller/components/TrackingStatus";
-import OrderTrackingModal from "../../../(sellerDashboard)/seller/components/OrderTrackingModal";
+import TrackingStatus from "@/app/dashboard/components/orders/TrackingStatus";
+import OrderTrackingModal from "@/app/dashboard/components/orders/OrderTrackingModal";
 
 const MONTH_NAMES = [
   "January",
