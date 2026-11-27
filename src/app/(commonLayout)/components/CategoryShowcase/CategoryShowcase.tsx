@@ -128,7 +128,7 @@ export default async function CategoryShowcase({
       : getCategory(category),
     initialProducts && initialProducts.length > 0
       ? Promise.resolve(initialProducts)
-      : fetchJson<Product>(`/product/category/${category}?compact=true&page=1&limit=${limit}`, 3600),
+      : fetchJson<Product>(`/product/category/${category}?compact=true&page=1&limit=${limit}&sort=price_desc`, 3600),
     initialFacets
       ? Promise.resolve(initialFacets)
       : fetchData<CategoryFacets>(`/product/category/${category}/facets`, 3600),
