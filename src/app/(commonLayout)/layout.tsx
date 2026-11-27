@@ -63,7 +63,6 @@ interface DashboardLayoutProps {
 
 export default async function DashboardLayout({ children }: DashboardLayoutProps) {
   const initialBanners = await getActiveBannersByType();
-  const hasAnnouncement = true;
   const hasFooterBanner = (initialBanners[BannerType.FOOTER]?.length || 0) > 0;
   const hasPopupBanner = (initialBanners[BannerType.POPUP]?.length || 0) > 0;
 
@@ -72,11 +71,6 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
       <div
         id="app-root-shell"
         className="min-h-screen flex flex-col bg-[#F8FAFC]"
-        style={
-          hasAnnouncement
-            ? ({ "--fixed-header-height": "calc(var(--navbar-height) + 27px)" } as React.CSSProperties)
-            : undefined
-        }
       >
         <Header />
 
