@@ -89,12 +89,12 @@ interface CategoryListItem {
 }
 
 const HOMEPAGE_SHOWCASE_SLUGS = [
-  "thermal-imager",
-  "spectrum-analyzer",
-  "dc-electronic-load-tester",
-  "oscilloscope",
-  "soldering-station",
-  "thickness-gages",
+  "thermal-cameras",
+  "spectrum-analyzers",
+  "dc-electronic-loads",
+  "oscilloscopes",
+  "soldering-stations",
+  "thickness-gauges",
 ];
 
 const FEATURED_CATEGORY_SLUGS = [
