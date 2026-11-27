@@ -10,6 +10,7 @@ import type { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 interface MenuProduct {
   _id: string;
   name: string;
+  brand?: string;
   urlSlug?: string;
   price?: number;
   finalPrice?: number;
@@ -170,35 +171,52 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
 
           {/* Column 3: all products of the hovered sub-category */}
           {sub && (
-            <div className="w-80 h-full bg-white border border-gray-200 -ml-px shadow-lg p-3 flex flex-col rounded-r-xl">
+            <div className="w-96 h-full bg-white border border-gray-200 -ml-px shadow-lg p-3 flex flex-col rounded-r-xl">
               <Link href={`/category/${sub.slug}`} prefetch={false} className="block text-sm font-bold text-[#0B3366] hover:text-[#C24500] mb-2 px-2 truncate">
                 {sub.name}
                 {products ? ` (${products.length})` : ""} → View page
               </Link>
-              <ul className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col gap-0.5">
+              <ul className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col divide-y divide-gray-100">
                 {!products && <li className="px-2 py-3 text-sm text-gray-400">Loading…</li>}
                 {products?.length === 0 && <li className="px-2 py-3 text-sm text-gray-400">No products yet.</li>}
                 {products?.map((p) => {
-                  const price = p.finalPrice || p.price || 0;
+                  const mrp = p.price || 0;
+                  const selling = p.finalPrice || mrp;
+                  const hasDiscount = mrp > 0 && selling > 0 && selling < mrp;
                   return (
                     <li key={p._id}>
                       <Link
                         href={`/product/${p.urlSlug || p._id}`}
                         prefetch={false}
-                        className="flex items-center gap-2.5 px-2 py-1.5 rounded-md hover:bg-orange-50 group/p"
+                        className="flex items-center gap-3 px-2 py-2 rounded-md hover:bg-orange-50/60 group/p"
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={p.image ? getOptimizedImageUrl(p.image, "400") || p.image : "/placeholder-category.svg"}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          className="w-10 h-10 shrink-0 object-contain rounded border border-gray-100 bg-white"
-                        />
-                        <span className="flex-1 min-w-0">
-                          <span className="block text-[13px] leading-snug text-gray-800 group-hover/p:text-[#C24500] line-clamp-2">{p.name}</span>
-                          <span className="block text-xs font-semibold text-[#C24500]">
-                            {p.isPriceOnRequest || !price ? "Price on request" : `${inr(price)} + GST`}
+                        <span className="relative h-10 w-10 flex-shrink-0 rounded-lg bg-gray-50 border border-gray-200/70 overflow-hidden">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={p.image ? getOptimizedImageUrl(p.image, "400") || p.image : "/placeholder-category.svg"}
+                            alt={p.name}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-contain p-0.5 group-hover/p:scale-105 transition duration-200"
+                          />
+                        </span>
+                        <span className="flex flex-col flex-grow min-w-0">
+                          <span className="text-xs font-semibold line-clamp-1 leading-snug text-gray-800 group-hover/p:text-[#ff6600]" title={p.name}>
+                            {p.name}
+                          </span>
+                          <span className="flex items-center justify-between gap-2 mt-0.5">
+                            <span className="text-[11px] text-gray-400 truncate">{p.brand || ""}</span>
+                            <span className="flex items-center gap-1.5 shrink-0 text-xs">
+                              {p.isPriceOnRequest || !selling ? (
+                                <span className="text-[#ff6600] font-bold text-xs">Price on request</span>
+                              ) : (
+                                <>
+                                  {hasDiscount && <span className="text-gray-400 line-through text-[11px]">{inr(mrp)}</span>}
+                                  <span className="text-[#ff6600] font-bold text-xs">{inr(selling)}</span>
+                                  <span className="text-[10px] text-gray-500">+ GST</span>
+                                </>
+                              )}
+                            </span>
                           </span>
                         </span>
                       </Link>
