@@ -6,6 +6,17 @@
  */
 
 export const REDIRECT_MAP: Record<string, string> = {
+  // Categories merged / removed in the 2026-11-27 category restructure
+  "/category/spanner-wrench": "/category/wrenches-torque-tools",
+  "/category/outside-micrometer": "/category/precision-micrometer",
+  "/category/pressure-washer-accessories": "/category/pressure-washer",
+  "/category/networking-and-a-v-connectors": "/category/networking-av-cables",
+  "/category/computer-cables-and-connectors": "/category/networking-av-cables",
+  "/category/rulers": "/category/measuring-marking-tools",
+  "/category/leads-and-connectors": "/category/test-probes-leads",
+  "/category/nut-driver": "/category",
+  "/category/accessories": "/category",
+  "/category/av-cables": "/category",
   // Existing product slug redirects
   "/product/yihua-878d-hot-air-rework-station-with-soldering-iron-yihua": "/product/yihua-878d-hot-air-rework-station-with-soldering-iron",
   "/product/fnirsi-dso152-mini-oscilloscope-kit": "/product/fnirsi-dso152-mini-oscilloscope",

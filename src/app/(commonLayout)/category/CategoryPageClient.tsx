@@ -10,6 +10,7 @@ import WebPageSchema from "../../components/seo/WebPageSchema";
 import FaqSchema from "../../components/seo/FaqSchema";
 import { sanitizeHtml } from "@/lib/utils/sanitizeHtml";
 import { buildWhatsAppUrl, SUPPORT_PHONE_FORMATTED } from "@/lib/constants/contact";
+import type { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 
 interface Category {
   _id: string;
@@ -47,6 +48,7 @@ interface CategoryPageClientProps {
   totalPages?: number;
   itemsPerPage?: number;
   initialCustomContent?: CustomPageContent | null;
+  tree?: CategoryTreeNode[];
 }
 
 const DEFAULT_FAQS = [
@@ -105,6 +107,7 @@ export default function CategoryPageClient({
   totalPages = 1,
   itemsPerPage = 35,
   initialCustomContent,
+  tree = [],
 }: CategoryPageClientProps) {
   const [customContent, setCustomContent] = useState<CustomPageContent | null>(initialCustomContent || null);
 
@@ -237,7 +240,54 @@ export default function CategoryPageClient({
           )}
         </div>
 
-        <div id="category-grid-section" className="space-y-3 sm:space-y-4 pb-4 sm:pb-6 border-b border-gray-200/80">
+        {tree.length > 0 ? (
+          <div id="category-grid-section" className="space-y-6 sm:space-y-8 pb-4 sm:pb-6 border-b border-gray-200/80">
+            <div className="flex items-center justify-between border-b pb-2 sm:pb-3">
+              <h2 className="text-lg sm:text-xl font-bold text-gray-900">Explore Available Categories</h2>
+              <span className="text-xs sm:text-sm text-gray-500">
+                {tree.length} Main Categories · {tree.reduce((n, m) => n + m.children.length, 0)} Sub-categories
+              </span>
+            </div>
+            {tree.map((main) => (
+              <div key={main._id} className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0B3366]">
+                    <Link href={`/category/${main.slug}`} className="hover:text-orange-700">
+                      {main.name}
+                    </Link>
+                  </h3>
+                  <Link href={`/category/${main.slug}`} className="text-xs sm:text-sm font-semibold text-orange-700 hover:underline">
+                    View all {main.productCount ? `(${main.productCount})` : ""} →
+                  </Link>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-2.5 sm:gap-3 w-full">
+                  {main.children.map((sub) => (
+                    <Link
+                      key={sub._id}
+                      href={`/category/${sub.slug}`}
+                      className="group border rounded-lg bg-white shadow-xs hover:shadow-md transition flex flex-col items-center text-center p-2 sm:p-3 hover:border-orange-600"
+                    >
+                      <div className="w-14 h-14 sm:w-20 sm:h-20 relative rounded-md overflow-hidden bg-gray-50">
+                        <CategoryImage
+                          src={sub.image || "/placeholder-category.svg"}
+                          alt={`${sub.name} category`}
+                          fill
+                          loading="lazy"
+                          sizes="(max-width: 640px) 56px, 80px"
+                          className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      <span className="mt-1.5 text-xs sm:text-sm font-medium text-gray-800 group-hover:text-orange-700 transition truncate w-full block">
+                        {sub.name}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div id="category-grid-section" className="space-y-3 sm:space-y-4 pb-4 sm:pb-6 border-b border-gray-200/80">
           <div className="flex items-center justify-between border-b pb-2 sm:pb-3">
             <h2 className="text-lg sm:text-xl font-bold text-gray-900">Explore Available Categories</h2>
             <span className="text-xs sm:text-sm text-gray-500">
@@ -345,6 +395,7 @@ export default function CategoryPageClient({
             </>
           )}
         </div>
+        )}
 
         <div className="cv-auto space-y-4 pb-6 border-b border-gray-200/80">
           {bottomContentHtml ? (

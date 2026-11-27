@@ -535,6 +535,33 @@ const CategoryProductsPage = async ({
         )}
 
 
+        {Array.isArray((category as any)?.children) && (category as any).children.length > 0 && (
+          <div className="px-4 mb-4 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              Sub-categories:
+            </span>
+            {(category as any).children.map((sub: { _id: string; name: string; slug: string }) => (
+              <Link
+                key={sub._id}
+                href={`/category/${sub.slug}`}
+                prefetch={false}
+                className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-orange-50 text-orange-800 hover:bg-orange-100 transition-colors border border-orange-200"
+              >
+                {sub.name}
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {(category as any)?.parent?.slug && (
+          <div className="px-4 mb-3 text-sm text-gray-600">
+            Part of{" "}
+            <Link href={`/category/${(category as any).parent.slug}`} prefetch={false} className="font-semibold text-orange-700 hover:underline">
+              {(category as any).parent.name}
+            </Link>
+          </div>
+        )}
+
         {categoryBrands.length > 0 && (
           <div className="px-4 mb-4 flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">

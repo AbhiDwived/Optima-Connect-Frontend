@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import Banner from "./components/shared/Banner";
 import HeroCategorySidebar from "./components/ui/HeroCategorySidebar";
+import { getCategoryTree } from "@/lib/catalog/categoryTree";
 import CategoryCarouselSection, { getCarouselCategories } from "./components/ui/CategoryCarouselSection";
 import BreadcrumbSchema from "@/app/components/seo/BreadcrumbSchema";
 import JsonLd from "@/app/components/seo/JsonLd";
@@ -242,7 +243,7 @@ async function HomepageCatalogSections({ homeData }: { homeData?: any }) {
 }
 
 const HomePage = async () => {
-  const homeData = await getAggregatedHomepageData();
+  const [homeData, categoryTree] = await Promise.all([getAggregatedHomepageData(), getCategoryTree()]);
   const rawCategories = homeData?.categories || [];
   const carouselCategoriesPruned = rawCategories
     .map((c: any) => ({
@@ -326,7 +327,7 @@ const HomePage = async () => {
         </h1>
 
         <div className="lg:flex lg:items-stretch lg:gap-3 lg:px-4 lg:pt-3">
-          <HeroCategorySidebar categories={carouselCategoriesPruned} />
+          <HeroCategorySidebar categories={carouselCategoriesPruned} tree={categoryTree} />
           <div className="flex-1 min-w-0 lg:rounded-xl lg:overflow-hidden">
             <Banner />
           </div>

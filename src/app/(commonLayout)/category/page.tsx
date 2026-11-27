@@ -1,3 +1,4 @@
+import { getCategoryTree } from "@/lib/catalog/categoryTree";
 import { cache } from "react";
 import { Metadata } from "next";
 import CategoryPageClient from "./CategoryPageClient";
@@ -129,9 +130,10 @@ export default async function CategoryIndexPage({
 }) {
   const resolvedSearchParams = await searchParams;
   const page = Math.max(1, Number(resolvedSearchParams?.page) || 1);
-  const [{ categories, total, totalPages }, customContent] = await Promise.all([
+  const [{ categories, total, totalPages }, customContent, tree] = await Promise.all([
     getCategoriesData(page, PER_PAGE),
     getCategoryPageContent(),
+    getCategoryTree(),
   ]);
 
   return (
@@ -142,6 +144,7 @@ export default async function CategoryIndexPage({
       totalPages={totalPages}
       itemsPerPage={PER_PAGE}
       initialCustomContent={customContent}
+      tree={tree}
     />
   );
 }
