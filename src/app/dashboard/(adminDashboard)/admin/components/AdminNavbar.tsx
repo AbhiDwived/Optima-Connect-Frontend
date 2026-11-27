@@ -46,10 +46,12 @@ const AdminNavbar = ({ onMenuClick }: AdminNavbarProps) => {
           <MoreVertical size={24} />
         </button>
 
-        <Link href="/" className="text-white font-bold text-xl tracking-wide">
-          <span className="text-[#F39C12]">Industry</span>
-          <span className="text-white">Guru</span>
-          <span className="text-[#F6550C] ml-2">Admin</span>
+        <Link href="/" className="flex items-center gap-2" aria-label="Optima Connect home">
+          <span className="bg-white rounded-md px-2 py-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Optima Connect" width={120} height={38} className="h-8 w-auto" />
+          </span>
+          <span className="text-[#F47A20] font-bold text-lg">Admin</span>
         </Link>
       </div>
 

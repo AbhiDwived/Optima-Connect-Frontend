@@ -11,25 +11,21 @@ interface StaticHeroBannerProps {
 export default function StaticHeroBanner({ firstBanner }: StaticHeroBannerProps) {
   if (!firstBanner?.imageUrl) {
     return (
-      <div
+      <a
         id="hero-banner-section"
-        className="relative bg-gray-900 h-[clamp(190px,44vw,281px)] min-[768px]:h-[clamp(281px,14.73vw_+_167.87px,380px)] min-[1440px]:h-[clamp(380px,20.83vw_+_80px,480px)] overflow-hidden"
+        href="/products"
+        aria-label="Optima Connect – Your trusted partner in industrial solutions. Browse products"
+        className="relative block bg-[#f4f6f9] h-[clamp(140px,37vw,281px)] min-[768px]:h-[clamp(281px,14.73vw_+_167.87px,380px)] min-[1440px]:h-[clamp(380px,20.83vw_+_80px,480px)] overflow-hidden"
       >
-        <div className="relative z-10 w-full h-full px-4 sm:px-8 py-3 flex flex-col items-center justify-center text-center">
-          <h2 className="text-lg sm:text-2xl md:text-4xl font-extrabold text-white mb-1.5 sm:mb-3 tracking-tight drop-shadow-md">
-            Industrial Tools & Hardware
-          </h2>
-          <p className="text-xs sm:text-sm md:text-base text-gray-200 mb-2 sm:mb-4 max-w-2xl drop-shadow">
-            Discover wide range of testing and measuring instruments, power tools and accessories at Optima Connect.
-          </p>
-          <a
-            href="/products"
-            className="inline-block bg-[#F85606] hover:bg-[#d04500] text-white font-semibold px-4 sm:px-6 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm shadow hover:shadow-lg transition-all transform hover:-translate-y-0.5"
-          >
-            Get Quote
-          </a>
-        </div>
-      </div>
+        <Image
+          src="/images/optima-hero-banner.webp"
+          alt="Optima Connect – Your trusted partner in industrial solutions: tools, hardware and machine spare parts"
+          fill
+          priority
+          sizes="100vw"
+          className="object-contain sm:object-cover object-center"
+        />
+      </a>
     );
   }
 

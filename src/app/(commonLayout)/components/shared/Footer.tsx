@@ -7,12 +7,11 @@ const FooterSSR = () => {
       <div className="container mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8">
           <div className="lg:col-span-1">
-            <Link href="/" className="inline-block py-1">
-              <div className="text-white font-bold text-xl tracking-wide">
-                <span className="text-[#F39C12]">OPTIMA</span>
-                <span className="text-white"> CONNECT PVT. LTD.</span>
-              </div>
+            <Link href="/" className="inline-block bg-white rounded-lg px-3 py-2" aria-label="Optima Connect home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="Optima Connect" width={200} height={64} className="h-12 w-auto" />
             </Link>
+            <p className="text-white font-semibold text-sm mt-2 tracking-wide">OPTIMA CONNECT PVT. LTD.</p>
             <div className="text-xs sm:text-sm text-gray-200 leading-relaxed mt-2 space-y-1">
               <p>CIN : U47912UP2023PTC193933</p>
               <p className="font-semibold text-white">GSTIN : 09AAECO2485N1ZU</p>
