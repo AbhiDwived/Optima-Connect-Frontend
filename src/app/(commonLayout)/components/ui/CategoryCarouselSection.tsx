@@ -51,8 +51,8 @@ export default async function CategoryCarouselSection({
     return null;
   }
 
-  // Display top 24 active categories dynamically from database, pruned of internal DB fields
-  const listToUse: Category[] = categories.slice(0, 24).map((c) => ({
+  // All active categories, in order, pruned of internal DB fields
+  const listToUse: Category[] = categories.map((c) => ({
     _id: String(c._id || c.slug),
     name: String(c.name || ""),
     slug: String(c.slug || ""),

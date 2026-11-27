@@ -2,6 +2,11 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "./lib/sitemapUtils";
 
 export default function robots(): MetadataRoute.Robots {
+  // Search indexing is OFF until ALLOW_INDEXING=true is set in .env (then rebuild).
+  if (process.env.ALLOW_INDEXING !== "true") {
+    return { rules: [{ userAgent: "*", disallow: "/" }] };
+  }
+
   const commonPublicAllow = [
     "/",
     "/blog",

@@ -21,6 +21,9 @@ export interface IndexNowResponse {
 }
 
 export async function submitToIndexNow(urls: string[]): Promise<IndexNowResponse> {
+  if (process.env.ALLOW_INDEXING !== "true") {
+    return { success: false, message: "Indexing disabled (ALLOW_INDEXING is not true)" };
+  }
   if (!urls || urls.length === 0) {
     return { success: false, message: "No URLs provided" };
   }

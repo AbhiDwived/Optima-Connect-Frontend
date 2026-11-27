@@ -233,7 +233,6 @@ const HomePage = async () => {
   const homeData = await getAggregatedHomepageData();
   const rawCategories = homeData?.categories || [];
   const carouselCategoriesPruned = rawCategories
-    .slice(0, 24)
     .map((c: any) => ({
       _id: String(c._id || ""),
       name: String(c.name || ""),

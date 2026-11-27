@@ -55,14 +55,35 @@ export default function CategorySection({ categories }: Props) {
     }
   }, []);
 
-  // Auto-advance the slider; pauses while the visitor hovers or touches it.
+  // Continuous marquee: every category scrolls past in order, then the list repeats seamlessly.
+  // Pauses while the visitor hovers or touches it.
   const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  pausedRef.current = paused;
   useEffect(() => {
-    if (paused || !categories?.length) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(handleNext, 3000);
-    return () => window.clearInterval(id);
-  }, [paused, handleNext, categories?.length]);
+    const container = scrollContainerRef.current;
+    if (!container || !categories?.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let last = performance.now();
+    let pos = container.scrollLeft;
+    const speed = 40; // px per second
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      if (!pausedRef.current) {
+        const half = container.scrollWidth / 2;
+        pos += (speed * dt) / 1000;
+        if (pos >= half) pos -= half;
+        container.scrollLeft = pos;
+      } else {
+        pos = container.scrollLeft;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [categories?.length]);
 
   if (!categories || categories.length === 0) {
     return (
@@ -79,9 +100,12 @@ export default function CategorySection({ categories }: Props) {
           Browse Categories
         </h2>
         <div className="flex items-center gap-2">
+          <Link href="/category" prefetch={false} className="hidden sm:inline text-sm font-semibold text-[#C24500] hover:underline mr-1">
+            View All →
+          </Link>
           <button
             type="button"
-            onClick={handlePrev}
+            onClick={() => { setPaused(true); handlePrev(); setTimeout(() => setPaused(false), 2500); }}
             aria-label="Previous categories"
             className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-xs hover:bg-[#F85606] hover:text-white hover:border-[#F85606] transition-all cursor-pointer"
           >
@@ -89,7 +113,7 @@ export default function CategorySection({ categories }: Props) {
           </button>
           <button
             type="button"
-            onClick={handleNext}
+            onClick={() => { setPaused(true); handleNext(); setTimeout(() => setPaused(false), 2500); }}
             aria-label="Next categories"
             className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-xs hover:bg-[#F85606] hover:text-white hover:border-[#F85606] transition-all cursor-pointer"
           >
@@ -104,14 +128,16 @@ export default function CategorySection({ categories }: Props) {
         onMouseLeave={() => setPaused(false)}
         onTouchStart={() => setPaused(true)}
         onTouchEnd={() => setTimeout(() => setPaused(false), 4000)}
-        className="flex overflow-x-auto no-scrollbar scroll-smooth py-0.5"
+        className="flex overflow-x-auto no-scrollbar py-0.5"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        {categories.map((category, index) => (
+        {[...categories, ...categories].map((category, index) => (
           <Link
             key={`${category._id}-${index}`}
             href={`/category/${category.slug}`}
             prefetch={false}
+            aria-hidden={index >= categories.length ? true : undefined}
+            tabIndex={index >= categories.length ? -1 : undefined}
             className="flex-shrink-0 w-[28%] sm:w-1/6 md:w-[12.5%] lg:w-[9.09%] xl:w-[8.333333%] min-w-[96px] sm:min-w-[110px] px-1 py-0.5 group flex flex-col items-center text-center"
           >
             <div className="w-full h-full p-1.5 sm:p-2 border border-gray-200 rounded-xl bg-white shadow-xs hover:shadow-md hover:border-orange-300 transition-all flex flex-col items-center justify-between text-center">
@@ -134,20 +160,6 @@ export default function CategorySection({ categories }: Props) {
             </div>
           </Link>
         ))}
-        <Link
-          href="/category"
-          prefetch={false}
-          className="flex-shrink-0 w-[28%] sm:w-1/6 md:w-[12.5%] lg:w-[9.09%] xl:w-[8.333333%] min-w-[96px] sm:min-w-[110px] px-1 py-0.5 group flex flex-col items-center text-center"
-        >
-          <div className="w-full h-full p-1.5 sm:p-2 border border-dashed border-orange-300 rounded-xl bg-orange-50/40 hover:bg-orange-50 hover:border-orange-500 transition-all flex flex-col items-center justify-center text-center min-h-[80px] sm:min-h-[105px]">
-            <span className="text-xs sm:text-sm font-bold text-[#F85606] group-hover:underline">
-              View All →
-            </span>
-            <span className="text-[10px] sm:text-xs text-gray-500 mt-1">
-              All Categories
-            </span>
-          </div>
-        </Link>
       </div>
     </section>
   );

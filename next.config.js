@@ -163,7 +163,13 @@ const nextConfig = {
       ? "public, max-age=31536000, immutable"
       : "no-store";
 
+    // Search indexing is OFF until ALLOW_INDEXING=true is set in .env (then rebuild).
+    const noIndex = process.env.ALLOW_INDEXING !== "true"
+      ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] }]
+      : [];
+
     return [
+      ...noIndex,
       {
         source: "/_next/static/(.*)",
         headers: [
