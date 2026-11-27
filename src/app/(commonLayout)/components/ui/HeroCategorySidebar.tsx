@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, LayoutGrid } from "lucide-react";
 import CategoryImage from "./CategoryImage";
+import SubCategoryFlyout from "./SubCategoryFlyout";
 import type { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 
 interface SidebarCategory {
@@ -78,26 +79,7 @@ export default function HeroCategorySidebar({
                 <span className="flex-1 truncate font-medium">{main.name}</span>
                 <ChevronRight className="w-4 h-4 text-gray-300 group-hover/main:text-[#C24500]" />
               </Link>
-              <div className="hidden group-hover/main:block absolute left-full top-0 ml-1 w-80 h-full bg-white border border-gray-200 rounded-xl shadow-lg p-4 overflow-y-auto">
-                <Link href={`/category/${main.slug}`} prefetch={false} className="block text-base font-bold text-[#0B3366] hover:text-[#C24500] mb-3">
-                  {main.name} →
-                </Link>
-                <ul className="flex flex-col gap-0.5">
-                  {main.children.map((sub) => (
-                    <li key={sub._id}>
-                      <Link
-                        href={`/category/${sub.slug}`}
-                        prefetch={false}
-                        className="flex items-center gap-2 px-2 py-1.5 rounded-md text-sm text-gray-700 hover:bg-orange-50 hover:text-[#C24500]"
-                      >
-                        <Thumb src={sub.image} name={sub.name} />
-                        <span className="truncate">{sub.name}</span>
-                        {sub.productCount ? <span className="ml-auto text-xs text-gray-400">{sub.productCount}</span> : null}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <SubCategoryFlyout main={main} />
             </li>
           ))}
         </ul>
