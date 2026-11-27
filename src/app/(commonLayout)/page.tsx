@@ -3,7 +3,7 @@ import { cache } from "react";
 import Banner from "./components/shared/Banner";
 import HeroCategorySidebar from "./components/ui/HeroCategorySidebar";
 import { getCategoryTree } from "@/lib/catalog/categoryTree";
-import CategoryCarouselSection, { getCarouselCategories } from "./components/ui/CategoryCarouselSection";
+import { getCarouselCategories } from "./components/ui/CategoryCarouselSection";
 import BreadcrumbSchema from "@/app/components/seo/BreadcrumbSchema";
 import JsonLd from "@/app/components/seo/JsonLd";
 import { SITE_URL } from "@/app/components/seo/seoConstants";
@@ -332,7 +332,6 @@ const HomePage = async () => {
             <Banner />
           </div>
         </div>
-        <CategoryCarouselSection initialCategories={carouselCategoriesPruned.length > 0 ? carouselCategoriesPruned : undefined} />
 
         <HomepageCatalogSections homeData={homeData} />
 
