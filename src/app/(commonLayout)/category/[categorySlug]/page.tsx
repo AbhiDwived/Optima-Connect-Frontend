@@ -534,23 +534,6 @@ const CategoryProductsPage = async ({
           )
         )}
 
-        {/* Pan-India B2B Industrial Hub Delivery & GST Trust Strip */}
-        <div className="mx-4 mb-3 px-3 py-2 text-xs text-gray-700 bg-amber-50/70 border border-amber-200/80 rounded-lg flex flex-wrap items-center justify-between gap-2 shadow-2xs">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-orange-600 text-white shrink-0 text-[11px] font-bold">
-              ✓
-            </span>
-            <p className="leading-snug">
-              <strong className="text-gray-900 font-semibold">Pan-India B2B Supply:</strong> Fast courier dispatch with standard GST tax invoice to <span className="font-medium text-gray-900">Pune, Chennai, Coimbatore, Ludhiana, Ahmedabad, Bengaluru, Jamshedpur</span> &amp; 100+ manufacturing clusters.
-            </p>
-          </div>
-          <Link
-            href="/bulk-order"
-            className="inline-flex items-center gap-1 font-semibold text-orange-700 hover:text-orange-800 hover:underline shrink-0 text-xs"
-          >
-            Bulk RFQ Quotation &rarr;
-          </Link>
-        </div>
 
         {categoryBrands.length > 0 && (
           <div className="px-4 mb-4 flex flex-wrap items-center gap-2">
