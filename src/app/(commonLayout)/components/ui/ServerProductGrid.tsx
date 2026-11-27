@@ -162,22 +162,27 @@ export default function ServerProductGrid({
                   <span className="text-gray-700 font-medium truncate">{product.category?.replace(/[<>"'&]/g, "") || ""}</span>
                 </p>
 
-                <div className="flex items-baseline flex-wrap gap-1.5 pt-0.5">
-                  {isDiscounted ? (
-                    <>
-                      <span className="text-[#9A3412] font-bold text-xs sm:text-sm">
-                        ₹{formatPrice(sellingPrice)}
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-gray-600 line-through">
-                        ₹{formatPrice(originalPrice)}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-gray-900 font-bold text-xs sm:text-sm">
-                      ₹{formatPrice(originalPrice)}
+                <div className="pt-0.5 text-[10px] sm:text-[11px] leading-tight space-y-0.5">
+                  <div className="flex items-center justify-between gap-1 whitespace-nowrap">
+                    <span className="text-gray-500 truncate">
+                      {isDiscounted ? (
+                        <>
+                          MRP: <span className="line-through">₹{formatPrice(originalPrice)}</span>
+                        </>
+                      ) : null}
                     </span>
-                  )}
-                  <span className="text-[10px] text-gray-600">+ {getGstRate(product)}% GST</span>
+                    <span
+                      className={`font-semibold shrink-0 ${
+                        product.stockQuantity <= 0 ? "text-red-700" : product.stockQuantity < 5 ? "text-red-800" : "text-green-700"
+                      }`}
+                    >
+                      {product.stockQuantity <= 0 ? "Out of Stock" : product.stockQuantity < 5 ? `Only ${product.stockQuantity} left` : "In Stock"}
+                    </span>
+                  </div>
+                  <div className="whitespace-nowrap overflow-hidden">
+                    <span className="text-[#9A3412] font-bold text-[11px] sm:text-xs">₹{formatPrice(isDiscounted ? sellingPrice : originalPrice)}</span>
+                    <span className="text-gray-600">+{getGstRate(product)}% GST</span>
+                  </div>
                 </div>
 
                 {(product.totalReviews || 0) > 0 && (
@@ -190,21 +195,6 @@ export default function ServerProductGrid({
                   </div>
                 )}
 
-                <div
-                  className={`ig-card-stock ${
-                    product.stockQuantity <= 0
-                      ? "text-red-700"
-                      : product.stockQuantity < 5
-                      ? "text-red-800"
-                      : "text-green-700"
-                  }`}
-                >
-                  {product.stockQuantity <= 0
-                    ? "Out of Stock"
-                    : product.stockQuantity < 5
-                    ? `Only ${product.stockQuantity} left`
-                    : "In Stock"}
-                </div>
               </div>
             </Link>
 
