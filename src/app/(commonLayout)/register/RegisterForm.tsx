@@ -72,16 +72,6 @@ const RegisterForm = () => {
           Sign Up
         </h1>
 
-        <div className="mt-3 mb-2 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 border border-orange-200 rounded-lg p-3 text-center shadow-xs">
-          <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-orange-800">
-            <span>🪔</span>
-            <span>Diwali Special Welcome Gift</span>
-            <span>✨</span>
-          </div>
-          <p className="text-[12px] text-gray-700 mt-1">
-            Register today to unlock <strong className="text-orange-600 font-semibold">₹900 Vouchers (3x ₹300 OFF)</strong> on Total &gt; ₹4,999!
-          </p>
-        </div>
 
         {error && <p className="text-red-500 text-center mt-2">{error}</p>}
         <form onSubmit={handleSubmit} className="mt-3">

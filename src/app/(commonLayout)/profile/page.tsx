@@ -871,11 +871,6 @@ const ProfilePageContent = () => {
                                 {coupon.perUserLimit ? ` • ${coupon.perUserLimit} uses per user` : ''}
                                 {coupon.expiresAt || coupon.expiryDate ? ` • Expires: ${formatDate(coupon.expiresAt || coupon.expiryDate)}` : ''}
                               </p>
-                              {coupon.code === 'DIWALI300' && (
-                                <p className="text-xs font-medium text-orange-600 mt-1">
-                                  🪔 Diwali Special Welcome Voucher (3x ₹300 OFF on Total &gt; ₹4,999)
-                                </p>
-                              )}
                               {coupon.description && (
                                 <p className="text-xs text-gray-600 mt-1">{coupon.description}</p>
                               )}

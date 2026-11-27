@@ -72,7 +72,7 @@ const VerifyOTP = () => {
 
       localStorage.removeItem("signUpEmail");
       localStorage.removeItem("signUpPhone");
-      router.push("/login?verified=true&diwaliGift=true");
+      router.push("/login?verified=true");
     } catch (err: any) {
       setError(err.response?.data?.message || "Verification failed");
     } finally {

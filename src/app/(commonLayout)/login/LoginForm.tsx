@@ -46,14 +46,8 @@ const LoginForm = () => {
     }
 
     const verified = searchParams.get("verified");
-    const diwaliGift = searchParams.get("diwaliGift");
     if (verified === "true") {
-      if (diwaliGift === "true") {
-        toast.success("🎉 Welcome! Your ₹900 Diwali Welcome Vouchers (3x ₹300 OFF on Total > ₹4,999) are unlocked! Login to claim.", {
-          position: "top-center",
-          autoClose: 6000,
-        });
-      } else {
+      {
         toast.success("Account verified successfully! You can now login.", {
           position: "top-center",
           autoClose: 3000,
@@ -170,50 +164,6 @@ const LoginForm = () => {
         Welcome Back!
       </h1>
 
-      {/* Diwali Special Offer Banner on Login */}
-      <div className="mb-6 p-4 rounded-xl bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 border border-amber-300 shadow-sm relative overflow-hidden">
-        <div className="flex items-center justify-between mb-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-orange-900 tracking-wide">
-            <span className="text-base animate-pulse">🪔</span>
-            <span>SHUBH DIWALI OFFER</span>
-            <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin" style={{ animationDuration: '4s' }} />
-          </div>
-          <span className="bg-orange-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
-            ₹900 Pack
-          </span>
-        </div>
-
-        <h2 className="text-base font-extrabold text-gray-900 leading-snug">
-          New Customer? Get <span className="text-orange-600">₹900 Vouchers</span> (3x ₹300 OFF)
-        </h2>
-        <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-          Get Flat <strong className="text-gray-800">₹300 OFF</strong> on every order when your Total Order Amount exceeds <strong className="text-gray-800">₹4,999</strong> (Valid on 3 separate orders)!
-        </p>
-
-        <div className="mt-3 pt-2.5 border-t border-amber-200/80 flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof navigator !== "undefined" && navigator.clipboard) {
-                navigator.clipboard.writeText("DIWALI300");
-                setCopiedCode(true);
-                setTimeout(() => setCopiedCode(false), 2000);
-              }
-            }}
-            className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-md border border-orange-200 text-xs font-mono font-bold text-orange-800 hover:bg-orange-50 transition cursor-pointer"
-            title="Click to copy promo code"
-          >
-            {copiedCode ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5 text-orange-600" />}
-            <span>CODE: <strong className="text-orange-600">{copiedCode ? "COPIED!" : "DIWALI300"}</strong></span>
-          </button>
-          <a
-            href="/register"
-            className="text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 px-3 py-1.5 rounded-md shadow-xs transition inline-flex items-center gap-1"
-          >
-            <span>Sign Up →</span>
-          </a>
-        </div>
-      </div>
 
       {unverifiedEmail && (
         <div className="mb-4 p-4 bg-yellow-50 border border-yellow-300 rounded-lg text-sm text-yellow-800">
@@ -331,7 +281,7 @@ const LoginForm = () => {
 
       <div className="mt-4 text-center">
         <a href="/register" className="text-sm font-semibold text-orange-600 hover:text-orange-700 hover:underline">
-          Don&apos;t have an account? Sign Up &amp; Claim ₹900 Vouchers →
+          Don&apos;t have an account? Sign Up →
         </a>
       </div>
     </div>
