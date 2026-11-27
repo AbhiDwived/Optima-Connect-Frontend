@@ -80,7 +80,8 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   images: {
     remotePatterns: remoteImagePatterns,
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF encoding is several times slower on first view of each image.
+    formats: ["image/webp"],
     minimumCacheTTL: 31536000,
     qualities: [25, 50, 60, 65, 70, 75, 80, 85, 90, 100],
     imageSizes: [32, 64, 96, 128, 256, 384],
