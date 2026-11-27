@@ -12,7 +12,6 @@ import {
   UserCheck,
   ShieldCheck,
   Package,
-  PackagePlus,
   Archive,
   Link2,
   ClipboardList,
@@ -119,11 +118,6 @@ const NAV_SECTIONS: NavSection[] = [
   {
     title: "Product Catalog",
     items: [
-      {
-        label: "Add Product",
-        href: "/dashboard/admin/products/add",
-        icon: PackagePlus,
-      },
       {
         label: "Products",
         href: "/dashboard/admin/products",
