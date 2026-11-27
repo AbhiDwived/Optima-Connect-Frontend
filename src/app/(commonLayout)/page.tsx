@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cache } from "react";
 import Banner from "./components/shared/Banner";
+import HeroCategorySidebar from "./components/ui/HeroCategorySidebar";
 import CategoryCarouselSection, { getCarouselCategories } from "./components/ui/CategoryCarouselSection";
 import BreadcrumbSchema from "@/app/components/seo/BreadcrumbSchema";
 import JsonLd from "@/app/components/seo/JsonLd";
@@ -248,7 +249,7 @@ const HomePage = async () => {
       _id: String(c._id || ""),
       name: String(c.name || ""),
       slug: String(c.slug || ""),
-      image: c.image || undefined,
+      image: c.image || c.bannerImage || undefined,
       bannerImage: c.bannerImage || undefined,
     }));
 
@@ -324,7 +325,12 @@ const HomePage = async () => {
           Industrial Tools &amp; Hardware Store — Get Quotes on Genuine Brands, Supplied Across India
         </h1>
 
-        <Banner />
+        <div className="lg:flex lg:items-stretch lg:gap-3 lg:px-4 lg:pt-3">
+          <HeroCategorySidebar categories={carouselCategoriesPruned} />
+          <div className="flex-1 min-w-0 lg:rounded-xl lg:overflow-hidden">
+            <Banner />
+          </div>
+        </div>
         <CategoryCarouselSection initialCategories={carouselCategoriesPruned.length > 0 ? carouselCategoriesPruned : undefined} />
 
         <HomepageCatalogSections homeData={homeData} />
