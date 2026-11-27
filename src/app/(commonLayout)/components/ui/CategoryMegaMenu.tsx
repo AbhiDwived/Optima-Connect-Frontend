@@ -148,7 +148,7 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
             <Link href={`/category/${main.slug}`} prefetch={false} className="block text-base font-bold text-[#0B3366] hover:text-[#C24500] mb-2 px-2">
               {main.name} →
             </Link>
-            <ul className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-0.5">
+            <ul className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col gap-0.5">
               {main.children.map((c) => (
                 <li key={c._id} onMouseEnter={() => enterSub(c.slug)}>
                   <Link
@@ -175,7 +175,7 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
                 {sub.name}
                 {products ? ` (${products.length})` : ""} → View page
               </Link>
-              <ul className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-0.5">
+              <ul className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col gap-0.5">
                 {!products && <li className="px-2 py-3 text-sm text-gray-400">Loading…</li>}
                 {products?.length === 0 && <li className="px-2 py-3 text-sm text-gray-400">No products yet.</li>}
                 {products?.map((p) => {
