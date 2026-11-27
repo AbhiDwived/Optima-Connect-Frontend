@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, LayoutGrid } from "lucide-react";
 import CategoryImage from "./CategoryImage";
-import SubCategoryFlyout from "./SubCategoryFlyout";
+import CategoryMegaMenu from "./CategoryMegaMenu";
 import type { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 
 interface SidebarCategory {
@@ -64,28 +64,7 @@ export default function HeroCategorySidebar({
 
   // Two-level menu: main categories, sub-categories open to the right on hover.
   if (tree.length > 0) {
-    return (
-      <aside aria-label="Shop by category" className={asideClass}>
-        {header}
-        <ul className="flex-1 min-h-0 overflow-y-auto no-scrollbar py-0.5">
-          {tree.map((main) => (
-            <li key={main._id} className="group/main">
-              <Link
-                href={`/category/${main.slug}`}
-                prefetch={false}
-                className="flex items-center gap-2.5 px-3 py-[5px] text-[13px] text-gray-800 hover:bg-orange-50 hover:text-[#C24500] transition-colors"
-              >
-                <Thumb src={main.image} name={main.name} small />
-                <span className="flex-1 truncate font-medium">{main.name}</span>
-                <ChevronRight className="w-4 h-4 text-gray-300 group-hover/main:text-[#C24500]" />
-              </Link>
-              <SubCategoryFlyout main={main} />
-            </li>
-          ))}
-        </ul>
-        {footer}
-      </aside>
-    );
+    return <CategoryMegaMenu tree={tree} asideClass={asideClass.replace("hidden lg:flex", "flex")} />;
   }
 
   const bySlug = new Map(categories.map((c) => [c.slug, c]));
