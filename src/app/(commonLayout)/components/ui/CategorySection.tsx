@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useCallback } from "react";
+import { useRef, useCallback, useEffect, useState } from "react";
 import CategoryImage from "./CategoryImage";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getCategoryAltText, getCategoryImageTitle } from "@/lib/utils/seoImageHelper";
@@ -55,6 +55,15 @@ export default function CategorySection({ categories }: Props) {
     }
   }, []);
 
+  // Auto-advance the slider; pauses while the visitor hovers or touches it.
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || !categories?.length) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(handleNext, 3000);
+    return () => window.clearInterval(id);
+  }, [paused, handleNext, categories?.length]);
+
   if (!categories || categories.length === 0) {
     return (
       <div className="text-center py-10 text-gray-500 text-sm">
@@ -91,6 +100,10 @@ export default function CategorySection({ categories }: Props) {
 
       <div
         ref={scrollContainerRef}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setTimeout(() => setPaused(false), 4000)}
         className="flex overflow-x-auto no-scrollbar scroll-smooth py-0.5"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
