@@ -86,6 +86,15 @@ interface CategoryListItem {
   slug: string;
 }
 
+const HOMEPAGE_SHOWCASE_SLUGS = [
+  "thermal-imager",
+  "spectrum-analyzer",
+  "dc-electronic-load-tester",
+  "oscilloscope",
+  "soldering-station",
+  "thickness-gages",
+];
+
 const FEATURED_CATEGORY_SLUGS = [
   "power-tools",
   "multimeter",
@@ -152,7 +161,9 @@ async function HomepageCatalogSections({ homeData }: { homeData?: any }) {
           .then((json) => (Array.isArray(json.data) ? json.data : []))
           .catch(() => []);
 
-  const slugs = pickShowcaseCategorySlugs(carouselCategories, 6);
+  // Fixed homepage showcase categories (chosen by Optima Connect), each sorted by highest price.
+  const slugs = HOMEPAGE_SHOWCASE_SLUGS;
+  void pickShowcaseCategorySlugs;
 
   const showcaseMap = new Map<string, any>(
     (data?.categoryShowcases || []).map((s: any) => [s.categorySlug, s])
