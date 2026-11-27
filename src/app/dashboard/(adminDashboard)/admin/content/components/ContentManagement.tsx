@@ -27,7 +27,7 @@ import {
   Download,
 } from "lucide-react";
 import WithAuth from "@/lib/utils/withAuth";
-import { marketingApi, getAccessToken } from "../lib/marketingApi";
+import { marketingApi, getAccessToken } from "./marketingApi";
 import { getClientCsrfToken } from "@/app/lib/AuthSessionBootstrap";
 import AddPageContentModal, {
   PageContentFormData,

@@ -22,8 +22,7 @@ export default function ClientAdminWrapper({
   const role = useSelector((state: RootState) => state.auth?.user?.role);
   const isInitialized = useSelector((state: RootState) => state.auth?.isInitialized);
 
-  const isMarketingAllowedRoute = role === "marketing" && pathname?.startsWith("/dashboard/admin/content");
-  const isAllowed = role === "admin" || isMarketingAllowedRoute;
+  const isAllowed = role === "admin";
 
   useEffect(() => {
     setIsClient(true);

@@ -238,7 +238,6 @@ const NAV_SECTIONS: NavSection[] = [
         label: "Page Content",
         href: "/dashboard/admin/content",
         icon: FileText,
-        aliases: ["/dashboard/marketing/content"],
       },
       {
         label: "Blog Management",
