@@ -26,7 +26,7 @@ export default function StaticHeroBanner({ firstBanner }: StaticHeroBannerProps)
             href="/products"
             className="inline-block bg-[#F85606] hover:bg-[#d04500] text-white font-semibold px-4 sm:px-6 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm shadow hover:shadow-lg transition-all transform hover:-translate-y-0.5"
           >
-            Shop Now
+            Get Quote
           </a>
         </div>
       </div>

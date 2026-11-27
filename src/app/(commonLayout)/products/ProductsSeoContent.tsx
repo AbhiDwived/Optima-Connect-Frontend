@@ -95,7 +95,7 @@ export default function ProductsSeoContent({
             prefetch={false}
             className="text-accent-orange-dark font-medium no-underline hover:text-accent-orange-dark hover:no-underline"
           >
-            Inquiry for Bulk Order
+            Get Best Quote
           </Link>{" "}
           button on any product page.
         </p>

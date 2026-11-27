@@ -13,24 +13,20 @@ const AnnouncementBar: React.FC = () => {
 
   if (!isVisible) return null;
 
-  // Generic welcome offer — update code/amount/expiry as needed; never hard-code a festival name here
   return (
     <div className="w-full bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white px-3 sm:px-4 h-7 min-h-[28px] max-h-7 flex items-center justify-between gap-2.5 overflow-hidden text-[11px] sm:text-xs shadow-sm">
       <div className="flex items-center gap-1.5 truncate">
-        <span className="font-semibold tracking-wide text-blue-200">New User Offer:</span>
+        <span className="font-semibold tracking-wide text-blue-200">Bulk enquiries:</span>
         <span className="truncate">
-          Get <strong className="text-white">₹300 OFF</strong> on your first order above ₹4,999
-        </span>
-        <span className="hidden md:inline-block bg-black/25 px-1.5 py-0.5 rounded text-[10px] font-mono tracking-wider text-blue-200">
-          CODE: WELCOME300
+          Get the <strong className="text-white">best quote</strong> for your quantity, usually within 24 hours
         </span>
       </div>
       <div className="flex items-center gap-2.5 flex-shrink-0">
         <a
-          href="/register"
+          href="/request-quote"
           className="bg-white text-blue-700 font-bold px-2 py-0.5 rounded text-[10px] sm:text-[11px] hover:bg-blue-50 transition whitespace-nowrap leading-none shadow-sm"
         >
-          Claim →
+          Get Quote →
         </a>
         <button
           onClick={() => setIsVisible(false)}

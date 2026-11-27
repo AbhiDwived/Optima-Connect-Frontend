@@ -7,36 +7,32 @@ export const faqData = [
     {
       question: "What is Optima Connect?",
       answer:
-        "Optima Connect is India's trusted online store for industrial tools, hardware, safety equipment, and utility products. We aim to provide the best shopping experience with fast delivery and secure payment methods.",
+        "Optima Connect Pvt. Ltd. is an industrial supplier from Ghaziabad. This website is our product catalog: browse tools, test instruments, hardware and safety equipment, then send us an enquiry for the best price.",
     },
     {
-      question: "How do I place an order?",
+      question: "How do I order a product?",
       answer:
-        "To place an order, simply browse our product categories, select the items you want, and add them to your cart. When you're ready, proceed to checkout, enter your shipping details, and choose your preferred payment method to complete the order.",
+        "Open the product and click \"Get Best Quote\" or send a WhatsApp enquiry with the quantity you need. Our team replies with the final price, stock and delivery time, and confirms the order with you directly.",
     },
     {
-      question:
-        "What payment methods do you accept?",
+      question: "How do I pay?",
       answer:
-        "We accept secure online payments powered by Juspay, including UPI (Google Pay, PhonePe, Paytm), Netbanking across all major Indian banks, and Credit/Debit cards (Visa, MasterCard, RuPay). For bulk B2B procurement and verified corporate orders, direct bank transfer (NEFT/RTGS) with official GST tax invoicing is also supported.",
+        "Once you accept our quotation, we share a proforma invoice. Payment is made by bank transfer (NEFT/RTGS/IMPS) or UPI to Optima Connect Pvt. Ltd. Every order comes with a GST tax invoice.",
     },
     {
-      question:
-        "How can I track my order?",
+      question: "How quickly will I get a quote?",
       answer:
-        "Once your order is shipped, you'll receive an email with the tracking information. You can use this tracking number on the courier's website to monitor the status of your shipment.",
+        "Most enquiries are answered within one business day, and WhatsApp enquiries are usually faster. Logged-in customers can see all their enquiries and quotations under My Inquiries.",
     },
     {
-      question:
-        "What is your return and refund policy?",
+      question: "Are the prices on the website final?",
       answer:
-        "You can return most items within 7 calendar days from the date of receipt. Please refer to our Return & Refund Policy page for detailed information on eligible returns, refund processing, and non-returnable items.",
+        "Listed prices are indicative and exclude GST. The final price depends on quantity, location and stock, and is confirmed in your quotation.",
     },
     {
-      question:
-        "How can I contact customer support?",
+      question: "How can I contact customer support?",
       answer:
-        "You can reach out to our customer support team via email at info@optimaconnect.in or by calling +91 9818230418. We are available to assist you with any questions or issues you may have."
+        "You can reach our team by email at info@optimaconnect.in or by calling or WhatsApp on +91 9818230418."
     },
   ];
 

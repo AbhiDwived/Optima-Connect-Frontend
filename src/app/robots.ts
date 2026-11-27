@@ -19,8 +19,6 @@ export default function robots(): MetadataRoute.Robots {
     "/industrial-tools-supplier-delhi-ncr-ghaziabad",
     "/privacy-policy",
     "/terms-of-use",
-    "/return-policy",
-    "/shipping-policy",
     "/llms.txt",
     "/llms-full.txt",
     "/.well-known/security.txt",

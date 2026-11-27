@@ -1,5 +1,4 @@
 import JsonLd from "./JsonLd";
-import { HANDLING_DAYS, RETURN_WINDOW_DAYS, TRANSIT_DAYS, shippingFeeForOrder } from "@/lib/constants/shipping";
 import { SITE_URL, SITE_NAME } from "./seoConstants";
 import { getOptimizedImageUrl } from "@/lib/utils/imageUrlHelper";
 import { calculateFinalPrice, cleanProductDescription, isValidGtin, isValidMpn } from "@/lib/utils/productUtils";
@@ -251,42 +250,6 @@ export default function ProductSchema({ product }: { product: ProductSchemaInput
               name: product.sellerName || SITE_NAME,
               url: SITE_URL,
             },
-            hasMerchantReturnPolicy: {
-              "@type": "MerchantReturnPolicy",
-              applicableCountry: "IN",
-              returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-              merchantReturnDays: RETURN_WINDOW_DAYS,
-              returnMethod: "https://schema.org/ReturnByMail",
-              returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
-              merchantReturnLink: `${SITE_URL}/return-policy`,
-            },
-            shippingDetails: {
-              "@type": "OfferShippingDetails",
-              shippingRate: {
-                "@type": "MonetaryAmount",
-                currency: "INR",
-                value: shippingFeeForOrder(vNumeric),
-              },
-              shippingDestination: {
-                "@type": "DefinedRegion",
-                addressCountry: "IN",
-              },
-              deliveryTime: {
-                "@type": "ShippingDeliveryTime",
-                handlingTime: {
-                  "@type": "QuantitativeValue",
-                  minValue: HANDLING_DAYS.min,
-                  maxValue: HANDLING_DAYS.max,
-                  unitCode: "DAY",
-                },
-                transitTime: {
-                  "@type": "QuantitativeValue",
-                  minValue: TRANSIT_DAYS.min,
-                  maxValue: TRANSIT_DAYS.max,
-                  unitCode: "DAY",
-                },
-              },
-            },
           },
         };
       })
@@ -369,42 +332,6 @@ export default function ProductSchema({ product }: { product: ProductSchemaInput
                   name: offer.sellerName || SITE_NAME,
                   url: SITE_URL,
                 },
-                hasMerchantReturnPolicy: {
-                  "@type": "MerchantReturnPolicy",
-                  applicableCountry: "IN",
-                  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-                  merchantReturnDays: RETURN_WINDOW_DAYS,
-                  returnMethod: "https://schema.org/ReturnByMail",
-                  returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
-                  merchantReturnLink: `${SITE_URL}/return-policy`,
-                },
-                shippingDetails: {
-                  "@type": "OfferShippingDetails",
-                  shippingRate: {
-                    "@type": "MonetaryAmount",
-                    currency: "INR",
-                    value: shippingFeeForOrder(offPrice),
-                  },
-                  shippingDestination: {
-                    "@type": "DefinedRegion",
-                    addressCountry: "IN",
-                  },
-                  deliveryTime: {
-                    "@type": "ShippingDeliveryTime",
-                    handlingTime: {
-                      "@type": "QuantitativeValue",
-                      minValue: HANDLING_DAYS.min,
-                      maxValue: HANDLING_DAYS.max,
-                      unitCode: "DAY",
-                    },
-                    transitTime: {
-                      "@type": "QuantitativeValue",
-                      minValue: TRANSIT_DAYS.min,
-                      maxValue: TRANSIT_DAYS.max,
-                      unitCode: "DAY",
-                    },
-                  },
-                },
               };
             }),
         };
@@ -433,42 +360,6 @@ export default function ProductSchema({ product }: { product: ProductSchemaInput
           "@type": "Organization",
           name: product.sellerName || SITE_NAME,
           url: SITE_URL,
-        },
-        hasMerchantReturnPolicy: {
-          "@type": "MerchantReturnPolicy",
-          applicableCountry: "IN",
-          returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-          merchantReturnDays: RETURN_WINDOW_DAYS,
-          returnMethod: "https://schema.org/ReturnByMail",
-          returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
-          merchantReturnLink: `${SITE_URL}/return-policy`,
-        },
-        shippingDetails: {
-          "@type": "OfferShippingDetails",
-          shippingRate: {
-            "@type": "MonetaryAmount",
-            currency: "INR",
-            value: shippingFeeForOrder(numericPrice),
-          },
-          shippingDestination: {
-            "@type": "DefinedRegion",
-            addressCountry: "IN",
-          },
-          deliveryTime: {
-            "@type": "ShippingDeliveryTime",
-            handlingTime: {
-              "@type": "QuantitativeValue",
-              minValue: HANDLING_DAYS.min,
-              maxValue: HANDLING_DAYS.max,
-              unitCode: "DAY",
-            },
-            transitTime: {
-              "@type": "QuantitativeValue",
-              minValue: TRANSIT_DAYS.min,
-              maxValue: TRANSIT_DAYS.max,
-              unitCode: "DAY",
-            },
-          },
         },
       };
     }

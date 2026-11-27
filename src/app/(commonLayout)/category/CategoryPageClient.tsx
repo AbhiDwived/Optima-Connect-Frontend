@@ -71,14 +71,14 @@ const DEFAULT_FAQS = [
       "Optima Connect ensures product authenticity by sourcing directly from brands and authorised distributors and checking quality documents before products go live. See our Terms of Use (/terms-of-use) for details.",
   },
   {
-    question: "What is the return policy for industrial equipment?",
+    question: "How do I get a price for industrial equipment?",
     answer:
-      "Optima Connect offers a standard return window on eligible items. Please read our comprehensive Return Policy (/return-policy) for details on refunds, restocking fees, and shipping terms.",
+      "Open the product and click \"Get Best Quote\" or send a WhatsApp enquiry. Our team replies with the best price, stock and delivery time for your quantity.",
   },
   {
-    question: "How can I track my bulk order shipments?",
+    question: "Can I track my enquiries?",
     answer:
-      "You can track your order status in real-time by logging into your dashboard or visiting our dedicated order tracker. Refer to our Shipping Policy (/shipping-policy) for delivery timelines across India.",
+      "Yes. Log in and open My Inquiries (/my-inquiries) to see every enquiry and quotation you have received from Optima Connect.",
   },
 ];
 
@@ -232,7 +232,7 @@ export default function CategoryPageClient({
                 products
               </Link>{" "}
               and supplies for commercial manufacturing, building construction, facility maintenance,
-              and home utility projects with secure checkout and fast delivery across India.
+              and home utility projects with quick quotes and pan-India supply.
             </p>
           )}
         </div>

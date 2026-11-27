@@ -635,7 +635,7 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
                       setShowInquiryForm(true);
                     }}
                   >
-                    Inquiry for Bulk Order
+                    Get Best Quote
                   </button>
                   <button
                     type="button"

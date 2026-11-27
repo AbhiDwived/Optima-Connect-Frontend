@@ -63,7 +63,7 @@ const DEFAULT_BRAND_DIRECTORY_FAQS: PageFaqItem[] = [
   {
     id: "brand-faq-4",
     question: "How can I request bulk quotes or wholesale rates for a specific brand?",
-    answer: "Buyers can click 'Inquiry for Bulk Order' on any individual product page or submit a project RFQ at our Bulk Order portal to receive direct volume pricing from genuine brands.",
+    answer: "Buyers can click 'Get Best Quote' on any individual product page or submit a project RFQ at our Bulk Order portal to receive direct volume pricing from genuine brands.",
   },
 ];
 

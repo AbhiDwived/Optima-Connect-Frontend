@@ -110,7 +110,7 @@ export default function CategorySeoContent({
                 Browse {lower} from genuine brands, delivered across India on Optima Connect.
               </strong>{" "}
               Every listing on this page includes brand details, specifications, and stock status, with
-              bulk pricing available on request through the &quot;Inquiry for Bulk Order&quot; button.{" "}
+              bulk pricing available on request through the &quot;Get Best Quote&quot; button.{" "}
               Browse the{" "}
               <Link href="/category" className="text-accent-orange-dark font-medium no-underline hover:text-accent-orange-dark hover:no-underline">
                 full category directory

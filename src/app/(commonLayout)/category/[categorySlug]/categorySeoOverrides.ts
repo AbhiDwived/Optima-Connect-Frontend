@@ -41,15 +41,15 @@ export function getCategorySeoData(
           `${categoryName} Price 2026 – from ₹${minFormatted} | Optima Connect`,
           `Buy ${categoryName} from ₹${minFormatted} (2026) | Optima Connect`,
           `Buy ${categoryName} from ₹${minFormatted} Online | Optima Connect`,
-          `${categoryName} from ₹${minFormatted} – Buy Online | Optima Connect`,
+          `${categoryName} from ₹${minFormatted} – Price & Quote | Optima Connect`,
           `Buy ${categoryName} from ₹${minFormatted} | Optima Connect`,
           `${categoryName} Price in India 2026 – from ₹${minFormatted}`,
-          `${categoryName} Price in India – Buy Online | Optima Connect`,
+          `${categoryName} Price in India – Price & Quote | Optima Connect`,
           `Buy ${categoryName} Online | Optima Connect`,
         ]
       : [
-          `${categoryName} Price in India 2026 – Buy Online | Optima Connect`,
-          `${categoryName} Price in India – Buy Online | Optima Connect`,
+          `${categoryName} Price in India 2026 – Price & Quote | Optima Connect`,
+          `${categoryName} Price in India – Price & Quote | Optima Connect`,
           `${categoryName} Price in India | Optima Connect`,
           `Buy ${categoryName} Online | Optima Connect`,
         ];
@@ -74,7 +74,7 @@ export function getCategorySeoData(
 
   const minFormatted = minPrice && minPrice > 0 ? `from ₹${minPrice.toLocaleString("en-IN")}` : "best wholesale prices";
   const countPhrase = productCount && productCount >= 2 ? `Compare ${productCount}+ ${categoryName} models` : `Buy genuine ${categoryName}`;
-  const defaultDesc = `${countPhrase} online in India ${minFormatted}. Official GST tax invoice, verified warranty & fast delivery on Optima Connect.`;
+  const defaultDesc = `${countPhrase} online in India ${minFormatted}. Official GST tax invoice, verified warranty & best quotes on Optima Connect.`;
   const description = clampDescription(rawDescription || defaultDesc, 155);
 
   // 4. Keywords: DB (dynamicContent.metaKeywords), then custom, then generated defaults

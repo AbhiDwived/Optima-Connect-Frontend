@@ -193,39 +193,6 @@ const UserProfile = () => {
                       Product
                     </Link>
                   </li>
-                  <li>
-                    <Link
-                      href="/cart"
-                      prefetch={false}
-                      onClick={handleLinkClick}
-                      className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
-                    >
-                      <ShoppingCart className="w-5 h-5 text-[#EA580C]" />
-                      Shopping Cart
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/cart/checkout"
-                      prefetch={false}
-                      onClick={handleLinkClick}
-                      className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
-                    >
-                      <PackageCheck className="w-5 h-5 text-[#EA580C]" />
-                      Checkout
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/order-history"
-                      prefetch={false}
-                      onClick={handleLinkClick}
-                      className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
-                    >
-                      <ClipboardList className="w-5 h-5 text-[#EA580C]" />
-                      Order History
-                    </Link>
-                  </li>
                 </>
               )}
 

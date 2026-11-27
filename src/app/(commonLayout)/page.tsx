@@ -311,7 +311,7 @@ const HomePage = async () => {
 
       <div className="space-y-1 sm:space-y-3">
         <h1 className="sr-only">
-          Industrial Tools &amp; Hardware Store — Buy Online from Genuine Brands, Delivered Across India
+          Industrial Tools &amp; Hardware Store — Get Quotes on Genuine Brands, Supplied Across India
         </h1>
 
         <Banner />

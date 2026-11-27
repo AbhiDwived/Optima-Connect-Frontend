@@ -3,16 +3,19 @@
 import Script from "next/script";
 import { useEffect, useState } from "react";
 
-const MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-PL850F2DLN";
+const MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
 
 type AnalyticsWindow = typeof window & {
   __optimaConnectGaQueued?: boolean;
+  dataLayer: unknown[];
+  gtag: (...args: any[]) => void;
 };
 
 export default function DeferredAnalytics() {
   const [loadScript, setLoadScript] = useState(false);
 
   useEffect(() => {
+    if (!MEASUREMENT_ID) return;
     const analyticsWindow = window as AnalyticsWindow;
     analyticsWindow.dataLayer ||= [];
     analyticsWindow.gtag ||= (...args: any[]) => {
@@ -58,7 +61,7 @@ export default function DeferredAnalytics() {
     };
   }, []);
 
-  if (!loadScript) return null;
+  if (!MEASUREMENT_ID || !loadScript) return null;
 
   return (
     <Script

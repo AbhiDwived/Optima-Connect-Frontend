@@ -214,7 +214,7 @@ export async function generateMetadata({ params }: { params: Promise<tParams> })
       const intro = `Buy ${brandStr}${baseName} online${priceStr ? `${priceStr} + GST` : ""} on Optima Connect.`;
       const usps = [
         "GST Invoice",
-        "Fast Delivery",
+        "Quick Quotes",
         "100% Original",
         "Wholesale Rates",
       ];

@@ -42,8 +42,6 @@ const navLinks = [
 const serviceLinks = [
   { href: "/contact", icon: Contact, label: "Contact Us" },
   { href: "/faq", icon: HelpCircle, label: "FAQs" },
-  { href: "/shipping-policy", icon: Truck, label: "Shipping Policy" },
-  { href: "/return-policy", icon: Undo2, label: "Return & Refund Policy" },
 ];
 
 const MobileMenu = () => {
@@ -192,18 +190,6 @@ const MobileMenu = () => {
                     <Link href="/products" prefetch={false} onClick={close} className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 transition">
                       <ShoppingBasket className="w-4 h-4 text-[#F39C12] shrink-0" />
                       Products
-                    </Link>
-                    <Link href="/cart" prefetch={false} onClick={close} className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 transition">
-                      <ShoppingCart className="w-4 h-4 text-[#F39C12] shrink-0" />
-                      Cart
-                    </Link>
-                    <Link href="/cart/checkout" prefetch={false} onClick={close} className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 transition">
-                      <PackageCheck className="w-4 h-4 text-[#F39C12] shrink-0" />
-                      Checkout
-                    </Link>
-                    <Link href="/order-history" prefetch={false} onClick={close} className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/10 transition">
-                      <ClipboardList className="w-4 h-4 text-[#F39C12] shrink-0" />
-                      Order History
                     </Link>
                   </>
                 )}

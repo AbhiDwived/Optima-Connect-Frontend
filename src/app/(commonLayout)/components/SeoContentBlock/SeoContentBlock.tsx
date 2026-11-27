@@ -117,7 +117,7 @@ export default async function SeoContentBlock({
               </li>
               <li>Bulk quote (RFQ) request built into every product page, plus a general request-for-quote form.</li>
               <li>Products are sourced directly from brands and authorised distributors.</li>
-              <li>Checkout runs on a secured payment gateway - card details are never stored by us.</li>
+              <li>Every confirmed order comes with a GST tax invoice from Optima Connect Pvt. Ltd.</li>
             </ul>
           </div>
 
@@ -231,9 +231,9 @@ export default async function SeoContentBlock({
             <h3 className="text-[15px] sm:text-base font-semibold tracking-tight text-gray-900 mb-2">Example: Restocking for a Panel Builder</h3>
             <p>
               A panel builder restocking cable glands, terminals, and crimping tools can browse each
-              category page, add items from multiple brands to one cart, and check out with a
-              single GST-compliant invoice - then reorder from the same category pages next time
-              stock runs low, instead of requesting quotes from separate suppliers each time.
+              category page and send one enquiry listing everything needed. Optima Connect replies with a
+              single quotation and supplies it all on one GST-compliant invoice, so the next reorder is
+              one message instead of quotes from separate suppliers.
             </p>
           </div>
 
@@ -282,11 +282,10 @@ export default async function SeoContentBlock({
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className="text-[15px] sm:text-base font-semibold tracking-tight text-gray-900 mb-2">Is Checkout Secure and GST-Compliant?</h3>
+            <h3 className="text-[15px] sm:text-base font-semibold tracking-tight text-gray-900 mb-2">Is Every Order GST-Compliant?</h3>
             <p>
               Every category carries GST rate and HSN code information, so orders are invoiced correctly for business
-              purchases without buyers having to chase anyone for paperwork. Checkout runs on a secured payment
-              gateway, so card and online payment details are processed by the gateway, not stored on our servers.
+              purchases without buyers having to chase anyone for paperwork.
             </p>
           </div>
 

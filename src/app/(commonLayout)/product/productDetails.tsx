@@ -13,10 +13,7 @@ import { HiPlus, HiMinus, HiHeart, HiOutlineHeart, HiShare, HiStar, HiShoppingCa
 import { HiMagnifyingGlassPlus, HiMagnifyingGlassMinus, HiXMark } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
 import { Gift, ShieldCheck } from "lucide-react";
-const DeliveryEstimator = dynamic(() => import("../components/ui/DeliveryEstimator"), { ssr: false });
 const TrustIndicators = dynamic(() => import("../components/ui/TrustIndicators"), { ssr: true });
-const AvailableOffers = dynamic(() => import("../components/ui/AvailableOffers"), { ssr: false });
-const CouponApply = dynamic(() => import("../components/ui/CouponApply"), { ssr: false });
 const ProductQA = dynamic(() => import("../components/ui/ProductQA"), { ssr: false });
 const RecentlyViewed = dynamic(() => import("../components/ui/RecentlyViewed"), { ssr: false });
 const InquiryForm = dynamic(() => import("../components/ui/InquiryForm"), { ssr: false });
@@ -30,7 +27,6 @@ import ProductGallery from "./components/ProductGallery";
 import ProductInfoCard from "./components/ProductInfoCard";
 import ProductSpecifications from "./components/ProductSpecifications";
 import ProductInternalLinks from "./components/ProductInternalLinks";
-import FrequentlyBoughtTogether from "../components/ui/FrequentlyBoughtTogether";
 import { normalizeProductSpecs } from "@/lib/utils/productHighlights";
 import { buildWhatsAppUrl, SUPPORT_PHONE_FORMATTED, SUPPORT_PHONE_NUMBER } from "@/lib/constants/contact";
 import { calculateFinalPrice, calculateDiscountPercentage, formatPrice, getGstRate, cleanProductDescription, MAX_DISPLAY_DISCOUNT_PCT } from "@/lib/utils/productUtils";
@@ -1407,32 +1403,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                   )}
 
                   <div className="pt-2">
-                    {isQuarantinedOrQuote ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            trackLeadEvent("quote_submit", {
-                              source: "product_action_quote",
-                              item_name: product.data.name,
-                            });
-                            setShowInquiryForm(true);
-                          }}
-                          className="w-full py-3.5 bg-orange-700 hover:bg-orange-800 text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md shadow-orange-700/20 flex items-center justify-center gap-2 cursor-pointer"
-                        >
-                          <span>Request Quotation</span>
-                        </button>
-                        <a
-                          href={whatsappInquiryUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md shadow-emerald-700/20 flex items-center justify-center gap-2"
-                        >
-                          <FaWhatsapp className="text-xl" />
-                          <span>WhatsApp Enquiry</span>
-                        </a>
-                      </div>
-                    ) : product.data.type === "affiliate" ? (
+                    {product.data.type === "affiliate" ? (
                       <a
                         href={product.data.affiliateLink}
                         target="_blank"
@@ -1445,30 +1416,27 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                     ) : (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button
-                          onClick={handleAddToCart}
-                          disabled={uiState.isCartLoading || currentStock <= 0}
-                          className={`w-full py-3.5 bg-[#c2410c] text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md shadow-orange-700/20 flex items-center justify-center gap-2 ${
-                            uiState.isCartLoading || currentStock <= 0
-                              ? "opacity-50 cursor-not-allowed"
-                              : "hover:bg-[#9a3412] active:scale-[0.99]"
-                          }`}
+                          type="button"
+                          onClick={() => {
+                            trackLeadEvent("quote_submit", {
+                              source: "product_action_quote",
+                              item_name: product.data.name,
+                            });
+                            setShowInquiryForm(true);
+                          }}
+                          className="w-full py-3.5 bg-orange-700 hover:bg-orange-800 text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md shadow-orange-700/20 flex items-center justify-center gap-2 cursor-pointer"
                         >
-                          <HiShoppingCart className="text-xl" />
-                          <span>{uiState.isCartLoading ? "Adding..." : "Add to Cart"}</span>
+                          <span>Get Best Quote</span>
                         </button>
-
-                        <button
-                          onClick={handleBuyNow}
-                          disabled={uiState.isBuyNowLoading || currentStock <= 0}
-                          className={`w-full py-3.5 bg-green-700 text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md shadow-green-700/20 flex items-center justify-center gap-2 ${
-                            uiState.isBuyNowLoading || currentStock <= 0
-                              ? "opacity-50 cursor-not-allowed"
-                              : "hover:bg-green-800 active:scale-[0.99]"
-                          }`}
+                        <a
+                          href={whatsappInquiryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md shadow-emerald-700/20 flex items-center justify-center gap-2"
                         >
-                          <HiLightningBolt className="text-xl" />
-                          <span>{uiState.isBuyNowLoading ? "Processing..." : "Buy Now"}</span>
-                        </button>
+                          <FaWhatsapp className="text-xl" />
+                          <span>WhatsApp Enquiry</span>
+                        </a>
                       </div>
                     )}
 
@@ -1498,10 +1466,6 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                       <strong>Partner Listing:</strong> This product is sold via our affiliate partner. Clicking &ldquo;Buy Now&rdquo; will redirect you to their website to complete your purchase. Platform-level features (like Optima Connect GST invoicing, Optima Connect shipping, and local returns) do not apply to this transaction.
                     </div>
                   )}
-
-                  <AvailableOffers productId={product.data._id} />
-
-                  {product?.data?.type !== "affiliate" && <DeliveryEstimator />}
 
                   {product.data.videoUrl && (
                     <div className="mt-6">
@@ -1574,10 +1538,6 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                     )}
                 </div>
               )}
-
-            <div className="cv-auto">
-              <FrequentlyBoughtTogether productId={product.data._id} />
-            </div>
 
             <div className="cv-auto">
               {relatedProductsSlot}
@@ -1869,7 +1829,16 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
 
           <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 sm:hidden z-40 shadow-lg pb-[max(0.625rem,env(safe-area-inset-bottom))]">
             <div className="flex gap-2">
-              {isQuarantinedOrQuote ? (
+              {product.data.type === "affiliate" ? (
+                <a
+                  href={product.data.affiliateLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 bg-green-700 text-white text-center font-semibold rounded-md text-sm"
+                >
+                  Buy Now
+                </a>
+              ) : (
                 <>
                   <button
                     type="button"
@@ -1882,7 +1851,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                     }}
                     className="flex-1 py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-md text-sm text-center"
                   >
-                    Request Quote
+                    Get Best Quote
                   </button>
                   <a
                     href={whatsappInquiryUrl}
@@ -1893,32 +1862,6 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                     <FaWhatsapp className="text-base" />
                     <span>WhatsApp</span>
                   </a>
-                </>
-              ) : product.data.type === "affiliate" ? (
-                <a
-                  href={product.data.affiliateLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3 bg-green-700 text-white text-center font-semibold rounded-md text-sm"
-                >
-                  Buy Now
-                </a>
-              ) : (
-                <>
-                  <button
-                    onClick={handleAddToCart}
-                    disabled={uiState.isCartLoading || currentStock <= 0}
-                    className="flex-1 py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-md disabled:opacity-50 text-sm"
-                  >
-                    {uiState.isCartLoading ? "Adding..." : "Add to Cart"}
-                  </button>
-                  <button
-                    onClick={handleBuyNow}
-                    disabled={uiState.isBuyNowLoading || currentStock <= 0}
-                    className="flex-1 py-3 bg-green-700 text-white font-semibold rounded-md disabled:opacity-50 text-sm"
-                  >
-                    {uiState.isBuyNowLoading ? "Processing..." : "Buy Now"}
-                  </button>
                 </>
               )}
             </div>

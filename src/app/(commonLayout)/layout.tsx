@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       "Optima Connect – India's Trusted Industrial & Utility Products Store",
   },
   description:
-    "Optima Connect is India's trusted online store for industrial tools, hardware, safety equipment, utility products, and home essentials. Shop genuine brands with fast delivery, secure payments, and easy returns.",
+    "Optima Connect is India's trusted online store for industrial tools, hardware, safety equipment, utility products, and home essentials. Get genuine brands at the best quoted price, with GST invoice and pan-India supply.",
 
   keywords: [
     "Optima Connect",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Optima Connect – India's Trusted Industrial & Utility Products Store",
     description:
-      "Shop industrial tools, hardware, safety gear, and utility products from genuine brands on Optima Connect. Fast delivery across India, secure payments, and easy returns.",
+      "Shop industrial tools, hardware, safety gear, and utility products from genuine brands on Optima Connect. Best quoted prices, GST invoice and pan-India supply.",
     siteName: "Optima Connect",
     images: [
       {
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Optima Connect – Industrial & Utility Products Store",
     description:
-      "India's trusted platform for industrial tools, hardware, safety equipment, and utility products. Buy genuine brands with fast delivery nationwide.",
+      "India's trusted platform for industrial tools, hardware, safety equipment, and utility products. Enquire for the best price on genuine brands.",
     images: [
       "https://www.optimaconnect.in/logo1.png",
     ],

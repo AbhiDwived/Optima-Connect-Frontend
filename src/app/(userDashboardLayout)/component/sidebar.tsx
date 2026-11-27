@@ -72,15 +72,6 @@ const UserDashboard = () => {
             </li>
             <li>
               <Link
-                href="/order-history"
-                className="text-gray-800 hover:text-orange-500 block py-2 px-4 rounded-lg flex items-center"
-              >
-                <FiShoppingCart className="mr-2" />
-                Orders
-              </Link>
-            </li>
-            <li>
-              <Link
                 href="/my-inquiries"
                 className="text-gray-800 hover:text-orange-500 block py-2 px-4 rounded-lg flex items-center"
               >
@@ -119,35 +110,32 @@ const UserDashboard = () => {
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-4 rounded-lg shadow-md flex items-center">
+          <Link href="/my-inquiries" className="bg-white p-4 rounded-lg shadow-md flex items-center hover:shadow-lg transition">
             <FiPackage className="text-3xl text-orange-500 mr-4" />
             <div>
-              <h3 className="text-xl font-semibold">Total Orders</h3>
-              <p className="text-gray-600">{orders}</p>
+              <h3 className="text-xl font-semibold">My Enquiries</h3>
+              <p className="text-gray-600">Track your enquiries and quotations</p>
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-white p-4 rounded-lg shadow-md flex items-center">
+          <Link href="/request-quote" className="bg-white p-4 rounded-lg shadow-md flex items-center hover:shadow-lg transition">
             <FiShoppingCart className="text-3xl text-orange-500 mr-4" />
             <div>
-              <h3 className="text-xl font-semibold">Total Spend</h3>
-              <p className="text-gray-600">${totalSpend}</p>
+              <h3 className="text-xl font-semibold">Request a Quote</h3>
+              <p className="text-gray-600">Send a bulk requirement</p>
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-white p-4 rounded-lg shadow-md flex items-center">
+          <Link href="/wishlist" className="bg-white p-4 rounded-lg shadow-md flex items-center hover:shadow-lg transition">
             <FiHeart className="text-3xl text-orange-500 mr-4" />
             <div>
-              <h3 className="text-xl font-semibold">Wishlist Items</h3>
-              <p className="text-gray-600">{wishlist}</p>
+              <h3 className="text-xl font-semibold">Wishlist</h3>
+              <p className="text-gray-600">{wishlist} saved items</p>
             </div>
-          </div>
+          </Link>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-4">
-          <Link href="/order-history" className="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">
-            View Orders
-          </Link>
           <Link href="/my-inquiries" className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
             My Inquiries
           </Link>

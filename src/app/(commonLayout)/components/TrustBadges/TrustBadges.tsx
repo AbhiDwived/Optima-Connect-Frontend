@@ -38,8 +38,8 @@ export default async function TrustBadges() {
     },
     {
       icon: Lock,
-      label: "Secure Checkout",
-      sub: "Trusted payment gateway",
+      label: "GST Invoice",
+      sub: "On every confirmed order",
     },
   ];
 

@@ -218,7 +218,7 @@ export const CardHoverActions: React.FC<HoverActionsProps> = ({
             setShowInquiryForm(true);
           }}
         >
-          Inquiry for Bulk Order
+          Get Best Quote
         </button>
         <button
           type="button"

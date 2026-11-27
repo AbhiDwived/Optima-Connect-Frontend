@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Optima Connect – India's Trusted Industrial & Utility Products Store",
     description:
-      "Shop industrial tools, hardware, safety gear, and utility products from genuine brands. Fast delivery across India.",
+      "Shop industrial tools, hardware, safety gear, and utility products from genuine brands. Enquire for the best price.",
     siteName: "Optima Connect",
     type: "website",
     locale: "en_IN",
@@ -97,6 +97,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <link rel="dns-prefetch" href="https://industryguru.s3.ap-southeast-2.amazonaws.com" />
       </head>
       <body suppressHydrationWarning>
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? (
         <Script
           id="gtm-analytics"
           strategy="lazyOnload"
@@ -109,10 +110,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 if (window._gtmLoaded) return;
                 window._gtmLoaded = true;
                 gtag('js', new Date());
-                gtag('config', 'G-PL850F2DLN');
+                gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}');
                 var s = document.createElement('script');
                 s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PL850F2DLN';
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}';
                 document.head.appendChild(s);
               }
               setTimeout(loadGTM, 6000);
@@ -122,6 +123,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             `,
           }}
         />
+        ) : null}
         <Providers>
           <OrganizationSchema />
           <WebsiteSchema />

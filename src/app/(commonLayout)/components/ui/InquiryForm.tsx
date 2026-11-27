@@ -153,7 +153,7 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1.5">
               <span>🏢 B2B Wholesale & RFQ</span>
             </div>
-            <h2 className="text-lg font-bold text-gray-900">Request Bulk Price / GST Quotation</h2>
+            <h2 className="text-lg font-bold text-gray-900">Get Best Quote</h2>
             <p className="text-xs text-gray-500">Get discounted quotation directly from genuine brands & distributors</p>
           </div>
           <button

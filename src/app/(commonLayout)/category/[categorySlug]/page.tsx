@@ -379,7 +379,7 @@ const CategoryProductsPage = async ({
     seoData.description ||
     dynamicContent?.metaDescription?.trim() ||
     category.description?.slice(0, 160) ||
-    `Shop the best ${category.name} products online at Optima Connect. Wide range, competitive prices, fast delivery across India.`;
+    `Shop the best ${category.name} products online at Optima Connect. Wide range, competitive quotes for your quantity.`;
   // Only hand-written FAQs (from the page-content CMS). The old generic template FAQ was identical on
   // every category and read as scaled auto-generated content, so with no real FAQs nothing is rendered
   // and no FAQPage schema is emitted.
@@ -435,7 +435,7 @@ const CategoryProductsPage = async ({
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: `${category.name}${isFirstPage ? "" : ` - Page ${page}`} - Buy Online | Optima Connect`,
+          name: `${category.name}${isFirstPage ? "" : ` - Page ${page}`} - Price & Quote | Optima Connect`,
           description: pageDescription,
           keywords: dynamicContent?.metaKeywords?.trim() || undefined,
           url: canonical,

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import SearchBar from "./Navbar/SearchBar";
 import UserProfile from "./Navbar/UserProfile";
-import CartButton from "./Navbar/CartButton";
 import NotificationBell from "@/app/(commonLayout)/components/shared/NotificationBell";
 import MobileMenu from "./Navbar/MobileMenu";
 import CustomerServiceDropdown from "./Navbar/CustomerServiceDropdown";
@@ -78,7 +77,6 @@ const Navbar = () => {
           <div className="flex items-center gap-2 sm:gap-3 ml-auto pl-2 shrink-0">
             <SearchBar />
             <NotificationBell className="hidden md:flex text-white hover:text-[#ff6600] transition p-1" />
-            <CartButton />
             <UserProfile />
             <MobileMenu />
           </div>

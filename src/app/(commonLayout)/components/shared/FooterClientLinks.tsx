@@ -105,24 +105,6 @@ const FooterClientLinks = () => {
           </li>
           <li>
             <Link
-              href="/shipping-policy"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Shipping Policy
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/return-policy"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Return & Refund Policy
-            </Link>
-          </li>
-          <li>
-            <Link
               href="/terms-of-use"
               prefetch={false}
               className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"

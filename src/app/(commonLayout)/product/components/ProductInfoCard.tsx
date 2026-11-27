@@ -131,14 +131,9 @@ export const ProductInfoCard: React.FC<ProductInfoCardProps> = ({
         (freeShipping || (weight && weight !== 0) || dimensions || returnPolicy || packingStandard) && (
           <div className="bg-blue-50/70 p-4 border border-blue-200/80 rounded-xl">
             <h2 className="text-base font-bold text-slate-800 mb-3 flex items-center gap-1.5">
-              <span>🚚</span> Shipping & Returns
+              <span>📦</span> Shipping & Packaging
             </h2>
             <div className="space-y-2 text-sm">
-              {freeShipping && (
-                <div className="flex items-center gap-2 text-emerald-700 font-medium">
-                  <span>✓ Free shipping on this item</span>
-                </div>
-              )}
               {Boolean(weight) && weight !== 0 && (
                 <div className="flex gap-2 text-slate-700">
                   <span className="font-medium text-slate-900">Weight:</span>

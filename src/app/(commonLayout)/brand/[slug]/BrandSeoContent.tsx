@@ -89,7 +89,7 @@ export default function BrandSeoContent({
               from genuine brands, delivered across India.
             </strong>{" "}
             {brandDescription ||
-              `Every listing on this page includes brand details, specifications, and stock status, with bulk pricing available on request through the "Inquiry for Bulk Order" button.`}{" "}
+              `Every listing on this page includes brand details, specifications, and stock status, with bulk pricing available on request through the "Get Best Quote" button.`}{" "}
             Browse the{" "}
             <Link
               href="/brand"

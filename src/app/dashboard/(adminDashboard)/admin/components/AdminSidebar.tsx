@@ -74,6 +74,27 @@ const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    title: "Enquiries & Quotes",
+    items: [
+      {
+        label: "Quotations",
+        href: "/dashboard/admin/quotations",
+        icon: ReceiptText,
+        aliases: ["/dashboard/admin/quotations/create"],
+      },
+      {
+        label: "Product Enquiries",
+        href: "/dashboard/admin/inquiries",
+        icon: MessageSquareQuote,
+      },
+      {
+        label: "Contact Messages",
+        href: "/dashboard/admin/contacts",
+        icon: Mail,
+      },
+    ],
+  },
+  {
     title: "User Management",
     items: [
       {
@@ -151,79 +172,8 @@ const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
-    title: "Orders & Fulfillment",
+    title: "Promotions",
     items: [
-      {
-        label: "Orders",
-        href: "/dashboard/admin/orders",
-        icon: ShoppingBag,
-      },
-      {
-        label: "Return & Refund",
-        href: "/dashboard/admin/return",
-        icon: RotateCcw,
-      },
-      {
-        label: "Shiprocket Logistics",
-        href: "/dashboard/admin/shiprocket",
-        icon: Truck,
-      },
-    ],
-  },
-  {
-    title: "Inquiries & Leads",
-    items: [
-      {
-        label: "Quotations",
-        href: "/dashboard/admin/quotations",
-        icon: ReceiptText,
-        aliases: ["/dashboard/admin/quotations/create"],
-      },
-      {
-        label: "Bulk Order Inquiries",
-        href: "/dashboard/admin/inquiries",
-        icon: MessageSquareQuote,
-      },
-      {
-        label: "Contact Messages",
-        href: "/dashboard/admin/contacts",
-        icon: Mail,
-      },
-    ],
-  },
-  {
-    title: "Sales Management",
-    items: [
-      {
-        label: "Platform Revenue",
-        href: "/dashboard/admin/revenue",
-        icon: IndianRupee,
-      },
-      {
-        label: "Sales Analytics",
-        href: "/dashboard/admin/sales",
-        icon: TrendingUp,
-      },
-      {
-        label: "Not Dispatched",
-        href: "/dashboard/admin/sales?tab=items",
-        icon: Clock,
-      },
-      {
-        label: "Purchase Orders",
-        href: "/dashboard/admin/purchase",
-        icon: Receipt,
-      },
-    ],
-  },
-  {
-    title: "Marketing & Promotions",
-    items: [
-      {
-        label: "Discount Coupons",
-        href: "/dashboard/admin/coupons",
-        icon: TicketPercent,
-      },
       {
         label: "Banner Management",
         href: "/dashboard/admin/banner",
@@ -273,11 +223,6 @@ const isItemActive = (
     return true;
   }
 
-  if (item.href === "/dashboard/admin/sales") {
-    if (pathname === "/dashboard/admin/sales" && searchParams.get("tab") === "items") {
-      return false;
-    }
-  }
 
   if (pathname === item.href) return true;
   if (item.aliases?.some((alias) => pathname.startsWith(alias))) return true;

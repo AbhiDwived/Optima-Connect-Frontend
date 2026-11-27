@@ -10,8 +10,6 @@ const navLinkClass =
 const MENU_ITEMS = [
   { href: "/contact", label: "Contact Us" },
   { href: "/faq", label: "FAQs" },
-  { href: "/shipping-policy", label: "Shipping Policy" },
-  { href: "/return-policy", label: "Return & Refund Policy" },
 ];
 
 export default function CustomerServiceDropdown() {

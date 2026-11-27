@@ -48,8 +48,6 @@ export const STATIC_PAGES: { path: string; changefreq: ChangeFreq; priority: num
 	{ path: "/faq", changefreq: "monthly", priority: 0.5 },
 	{ path: "/privacy-policy", changefreq: "yearly", priority: 0.3 },
 	{ path: "/terms-of-use", changefreq: "yearly", priority: 0.3 },
-	{ path: "/return-policy", changefreq: "yearly", priority: 0.3 },
-	{ path: "/shipping-policy", changefreq: "yearly", priority: 0.3 },
 ];
 
 type Category = { name?: string; slug: string; image?: string; bannerImage?: string; status?: string; updatedAt?: string };

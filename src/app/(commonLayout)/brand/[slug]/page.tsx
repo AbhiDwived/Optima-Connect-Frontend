@@ -448,7 +448,7 @@ export default async function BrandProductsPage({
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: `${brand.name} - Buy Online | Optima Connect`,
+          name: `${brand.name} - Price & Quote | Optima Connect`,
           description: pageDescription,
           url: canonicalUrl,
           isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },

@@ -3,7 +3,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Shop Industrial Products \u2013 Optima Connect | Tools & More",
   description:
-    "Shop industrial tools, hardware, and safety gear from genuine brands. Filter by category or brand, compare prices, and get fast delivery across India.",
+    "Shop industrial tools, hardware, and safety gear from genuine brands. Filter by category or brand, compare prices, and enquire for the best price.",
   keywords: [
     "buy industrial tools online India",
     "hardware products online",

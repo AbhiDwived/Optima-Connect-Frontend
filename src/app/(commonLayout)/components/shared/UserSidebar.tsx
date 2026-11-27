@@ -22,13 +22,10 @@ const UserSidebar = ({ isOpen, setIsOpen, selectedSection, setSelectedSection }:
   const dispatch = useDispatch();
 
   const menuItems = [
-    { id: "orders", label: "MY ORDERS", icon: Package, href: "/order-history" },
-    { id: "inquiries", label: "Bulk Inquiries", icon: MessageSquare, section: "MY STUFF" },
+    { id: "inquiries", label: "My Enquiries", icon: MessageSquare, section: "MY STUFF" },
     { id: "profile", label: "Profile Information", icon: User, section: "ACCOUNT SETTINGS" },
     { id: "gst", label: "GST Information", icon: Building, section: "ACCOUNT SETTINGS" },
     { id: "addresses", label: "Manage Addresses", icon: MapPin, href: "/profile/addresses", section: "ACCOUNT SETTINGS" },
-    { id: "cards", label: "Saved Cards", icon: CreditCard, section: "PAYMENTS" },
-    { id: "coupons", label: "My Coupons", icon: Gift, section: "MY STUFF" },
     { id: "reviews", label: "My Reviews & Ratings", icon: Star, section: "MY STUFF" },
     { id: "notifications", label: "All Notifications", icon: Bell, section: "MY STUFF" },
     { id: "wishlist", label: "My Wishlist", icon: Heart, section: "MY STUFF" },

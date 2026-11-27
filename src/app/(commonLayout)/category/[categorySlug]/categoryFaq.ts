@@ -33,7 +33,7 @@ export function getDefaultCategoryFaqs(categoryName: string, brands?: string[]):
     {
       question: `Can businesses get a GST tax invoice for ${categoryName}?`,
       directAnswer: `Yes, 100% of ${categoryName} purchases on Optima Connect include an official B2B GST tax invoice with product HSN codes.`,
-      detail: `Corporate buyers and contractors can provide their GSTIN at checkout to claim full Input Tax Credit (ITC).`,
+      detail: `Corporate buyers and contractors can share their GSTIN in the enquiry to claim full Input Tax Credit (ITC).`,
     },
     {
       question: `How are ${categoryName} orders shipped and delivered across India?`,

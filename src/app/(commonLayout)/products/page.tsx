@@ -199,7 +199,7 @@ export async function generateMetadata({
   const description = clampDescription(
     customDescription ||
     (categoryName
-      ? `Shop authentic ${categoryName} online at wholesale & retail prices on Optima Connect. Genuine Products, GST Invoice and Fast Delivery.`
+      ? `Shop authentic ${categoryName} online at wholesale & retail prices on Optima Connect. Genuine Products, GST Invoice and Best Quotes.`
       : "Explore 10,000+ industrial tools, hardware, power tools, safety gear and testing instruments at wholesale & retail rates. GST input & fast dispatch."),
     155
   );
@@ -287,8 +287,8 @@ export default async function ProductsPage({
             ? `${categoryName} – Industrial Tools & Hardware`
             : "Shop Industrial Products – Tools, Hardware & More",
           description: categoryName
-            ? `Shop ${categoryName} online at Optima Connect. Compare brands, filter by brand or price, and get fast delivery across India.`
-            : "Shop industrial tools, hardware, and safety gear from genuine brands. Filter by category or brand, compare prices, and get fast delivery across India.",
+            ? `Shop ${categoryName} online at Optima Connect. Compare brands, filter by brand or price, and enquire for the best price.`
+            : "Shop industrial tools, hardware, and safety gear from genuine brands. Filter by category or brand, compare prices, and enquire for the best price.",
           url: canonical,
           author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
           publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: SITE_LOGO } },

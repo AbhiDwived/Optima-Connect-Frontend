@@ -3,97 +3,71 @@ import HomepageFaqAccordion, { HomepageFaqEntry } from "./HomepageFaqAccordion";
 
 const homepageFaqData: HomepageFaqEntry[] = [
   {
-    question: "How do I request a bulk quote (RFQ) on Optima Connect?",
+    question: "Can I buy products directly on Optima Connect?",
     directAnswer:
-      "Use the \"Inquiry for Bulk Order\" option on any product page, or submit a general request for quote from the homepage.",
+      "Optima Connect works on enquiries: send an enquiry for any product and our team replies with your best price and availability.",
     answer: [
-      'Open any product page and use its "Inquiry for Bulk Order" option, or if your requirement doesn\'t map to a single listing, submit a ',
+      "Optima Connect is an enquiry-based catalog. Open any product and use \"Get Best Quote\" or WhatsApp, or submit a ",
       { text: "general request for quote", href: "/request-quote" },
-      " directly from the homepage. Either way, you'll specify the quantity you need and any requirements, and our team responds with pricing. Every request you submit - product-specific or general - can be tracked from ",
-      { text: "My Inquiries", href: "/my-inquiries" },
-      " in your account.",
+      ". Our team replies with the best price, stock and delivery time for your quantity, and you confirm the order directly with us.",
     ],
   },
   {
-    question: "Who sells and ships the products on Optima Connect?",
+    question: "How quickly will I get a quote?",
     directAnswer:
-      "Optima Connect sells every product itself, so there is one company behind your order, invoice and support.",
+      "Most enquiries get a reply within one business day, often sooner on WhatsApp.",
     answer: [
-      "Every product on Optima Connect is sold and shipped by Optima Connect Pvt. Ltd. itself. That means one GST invoice, one point of contact and one return process for the whole order. You can browse the full catalog from the ",
-      { text: "products page", href: "/products" },
+      "Most enquiries get a reply within one business day, and WhatsApp enquiries are usually answered sooner. You can track every enquiry and quotation you have sent from ",
+      { text: "My Inquiries", href: "/my-inquiries" },
+      " after logging in.",
+    ],
+  },
+  {
+    question: "Are the prices on the website final?",
+    directAnswer:
+      "Listed prices are indicative. Your final price depends on quantity and is confirmed in the quotation.",
+    answer: [
+      "Listed prices are indicative prices before GST. The final price depends on quantity, delivery location and current stock, and is confirmed in the quotation we send you. Bulk quantities usually get a better rate.",
+    ],
+  },
+  {
+    question: "Will I get a GST invoice?",
+    directAnswer:
+      "Yes. Every confirmed order is invoiced by Optima Connect Pvt. Ltd. with GST and HSN details.",
+    answer: [
+      "Yes. Every confirmed order is invoiced by Optima Connect Pvt. Ltd. with the correct GST rate and HSN code, so it works for business purchases and input tax credit.",
+    ],
+  },
+  {
+    question: "What kind of products does Optima Connect supply?",
+    directAnswer:
+      "Industrial and electrical products: power tools, test and measuring instruments, wiring hardware and more.",
+    answer: [
+      "Optima Connect supplies industrial and electrical products: power tools, electrical connectors and wiring hardware, and precision measuring and testing instruments. Browse the ",
+      { text: "category directory", href: "/category" },
+      " or search for a specific ",
+      { text: "product", href: "/products" },
       ".",
     ],
   },
   {
-    question: "Can I get a GST invoice for my order?",
+    question: "Who supplies the products?",
     directAnswer:
-      "Yes — every order includes GST rate and HSN code details, so it's invoiced correctly for business purchases.",
+      "Every product is supplied directly by Optima Connect Pvt. Ltd., Ghaziabad.",
     answer: [
-      "Yes - every category on Optima Connect carries GST rate and HSN code information, so orders are invoiced correctly for business purchases without you having to chase anyone for paperwork afterward. This applies whether you buy a single unit or place a bulk order through an RFQ.",
+      "Every product is supplied directly by Optima Connect Pvt. Ltd. from Ghaziabad, sourced from brands and authorised distributors. See the ",
+      { text: "brands we stock", href: "/brand" },
+      ".",
     ],
   },
   {
-    question: "What kind of products does Optima Connect sell?",
+    question: "How do I contact Optima Connect?",
     directAnswer:
-      "Optima Connect focuses on industrial and electrical products — power tools, wiring hardware, and precision measuring instruments.",
+      "Call or WhatsApp +91 98182 30418, or use the contact page.",
     answer: [
-      "Optima Connect focuses on industrial and electrical buying: power tools, electrical connectors and wiring hardware, and precision measuring and testing instruments - the kind of catalog general consumer marketplaces don't carry in depth. You can browse the full breakdown from the ",
-      { text: "category directory", href: "/category" },
-      " or search for a specific ",
-      { text: "product", href: "/products" },
-      " directly.",
-    ],
-  },
-  {
-    question: "Is checkout on Optima Connect secure?",
-    directAnswer:
-      "Yes — checkout runs on a secured payment gateway, so your card and payment details are never stored by us.",
-    answer: [
-      "Yes - checkout runs on a secured payment gateway, so your card and online payment details are processed by the gateway, not stored on our servers.",
-    ],
-  },
-  {
-    question: "Is Optima Connect a marketplace?",
-    directAnswer:
-      "No. Optima Connect is a single company store: we stock, sell and ship every product ourselves.",
-    answer: [
-      "No. Optima Connect is a single company store, not a marketplace. We source, stock, invoice and ship every product ourselves, so pricing, delivery and support stay consistent across your whole order. Browse the ",
-      { text: "category directory", href: "/category" },
-      " to see the range.",
-    ],
-  },
-  {
-    question: "What is Optima Connect's return and refund policy?",
-    directAnswer:
-      "Returns are handled per Optima Connect's return policy, which covers eligible return windows and non-returnable items.",
-    answer: [
-      "Returns are handled per the platform's ",
-      { text: "return policy", href: "/return-policy" },
-      ", which covers eligible return windows and non-returnable items. If your order qualifies, you can start the process from the ",
-      { text: "return page", href: "/return" },
-      " directly.",
-    ],
-  },
-  {
-    question: "How long does shipping and delivery take on Optima Connect?",
-    directAnswer:
-      "Orders usually ship within 2-3 business days and arrive in 5-7 business days.",
-    answer: [
-      "Orders usually ship within 2-3 business days from our warehouse and arrive in 5-7 business days. Full shipping terms are laid out in the ",
-      { text: "shipping policy", href: "/shipping-policy" },
-      ", and order-specific tracking is available once your order is marked as shipped.",
-    ],
-  },
-  {
-    question: "How do I contact Optima Connect support?",
-    directAnswer:
-      "Reach the support team through the contact page, or check My Inquiries for order-specific responses.",
-    answer: [
-      "You can reach the support team through the ",
+      "Call or WhatsApp +91 98182 30418, or write to us through the ",
       { text: "contact page", href: "/contact" },
-      ". For questions about a specific order or bulk quote, it's usually faster to check ",
-      { text: "My Inquiries", href: "/my-inquiries" },
-      " first, since that's where our responses are tracked.",
+      ".",
     ],
   },
 ];

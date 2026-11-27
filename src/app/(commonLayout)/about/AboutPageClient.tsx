@@ -111,8 +111,6 @@ const features = [
 
 const highlights = [
   { icon: <CheckCircle size={32} />, title: "FAQs", subtitle: "Common questions answered", href: "/faq" },
-  { icon: <Truck size={32} />, title: "Shipping Policy", subtitle: "Delivery timelines & terms", href: "/shipping-policy" },
-  { icon: <RotateCcw size={32} />, title: "7-Day Return Policy", subtitle: "How returns work", href: "/return-policy" },
   { icon: <PhoneCall size={32} />, title: "Contact Support", subtitle: "We're here to help", href: "/contact" }
 ];
 

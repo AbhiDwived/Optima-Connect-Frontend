@@ -18,7 +18,7 @@ export function getDefaultBrandFaqs(brandName: string): BrandFaqEntry[] {
     {
       question: `Can corporate buyers get a GST tax invoice for ${brandName} purchases?`,
       answer: `Yes, 100% of ${brandName} orders placed on Optima Connect include a compliant B2B GST tax invoice containing product HSN codes.`,
-      detail: `Registered businesses and contractors can enter their GSTIN during checkout or RFQ submission to claim full Input Tax Credit (ITC).`,
+      detail: `Registered businesses and contractors can share their GSTIN in the enquiry or RFQ to claim full Input Tax Credit (ITC).`,
     },
     {
       question: `Does ${brandName} equipment come with manufacturer warranty?`,
@@ -27,7 +27,7 @@ export function getDefaultBrandFaqs(brandName: string): BrandFaqEntry[] {
     },
     {
       question: `How does bulk procurement and RFQ pricing work for ${brandName}?`,
-      answer: `Workshops, contractors, and factories requiring volume procurement of ${brandName} tools can click the 'Inquiry for Bulk Order' button on any product listing.`,
+      answer: `Workshops, contractors, and factories requiring volume procurement of ${brandName} tools can click the 'Get Best Quote' button on any product listing.`,
       detail: `Verified distributors respond directly with custom wholesale volume pricing and fast-track dispatch schedules.`,
     },
   ];

@@ -21,8 +21,8 @@ const TrustIndicators: React.FC = () => {
     },
     {
       icon: <HiLockClosed className="w-6 h-6" />,
-      title: "Secure Payments",
-      subtitle: "Secure payments",
+      title: "Quick Quotes",
+      subtitle: "Reply within 1 business day",
       color: "from-purple-500 to-purple-600"
     },
     {

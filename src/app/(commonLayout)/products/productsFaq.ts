@@ -14,14 +14,14 @@ export const PRODUCTS_FAQ: ProductsFaqEntry[] = [
   {
     question: "How do I place a bulk order?",
     directAnswer:
-      "Open any product and use the \"Inquiry for Bulk Order\" button to send a quote request directly to our team.",
+      "Open any product and use the \"Get Best Quote\" button to send a quote request directly to our team.",
     detail:
       "No markup is added by Optima Connect, and you can also submit a general request for quote from the homepage.",
   },
   {
     question: "Does Optima Connect deliver across India?",
-    directAnswer: "Yes — Optima Connect ships nationwide.",
-    detail: "Estimated delivery time and charges are shown on each product page before checkout.",
+    directAnswer: "Yes — Optima Connect supplies nationwide.",
+    detail: "Delivery time and freight for your location are confirmed in your quotation.",
   },
   {
     question: "Are the tools and safety equipment certified?",
