@@ -61,14 +61,8 @@ export default function TopBrandsSection({
   if (!brands || brands.length === 0) return null;
 
   return (
-    <div className="cv-auto space-y-4 pt-6 sm:pt-8 border-t border-gray-200/90">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-3 sm:pb-4 border-b border-gray-100 gap-2.5">
-        <div>
-          <h2 className="text-lg sm:text-2xl font-bold text-gray-900 tracking-tight">
-            Top Brands
-          </h2>
-        </div>
-      </div>
+    <div aria-label="Top Brands">
+      <h2 className="sr-only">Top Brands</h2>
 
       {/* One sliding row of all brands: 12 visible on desktop, 6 on tablet, use the arrows for more. */}
       <ProductRowScroller>
