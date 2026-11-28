@@ -58,8 +58,8 @@ export default async function LatestBlogs({
   if (blogs.length === 0) return null;
 
   return (
-    <section className="w-full py-4 sm:py-6 px-2 sm:px-4">
-      <div className="flex items-center justify-between mb-8 sm:mb-10">
+    <section className="w-full py-1.5 sm:py-2.5 px-2 sm:px-4">
+      <div className="flex items-center justify-between mb-3 sm:mb-4">
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
             Buying Guides &amp; Insights

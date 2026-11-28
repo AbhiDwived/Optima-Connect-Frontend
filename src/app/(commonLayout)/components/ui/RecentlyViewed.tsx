@@ -151,7 +151,7 @@ const RecentlyViewed: React.FC = () => {
   if (!recentProducts.some((p) => p.card)) return <div ref={containerRef} />;
 
   return (
-    <div ref={containerRef} className="mt-4 sm:mt-8 bg-white p-3 sm:p-6 border border-gray-200 rounded-lg shadow-md">
+    <div ref={containerRef} className="mt-2 sm:mt-3 bg-white p-3 sm:p-4 border border-gray-200 rounded-lg shadow-md">
       <div className="mb-3 sm:mb-4">
         <h3 className="text-lg sm:text-xl font-semibold text-gray-800 text-center">Still looking for these?</h3>
       </div>

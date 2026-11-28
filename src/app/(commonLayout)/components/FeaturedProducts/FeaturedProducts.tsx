@@ -46,8 +46,8 @@ export default async function FeaturedProducts({ limit = 12, initialProducts }: 
   if (products.length === 0) return null;
 
   return (
-    <section className="w-full py-3 sm:py-5 px-2 sm:px-4">
-      <h2 className="text-2xl sm:text-3xl font-bold text-left mb-8 sm:mb-10 text-gray-800">
+    <section className="w-full py-1.5 sm:py-2.5 px-2 sm:px-4">
+      <h2 className="text-2xl sm:text-3xl font-bold text-left mb-3 sm:mb-4 text-gray-800">
         Featured Products
       </h2>
       <ServerProductGrid products={products} columns={12} singleRow />

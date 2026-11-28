@@ -44,7 +44,7 @@ export default async function TrustBadges() {
   ];
 
   return (
-    <section className="w-full py-4 sm:py-8 px-2 sm:px-4">
+    <section className="w-full py-2 sm:py-4 px-2 sm:px-4">
       <div className="w-full">
         {productCount !== null && (
           <p className="text-center text-xs sm:text-sm text-gray-600 mb-3">

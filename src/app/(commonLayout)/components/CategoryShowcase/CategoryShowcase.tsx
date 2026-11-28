@@ -209,15 +209,15 @@ export default async function CategoryShowcase({
   const gridProducts = products.slice(0, limit);
 
   return (
-    <section className="w-full py-3 sm:py-5 px-2 sm:px-4">
-      <div className="flex items-center justify-between mb-8 sm:mb-10">
+    <section className="w-full py-1.5 sm:py-2.5 px-2 sm:px-4">
+      <div className="flex items-center justify-between mb-3 sm:mb-4">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">
           {categoryData.name}
         </h2>
       </div>
 
         {(topBrands.length > 0 || related.length > 0) && (
-          <div className="flex flex-col lg:flex-row gap-4 mb-4 sm:mb-6">
+          <div className="flex flex-col lg:flex-row gap-4 mb-2 sm:mb-3">
             {topBrands.length > 0 && (
               <div className="w-full lg:w-[34%] shrink-0 rounded-xl border border-gray-200 bg-white p-3 sm:p-4 flex flex-col justify-between">
                 <p className="text-sm font-semibold text-gray-800 mb-3 sm:mb-4">

@@ -41,8 +41,8 @@ export default async function NewArrivals({ limit = 12, initialProducts }: NewAr
   if (products.length === 0) return null;
 
   return (
-    <section className="w-full py-3 sm:py-5 px-2 sm:px-4">
-      <div className="flex items-center justify-between mb-8 sm:mb-10">
+    <section className="w-full py-1.5 sm:py-2.5 px-2 sm:px-4">
+      <div className="flex items-center justify-between mb-3 sm:mb-4">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">
           New Arrivals
         </h2>
