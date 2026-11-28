@@ -88,159 +88,133 @@ export default async function SeoContentBlock({
   const B = (slug: string, label: string) => <BrandMention slug={slug} label={label} availableSlugs={brandSlugs} />;
   const linkCls = "font-semibold text-orange-700 hover:text-orange-800 hover:underline transition-colors";
   const h3Cls = "text-[15px] sm:text-base font-semibold tracking-tight text-gray-900 mb-2";
+  const sep = <span className="text-gray-300"> · </span>;
+
+  // Main category → a few of its sub-categories, shown as one line each.
+  const ranges: { main: [string, string]; subs: [string, string][] }[] = [
+    { main: ["electrical-testers", "Electrical Testers"], subs: [["multimeters", "Multimeters"], ["clamp-meters", "Clamp Meters"], ["insulation-testers", "Insulation Testers"], ["earth-testers", "Earth Testers"]] },
+    { main: ["lab-instruments", "Lab Instruments"], subs: [["oscilloscopes", "Oscilloscopes"], ["dc-power-supplies", "DC Power Supplies"], ["function-generators", "Function Generators"]] },
+    { main: ["measuring-instruments", "Measuring Instruments"], subs: [["thermal-cameras", "Thermal Cameras"], ["thermometers", "Thermometers"], ["environment-meters", "Environment Meters"]] },
+    { main: ["measuring-tools", "Measuring Tools"], subs: [["vernier-calipers", "Vernier Calipers"], ["micrometers", "Micrometers"], ["dial-indicators", "Dial Indicators"]] },
+    { main: ["soldering", "Soldering"], subs: [["soldering-stations", "Soldering Stations"], ["soldering-irons", "Soldering Irons"], ["hot-air-guns", "Hot Air Guns"]] },
+    { main: ["hand-tools", "Hand Tools"], subs: [["sockets", "Sockets"], ["spanners-and-wrenches", "Spanners"], ["crimping-tools", "Crimping Tools"]] },
+    { main: ["power-tools", "Power Tools"], subs: [["drill-machines", "Drill Machines"], ["angle-grinders", "Angle Grinders"], ["impact-wrenches", "Impact Wrenches"]] },
+    { main: ["wiring-and-connectors", "Wiring & Connectors"], subs: [["cable-glands", "Cable Glands"], ["terminals-and-lugs", "Terminals & Lugs"], ["multi-pin-connectors", "Multi-Pin Connectors"]] },
+  ];
 
   return (
     <section className="w-full py-3 sm:py-5 px-4 bg-white rounded-lg shadow-sm">
       <div className="w-full text-gray-800 text-[13px] sm:text-sm leading-relaxed">
         <h2 className="text-lg sm:text-xl font-bold tracking-tight text-gray-900 mb-4">
-          Optima Connect – India&apos;s B2B Industrial Tools, Equipment &amp; Wholesale Supplies Store
+          Optima Connect: Test Instruments, Tools &amp; Electrical Supplies, Quoted Directly
         </h2>
         <p className="mb-6 max-w-4xl">
-          Optima Connect Pvt. Ltd. is a B2B supplier of industrial tools, test and measurement instruments,
-          soldering equipment and electrical supplies, based in Ghaziabad (Delhi NCR). Our catalogue lists close to
-          5,000 products from 95+ brands across 14 categories, each with its MRP, our price and the GST rate shown
-          upfront. There is no cart or online checkout: you pick the products, ask for a quote, and our sales team
-          comes back with the best price, stock and delivery details, followed by a GST tax invoice from one company.
+          Optima Connect works with factories, labs, contractors and service teams that need the right instrument or
+          tool, at a fair price, without chasing several suppliers. Browse the catalogue with prices on display, tell
+          us what you need, and get one clear quotation from Optima Connect Pvt. Ltd., Ghaziabad.
         </p>
 
         <div className="columns-1 lg:columns-2 lg:gap-10">
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>At a Glance</h3>
-            <ul className="list-disc list-inside space-y-1 mb-2">
-              <li>One company store: every product is quoted, invoiced and supplied by Optima Connect Pvt. Ltd.</li>
-              <li>Prices are shown openly on every product (MRP, our price and GST), so you know the budget before you ask.</li>
-              <li>&quot;Get Best Quote&quot; and WhatsApp enquiry on every product page, for one unit or a bulk quantity.</li>
-              <li>
-                GST tax invoice on every confirmed order, so the{" "}
-                <a href="https://www.gst.gov.in" target="_blank" rel="noopener noreferrer" className={linkCls}>
-                  GST input tax credit
-                </a>{" "}
-                can be claimed on business purchases.
-              </li>
-              <li>Genuine products sourced from the brands and their authorised distributors.</li>
+            <h3 className={h3Cls}>Our Core Ranges</h3>
+            <ul className="space-y-1.5">
+              {ranges.map((r) => (
+                <li key={r.main[0]}>
+                  {C(r.main[0], r.main[1])}
+                  <span className="text-gray-500">: </span>
+                  {r.subs.map(([slug, label], i) => (
+                    <span key={slug}>
+                      {i > 0 && sep}
+                      {C(slug, label)}
+                    </span>
+                  ))}
+                </li>
+              ))}
             </ul>
-          </div>
-
-          <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>What Does Optima Connect Supply?</h3>
-            <p className="mb-2">
-              <strong>Test and measurement</strong> is the core of the range. {C("electrical-testers", "Electrical Testers")}{" "}
-              cover {C("multimeters", "multimeters")}, {C("clamp-meters", "clamp meters")},{" "}
-              {C("insulation-testers", "insulation testers")}, {C("earth-testers", "earth testers")} and{" "}
-              {C("power-analyzers", "power analyzers")}. {C("lab-instruments", "Lab Instruments")} include{" "}
-              {C("oscilloscopes", "oscilloscopes")}, {C("dc-power-supplies", "DC power supplies")},{" "}
-              {C("function-generators", "function generators")} and {C("dc-electronic-loads", "DC electronic loads")}, and{" "}
-              {C("measuring-instruments", "Measuring Instruments")} add {C("thermal-cameras", "thermal cameras")},{" "}
-              {C("thermometers", "thermometers")}, {C("environment-meters", "environment meters")} and{" "}
-              {C("coating-thickness-gauges", "coating thickness gauges")}.
-            </p>
-            <p className="mb-2">
-              For the QC room and machine shop, {C("measuring-tools", "Measuring Tools")} cover{" "}
-              {C("vernier-calipers", "vernier calipers")}, {C("micrometers", "micrometers")},{" "}
-              {C("dial-indicators", "dial indicators")}, {C("height-gauges", "height gauges")} and{" "}
-              {C("bore-gauges", "bore gauges")}. On the shop floor, {C("hand-tools", "Hand Tools")} (sockets, spanners,
-              pliers, screwdrivers and {C("crimping-tools", "crimping tools")}) sit next to{" "}
-              {C("power-tools", "Power Tools")} such as {C("drill-machines", "drill machines")},{" "}
-              {C("angle-grinders", "angle grinders")} and {C("impact-wrenches", "impact wrenches")}, with{" "}
-              {C("power-tool-accessories", "Power Tool Accessories")} like {C("drill-bits", "drill bits")},{" "}
-              {C("screwdriver-bits", "screwdriver bits")} and {C("abrasives", "abrasives")}.
-            </p>
-            <p className="mb-2">
-              Electronics benches get a full {C("soldering", "Soldering")} line, from{" "}
-              {C("soldering-irons", "soldering irons")} and {C("soldering-stations", "soldering stations")} to{" "}
-              {C("hot-air-guns", "hot air guns")}, {C("soldering-tips", "tips")}, {C("solder-wire", "solder wire")} and{" "}
-              {C("fume-extractors", "fume extractors")}, plus {C("esd-and-lab-supplies", "ESD & Lab Supplies")}.
-              Panel builders and electricians use {C("wiring-and-connectors", "Wiring & Connectors")} for{" "}
-              {C("cable-glands", "cable glands")}, {C("terminals-and-lugs", "terminals and lugs")},{" "}
-              {C("multi-pin-connectors", "multi-pin connectors")} and {C("heat-shrink-tubes", "heat shrink tubes")}.
-            </p>
-            <p>
-              The range also includes {C("air-tools-and-cleaning", "Air Tools & Cleaning")},{" "}
-              {C("automotive-tools", "Automotive Tools")} such as {C("car-diagnostic-scanners", "car diagnostic scanners")},{" "}
+            <p className="mt-2 text-gray-600">
+              Also available: {C("power-tool-accessories", "Power Tool Accessories")}, {C("esd-and-lab-supplies", "ESD & Lab Supplies")},{" "}
+              {C("air-tools-and-cleaning", "Air Tools & Cleaning")}, {C("automotive-tools", "Automotive Tools")},{" "}
               {C("networking-and-cables", "Networking & Cables")} and {C("electronics-and-diy", "Electronics & DIY")}.
-              See the{" "}
-              <Link href="/category" className={linkCls}>
-                full category list
-              </Link>
-              .
             </p>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>Which Brands Does Optima Connect Stock?</h3>
-            <p>
-              Instruments come from {B("fluke", "Fluke")}, {B("hioki", "HIOKI")}, {B("testo", "Testo")},{" "}
-              {B("uni-t", "UNI-T")}, {B("htc-instruments", "HTC Instruments")}, {B("metroq", "MetroQ")},{" "}
-              {B("owon", "OWON")}, {B("hantek", "Hantek")}, {B("mastech", "Mastech")} and {B("lutron", "Lutron")}.
-              Precision measuring tools are led by {B("insize", "INSIZE")}. Hand tools come from{" "}
-              {B("taparia", "Taparia")}, {B("stanley", "STANLEY")}, {B("jainson", "Jainson")} and{" "}
-              {B("torque-master", "Torque Master")}; power tools from {B("bosch", "Bosch")},{" "}
-              {B("polymak", "Polymak")} and {B("ingersoll-rand", "Ingersoll Rand")}; and soldering equipment from{" "}
-              {B("bakon", "Bakon")}, {B("weller", "Weller")}, {B("yihua", "YIHUA")}, {B("soldron", "Soldron")} and{" "}
-              {B("atten", "ATTEN")}. Browse{" "}
-              <Link href="/brand" className={linkCls}>
-                all brands
-              </Link>
-              .
-            </p>
-          </div>
-
-          <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>How Do You Get a Quote?</h3>
-            <ol className="list-decimal list-inside space-y-1">
-              <li>Find the product using the category menu, the filters or the search bar.</li>
-              <li>Click &quot;Get Best Quote&quot; (or the WhatsApp button) and enter the quantity you need.</li>
-              <li>Our sales team replies with the best price, stock and delivery details.</li>
+            <h3 className={h3Cls}>Buying from Optima Connect, in Three Steps</h3>
+            <ol className="list-decimal list-inside space-y-1.5">
               <li>
-                Need several items or something not listed? Send one{" "}
-                <Link href="/request-quote" className={linkCls}>
-                  request for quote
-                </Link>{" "}
-                with the full list.
+                <strong className="text-gray-900">See the price first.</strong> Every listing shows the MRP, our price
+                and the GST rate, so you can plan the budget before you call.
               </li>
-              <li>Once you confirm, the order is supplied with a GST tax invoice.</li>
+              <li>
+                <strong className="text-gray-900">Ask once.</strong> Tap &quot;Get Best Quote&quot; or WhatsApp on a
+                product, or send your full list through{" "}
+                <Link href="/request-quote" className={linkCls}>
+                  Request a Quote
+                </Link>
+                .
+              </li>
+              <li>
+                <strong className="text-gray-900">Get one quotation and one invoice.</strong> We confirm price, stock and
+                dispatch, and bill everything on a single GST invoice.
+              </li>
             </ol>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>Example: Equipping an Electrical Maintenance Team</h3>
-            <p>
-              A plant maintenance team can shortlist a {C("clamp-meters", "clamp meter")} for load checks, an{" "}
-              {C("insulation-testers", "insulation tester")} for motor and panel testing and a{" "}
-              {C("thermal-cameras", "thermal camera")} for finding hot joints, then send one quote request for all
-              three and receive a single quotation and invoice.
+            <h3 className={h3Cls}>Brands We Work With</h3>
+            <ul className="space-y-1">
+              <li>
+                <span className="text-gray-500">Test &amp; measurement: </span>
+                {B("fluke", "Fluke")}, {B("hioki", "HIOKI")}, {B("testo", "Testo")}, {B("uni-t", "UNI-T")},{" "}
+                {B("htc-instruments", "HTC Instruments")}, {B("metroq", "MetroQ")}, {B("owon", "OWON")}, {B("hantek", "Hantek")}
+              </li>
+              <li>
+                <span className="text-gray-500">Precision measuring: </span>
+                {B("insize", "INSIZE")}
+              </li>
+              <li>
+                <span className="text-gray-500">Soldering: </span>
+                {B("bakon", "Bakon")}, {B("weller", "Weller")}, {B("yihua", "YIHUA")}, {B("soldron", "Soldron")}, {B("atten", "ATTEN")}
+              </li>
+              <li>
+                <span className="text-gray-500">Hand &amp; power tools: </span>
+                {B("taparia", "Taparia")}, {B("stanley", "STANLEY")}, {B("jainson", "Jainson")}, {B("bosch", "Bosch")},{" "}
+                {B("polymak", "Polymak")}, {B("ingersoll-rand", "Ingersoll Rand")}
+              </li>
+            </ul>
+            <p className="mt-2">
+              <Link href="/brand" className={linkCls}>
+                See every brand
+              </Link>
             </p>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>Example: Setting Up an Electronics Repair Bench</h3>
+            <h3 className={h3Cls}>Not Sure Which Model You Need?</h3>
             <p>
-              A repair shop can pick a {C("soldering-stations", "soldering station")}, a{" "}
-              {C("hot-air-guns", "hot air gun")}, {C("esd-products", "ESD products")} and a{" "}
-              {C("multimeters", "multimeter")}, compare prices on the product pages, and ask for a bulk price
-              before placing the order.
+              Tell us the job instead of the part number: the voltage or current you measure, the size you need to check,
+              the work you solder, or the budget you have. Our team will suggest suitable models from the catalogue and
+              include them in your quotation.
             </p>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>Are the Products Genuine?</h3>
+            <h3 className={h3Cls}>For Plants, Institutes and Repeat Buyers</h3>
             <p>
-              Yes. Products are sourced from the brands and their authorised distributors and come with the
-              manufacturer&apos;s warranty where the brand offers one. For instruments used for safety or compliance
-              sign-off, ask our team about{" "}
-              <a href="https://www.bis.gov.in" target="_blank" rel="noopener noreferrer" className={linkCls}>
-                BIS certification
-              </a>{" "}
-              and calibration certificates when you request your quote.
+              Send your complete requirement list or BOQ in one go and we quote it line by line. If you buy the same
+              consumables every month, such as {C("soldering-tips", "soldering tips")}, {C("screwdriver-bits", "screwdriver bits")},{" "}
+              {C("cable-ties", "cable ties")} or {C("abrasives", "abrasives")}, ask us for a repeat-order price.
             </p>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>Who Buys from Optima Connect?</h3>
+            <h3 className={h3Cls}>Talk to Us</h3>
             <p>
-              Manufacturing plants, maintenance and facility teams, electrical contractors, panel builders,
-              electronics manufacturers and repair shops, laboratories, training institutes and procurement teams
-              who want genuine products, clear prices and a GST invoice from a single supplier.
+              Call or WhatsApp <strong className="text-gray-900">+91 98182 30418</strong>, or use the{" "}
+              <Link href="/contact" className={linkCls}>
+                contact page
+              </Link>
+              . Every product page also has a quote button, so you can ask about that exact item.
             </p>
           </div>
         </div>

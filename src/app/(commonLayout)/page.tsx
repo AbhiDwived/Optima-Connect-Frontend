@@ -326,32 +326,6 @@ const HomePage = async () => {
           <SeoContentBlock prefetchedCategories={rawCategories} prefetchedBrands={homeData?.brands} />
         </div>
 
-        <section className="w-full py-3 sm:py-5 px-4 bg-white rounded-lg shadow-sm">
-          <h2 className="text-lg sm:text-xl font-bold tracking-tight text-gray-900 mb-2">
-            Buy Industrial Tools &amp; Hardware Online — Genuine Brands, Delivered Across India
-          </h2>
-          <div className="w-full text-[13px] sm:text-sm leading-relaxed text-gray-700">
-            <p>
-              <strong className="font-semibold text-gray-900">
-                In summary, Optima Connect is an online store where buyers can browse and order
-                industrial tools, hardware, safety equipment, electronics, and utility products from
-                trusted brands, shipped across India.
-              </strong>{" "}
-              Every category lets you filter by brand and price, check real-time stock, and request
-              bulk pricing on any listing.
-            </p>
-            <p className="mt-2 text-gray-600">
-              <span className="font-semibold tracking-wide text-gray-700">Audience:</span> workshop owners,
-              contractors, procurement teams, and individual buyers.{" "}
-              <span className="font-semibold tracking-wide text-gray-700">Industry:</span> manufacturing,
-              construction, electrical/MEP, and facility maintenance.{" "}
-              <span className="font-semibold tracking-wide text-gray-700">Use case:</span> sourcing tools and
-              consumables for a project, restocking supplies, or comparing brands before a
-              bulk purchase decision.
-            </p>
-          </div>
-        </section>
-
         <div className="cv-auto-deep">
           <FaqSection />
         </div>
