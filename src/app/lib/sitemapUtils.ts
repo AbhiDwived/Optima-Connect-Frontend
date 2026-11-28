@@ -1,5 +1,4 @@
 import { getOptimizedImageUrl } from "@/lib/utils/imageUrlHelper";
-import { INDEXED_CITY_SLUGS } from "@/app/(commonLayout)/locations/[citySlug]/hubData";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.optimaconnect.in").replace(/\/$/, "");
 const API_URL = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL;
@@ -36,12 +35,6 @@ export const STATIC_PAGES: { path: string; changefreq: ChangeFreq; priority: num
 	{ path: "/brand", changefreq: "daily", priority: 0.8 },
 	{ path: "/bulk-order", changefreq: "daily", priority: 0.8 },
 	{ path: "/industrial-tools-supplier-delhi-ncr-ghaziabad", changefreq: "weekly", priority: 0.8 },
-	{ path: "/locations", changefreq: "weekly", priority: 0.8 },
-	...INDEXED_CITY_SLUGS.map((slug) => ({
-		path: `/locations/${slug}`,
-		changefreq: "weekly" as const,
-		priority: 0.8,
-	})),
 	{ path: "/blog", changefreq: "daily", priority: 0.7 },
 	{ path: "/about", changefreq: "monthly", priority: 0.5 },
 	{ path: "/contact", changefreq: "monthly", priority: 0.5 },

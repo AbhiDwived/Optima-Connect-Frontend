@@ -182,15 +182,6 @@ const FooterClientLinks = () => {
           </li>
           <li>
             <Link
-              href="/locations"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Industrial Hubs
-            </Link>
-          </li>
-          <li>
-            <Link
               href="/blog"
               prefetch={false}
               className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
@@ -214,65 +205,56 @@ const FooterClientLinks = () => {
         <ul className={`space-y-1 text-xs sm:text-sm md:block ${openSections.categories ? 'block' : 'hidden'}`}>
           <li>
             <Link
+              href="/category/hand-tools"
+              prefetch={false}
+              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
+            >
+              Hand Tools
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/category/soldering"
+              prefetch={false}
+              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
+            >
+              Soldering
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/category/electrical-testers"
+              prefetch={false}
+              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
+            >
+              Electrical Testers
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/category/measuring-tools"
+              prefetch={false}
+              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
+            >
+              Measuring Tools
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/category/measuring-instruments"
+              prefetch={false}
+              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
+            >
+              Measuring Instruments
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/category/power-tools"
               prefetch={false}
               className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
             >
               Power Tools
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/category/multimeter"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Multimeters
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/category/soldering-station"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Soldering Stations
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/category/clamp-meter"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Clamp Meters
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/category/vernier-caliper"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Vernier Calipers
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/category/hot-air-gun"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Hot Air Guns
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/category/crimping-tools"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Crimping Tools
             </Link>
           </li>
         </ul>
