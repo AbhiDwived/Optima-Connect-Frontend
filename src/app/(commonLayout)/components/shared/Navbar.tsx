@@ -52,8 +52,8 @@ const Navbar = () => {
         </Link>
 
         <div className="w-full flex items-stretch h-full flex-1 min-w-0 px-2 sm:px-4 lg:pr-6">
-          {/* Desktop: search bar centred in the free space between the logo and the links */}
-          <div className="hidden lg:flex flex-1 items-center justify-center mx-4 min-w-0">
+          {/* Desktop: search bar on the right, just before the links */}
+          <div className="hidden lg:flex flex-1 items-center justify-end mx-4 xl:mr-6 min-w-0">
             <SearchBar />
           </div>
 
