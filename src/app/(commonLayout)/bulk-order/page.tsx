@@ -24,29 +24,29 @@ export const metadata: Metadata = {
 
 const B2B_FAQS = [
   {
-    question: "What is the minimum order quantity (MOQ) for bulk pricing?",
+    question: "I have a long requirement list. What is the fastest way to get it priced?",
     answer:
-      "For most power tools, testing instruments, and equipment, bulk tier discounts start from 5 to 10 units. For consumables, wire connectors, and spare parts, bulk pack sizes start from 50 to 500 units.",
+      "Send the complete list or BOQ in one go, either in the message box below or on WhatsApp (+91 9818230418). Include item names or model numbers, quantities and your delivery city, and we return one consolidated quotation priced line by line.",
   },
   {
-    question: "Do you provide a formal GST tax invoice for Input Tax Credit (ITC)?",
+    question: "Some items on my list are not on the website. Can you still quote them?",
     answer:
-      "Yes, 100% of bulk orders processed on Optima Connect are accompanied by an official GST tax invoice showing your company GSTIN, HSN codes, and applicable 18% or 28% GST for complete input tax credit.",
+      "Yes, include them in the list. We quote what we can supply and suggest suitable alternatives where an exact item is not available, so you can approve the full list in one go.",
   },
   {
-    question: "How fast will I receive a quotation after submitting an RFQ?",
+    question: "Is there a minimum quantity for bulk pricing?",
     answer:
-      "Standard RFQ submissions receive formal distributor quotations within 2 to 4 business hours. If you need an instant quotation, reach out via our dedicated WhatsApp B2B desk (+91 9818230418).",
+      "There is no fixed minimum. The rate depends on the product and the quantity, so share the quantity you actually need and we quote the best price for it.",
   },
   {
-    question: "Can I submit an Excel Bill of Quantities (BoQ) or purchase tender?",
+    question: "Will the quotation and invoice work for our purchase process?",
     answer:
-      "Yes. You can upload or share your BoQ Excel spreadsheet or procurement list directly through WhatsApp (+91 9818230418) or by detailing line items in the RFQ message box below.",
+      "Yes. Share your company name, GSTIN and billing address with the request. The quotation and the GST tax invoice from Optima Connect Pvt. Ltd. will carry them, with HSN codes and GST rates for each item.",
   },
   {
-    question: "What delivery options and timelines are available for heavy shipments?",
+    question: "How are delivery time and freight decided for a bulk order?",
     answer:
-      "We partner with leading surface and air cargo logistics providers (including Delhivery, BlueDart, and V-Trans) to deliver bulk shipments to over 19,000 PIN codes across India within 2 to 5 business days.",
+      "They depend on stock, order size and your location, and are confirmed in the quotation before you approve it, so there are no surprises later.",
   },
 ];
 

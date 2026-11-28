@@ -15,31 +15,32 @@ export const CATEGORY_STATIC_FAQS: Record<string, CategoryFaqEntry[]> = {};
  * Guarantees that every category emits both visible on-page FAQs and matching FaqSchema JSON-LD.
  */
 export function getDefaultCategoryFaqs(categoryName: string, brands?: string[]): CategoryFaqEntry[] {
-  const brandList = Array.isArray(brands) && brands.length > 0
-    ? `Top brands in this catalog include ${brands.slice(0, 5).join(", ")}.`
-    : `Listings are sourced from verified industrial manufacturers and authorized distributors.`;
+  const brandLine =
+    Array.isArray(brands) && brands.length > 0
+      ? `Brands in this range include ${brands.slice(0, 5).join(", ")}.`
+      : `Products are sourced from the brands and their authorised distributors.`;
+  const lower = categoryName.toLowerCase();
 
   return [
     {
-      question: `What is the price range of ${categoryName} on Optima Connect?`,
-      directAnswer: `${categoryName} on Optima Connect typically ranges from entry-level workshop tools starting under ₹500–₹1,500 up to heavy-duty industrial models priced over ₹15,000–₹50,000 depending on specifications and ratings.`,
-      detail: `All catalog prices are listed in Indian Rupees (INR / ₹) with real-time inventory and verified warranty support.`,
+      question: `How do I choose the right ${lower} for my work?`,
+      directAnswer: `Start with what you need it for: the working range, accuracy or capacity, how often it will be used and your budget, then use the brand and price filters on this page to shortlist models.`,
+      detail: `If two models look similar, send both through "Get Best Quote" with a short note about your application and our team will tell you which one fits better.`,
     },
     {
-      question: `Which brands manufacture ${categoryName} available on Optima Connect?`,
-      directAnswer: `${categoryName} products are supplied by verified manufacturers and authorized national distributors.`,
-      detail: `${brandList} Every listing is backed by manufacturer warranty and verified product specifications.`,
+      question: `Which brands of ${lower} do you supply?`,
+      directAnswer: brandLine,
+      detail: `Every product is supplied by Optima Connect Pvt. Ltd. in the manufacturer's packaging, and we share model and warranty details before you order.`,
     },
     {
-      question: `Can businesses get a GST tax invoice for ${categoryName}?`,
-      directAnswer: `Yes, 100% of ${categoryName} purchases on Optima Connect include an official B2B GST tax invoice with product HSN codes.`,
-      detail: `Corporate buyers and contractors can share their GSTIN in the enquiry to claim full Input Tax Credit (ITC).`,
+      question: `Can I get a better price for ${lower} in quantity?`,
+      directAnswer: `Yes. Click "Get Best Quote" on the product and enter your quantity; the final price for your order is confirmed in the quotation.`,
+      detail: `If you need several items from different categories, send the full list through the Request a Quote page and get one consolidated quotation.`,
     },
     {
-      question: `How are ${categoryName} orders shipped and delivered across India?`,
-      directAnswer: `Orders ship through national courier logistics with 24–48 hour dispatch across Delhi NCR and 3–5 business days transit to other states.`,
-      detail: `For bulk or institutional requirements, buyers can submit a Request for Quote (RFQ) directly from any listing.`,
+      question: `Will I get a GST invoice for ${lower}?`,
+      directAnswer: `Yes. Every confirmed order is billed by Optima Connect Pvt. Ltd. with the GST rate and HSN code for each item.`,
+      detail: `Share your GSTIN with the enquiry so it appears on the quotation and invoice, and your team can claim input tax credit.`,
     },
   ];
 }
-

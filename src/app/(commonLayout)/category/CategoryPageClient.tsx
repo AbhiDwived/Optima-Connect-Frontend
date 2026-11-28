@@ -53,29 +53,29 @@ interface CategoryPageClientProps {
 
 const DEFAULT_FAQS = [
   {
-    question: "What is the best way to buy industrial tools in bulk?",
+    question: "There are 14 categories. Where do I start if I'm not sure what my product is called?",
     answer:
-      "The best way to buy industrial tools in bulk is to navigate to the specific category on Optima Connect, filter by brand, and use the 'Request Quote' form to negotiate direct contract pricing with manufacturers.",
+      "Start from the job: testing and fault-finding is under Electrical Testers, bench electronics under Lab Instruments, inspection and QC under Measuring Tools, and board work under Soldering. You can also type a few words in the search bar, or ask us on WhatsApp and we will point you to the right page.",
   },
   {
-    question: "How do I verify if a product meets Indian safety standards?",
+    question: "How do I compare similar products before asking for a price?",
     answer:
-      "You can verify safety standards by checking the product details for the ISI/BIS certification number. For details on how we vet safety marks, read our About Us (/about) page.",
+      "Open a sub-category and use the sidebar filters for brand, price and stock. Each product shows its MRP, our price and GST, so you can shortlist two or three options and send them to us together in one enquiry.",
   },
   {
-    question: "Should I choose OEM brands or local alternatives for commercial projects?",
+    question: "I need items from several categories. Do I enquire for each one?",
     answer:
-      "For commercial projects, you should choose OEM brands on Optima Connect. If you have questions about specific warranties, contact our team on the Contact Page (/contact).",
+      "No. Send the complete list through the Request a Quote page (/request-quote) or on WhatsApp, and we return one consolidated quotation for everything.",
   },
   {
-    question: "How does Optima Connect ensure product authenticity?",
+    question: "How do I check whether a product meets a standard my site requires?",
     answer:
-      "Optima Connect ensures product authenticity by sourcing directly from brands and authorised distributors and checking quality documents before products go live. See our Terms of Use (/terms-of-use) for details.",
+      "Check the specifications on the product page, then mention the standard, certification or calibration paperwork you need in your enquiry. We confirm what the brand supplies with that model before you order.",
   },
   {
-    question: "How do I get a price for industrial equipment?",
+    question: "How do I get a price for my quantity?",
     answer:
-      "Open the product and click \"Get Best Quote\" or send a WhatsApp enquiry. Our team replies with the best price, stock and delivery time for your quantity.",
+      "Open the product and click \"Get Best Quote\" or WhatsApp with your quantity. Our team replies with the best price, stock and dispatch details.",
   },
   {
     question: "Can I track my enquiries?",

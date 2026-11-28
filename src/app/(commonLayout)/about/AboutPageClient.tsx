@@ -116,25 +116,25 @@ const highlights = [
 
 const faqs = [
   {
-    question: "What is Optima Connect?",
+    question: "What problem does Optima Connect solve for buyers?",
     answer:
-      "Optima Connect is an online industrial supplies store run by Optima Connect Pvt. Ltd. We sell industrial tools, test instruments, electrical items and other industrial essentials directly, so businesses can source from one supplier instead of managing multiple vendors."
+      "Buying instruments and tools usually means calling several vendors, comparing quotations that don't match and still worrying about genuine products and paperwork. Optima Connect gives you one catalogue with prices on display, one team that helps you choose, and one quotation and GST invoice from Optima Connect Pvt. Ltd.",
   },
   {
-    question: "How does buying on Optima Connect work?",
+    question: "How does buying from Optima Connect work?",
     answer:
-      "Browse product categories, compare listings from genuine brands, and either purchase directly or submit a request for a custom bulk quote. Our team then responds with pricing and availability."
+      "Browse the categories, compare products and prices, then click \"Get Best Quote\" or WhatsApp with your quantity, or send a full list through the Request a Quote page. We confirm price, stock and dispatch, and supply the order with a GST invoice once you approve.",
   },
   {
     question: "Is Optima Connect only for large companies?",
     answer:
-      "No. The platform is built for MSMEs as well as larger enterprises—anyone sourcing industrial products in bulk or individually can use it."
+      "No. We work with MSMEs, contractors, repair shops, labs and institutes as well as large plants, whether you need a single instrument or a full requirement list.",
   },
   {
-    question: "Who ships my order?",
+    question: "Who supplies and invoices my order?",
     answer:
-      "Every order is packed and shipped by Optima Connect from Ghaziabad, with a GST invoice issued by Optima Connect Pvt. Ltd."
-  }
+      "Every order is supplied by Optima Connect Pvt. Ltd. from Ghaziabad, with a GST tax invoice issued in our name.",
+  },
 ];
 
 export default function AboutPageClient() {

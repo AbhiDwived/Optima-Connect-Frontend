@@ -6,33 +6,34 @@ export interface ProductsFaqEntry {
 
 export const PRODUCTS_FAQ: ProductsFaqEntry[] = [
   {
-    question: "What products are available on this page?",
+    question: "There are thousands of products here. How do I narrow down to the right one?",
     directAnswer:
-      "This page lists Optima Connect's catalog of industrial tools, hardware, safety equipment, and utility products from genuine brands, delivered across India.",
-    detail: "Use the sidebar to filter the full catalog by category, brand, or price.",
+      "Use the sidebar: pick a category, then a sub-category, and filter by brand, price range or stock.",
+    detail: "If you are still unsure between two models, send both through \"Get Best Quote\" and our team will tell you which one suits your application.",
   },
   {
-    question: "How do I place a bulk order?",
+    question: "Can I compare prices before I contact anyone?",
     directAnswer:
-      "Open any product and use the \"Get Best Quote\" button to send a quote request directly to our team.",
-    detail:
-      "No markup is added by Optima Connect, and you can also submit a general request for quote from the homepage.",
+      "Yes. Every product shows its MRP, our price and the GST rate.",
+    detail: "Use the price filter to stay within budget; the final price for your quantity is confirmed in the quotation.",
   },
   {
-    question: "Does Optima Connect deliver across India?",
-    directAnswer: "Yes — Optima Connect supplies nationwide.",
-    detail: "Delivery time and freight for your location are confirmed in your quotation.",
+    question: "How do I get a better price for a larger quantity?",
+    directAnswer:
+      "Click \"Get Best Quote\" on the product and enter your quantity.",
+    detail: "For many different items, send the full list through the Request a Quote page and get one consolidated quotation.",
   },
   {
-    question: "Are the tools and safety equipment certified?",
+    question: "Can you deliver to my city?",
     directAnswer:
-      "Many safety and hardware products listed here are manufactured to meet Bureau of Indian Standards (BIS) or ISO certification requirements.",
-    detail: "Check each product's specification tab for the exact certification that applies to it.",
+      "Yes, we supply across India.",
+    detail: "Dispatch time and freight for your location are confirmed in your quotation.",
   },
   {
-    question: "Can I filter products by brand or price?",
+    question: "Will I get a GST invoice?",
     directAnswer:
-      "Yes — the sidebar filters (or the Filter button on mobile) narrow the catalog by category, brand, price range, stock status, or new arrivals.",
+      "Yes. Every confirmed order is billed by Optima Connect Pvt. Ltd. with GST rate and HSN code.",
+    detail: "Share your GSTIN with the enquiry so it appears on the quotation and invoice.",
   },
 ];
 

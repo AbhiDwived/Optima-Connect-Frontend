@@ -3,70 +3,78 @@ import HomepageFaqAccordion, { HomepageFaqEntry } from "./HomepageFaqAccordion";
 
 const homepageFaqData: HomepageFaqEntry[] = [
   {
-    question: "Can I buy products directly on Optima Connect?",
+    question: "I don't know the exact model I need. Can you help me choose?",
     directAnswer:
-      "Optima Connect works on enquiries: send an enquiry for any product and our team replies with your best price and availability.",
+      "Yes. Tell us what you want to measure, test or repair and your budget, and we suggest suitable models.",
     answer: [
-      "Optima Connect is an enquiry-based catalog. Open any product and use \"Get Best Quote\" or WhatsApp, or submit a ",
-      { text: "general request for quote", href: "/request-quote" },
-      ". Our team replies with the best price, stock and delivery time for your quantity, and you confirm the order directly with us.",
+      "Many buyers know the job but not the part number. Send us the application, the range you work in (for example voltage, current or measuring size) and your budget through \"Get Best Quote\" or WhatsApp. Our team shortlists suitable models, explains the difference between them and quotes the one that fits. You can also browse by ",
+      { text: "category", href: "/category" },
+      " to compare options yourself.",
     ],
   },
   {
-    question: "How quickly will I get a quote?",
+    question: "How do I buy if there is no cart or checkout?",
     directAnswer:
-      "Most enquiries get a reply within one business day, often sooner on WhatsApp.",
+      "Send an enquiry from the product page; we reply with a quotation and supply the order once you confirm.",
     answer: [
-      "Most enquiries get a reply within one business day, and WhatsApp enquiries are usually answered sooner. You can track every enquiry and quotation you have sent from ",
-      { text: "My Inquiries", href: "/my-inquiries" },
-      " after logging in.",
+      "Optima Connect works on quotations so you always get the right price for your quantity. Click \"Get Best Quote\" or WhatsApp on any product, or send a full list through our ",
+      { text: "request for quote", href: "/request-quote" },
+      " form. We confirm price, stock and dispatch, you approve the quotation, and the order is supplied with a GST invoice.",
     ],
   },
   {
-    question: "Are the prices on the website final?",
+    question: "The prices are shown on the site. Why should I still ask for a quote?",
     directAnswer:
-      "Listed prices are indicative. Your final price depends on quantity and is confirmed in the quotation.",
+      "The listed price helps you plan; the quote gives your final price for the quantity you need.",
     answer: [
-      "Listed prices are indicative prices before GST. The final price depends on quantity, delivery location and current stock, and is confirmed in the quotation we send you. Bulk quantities usually get a better rate.",
+      "Every product shows its MRP, our price and the GST rate so you can compare models and set a budget before contacting anyone. Your final price depends on quantity, stock and delivery location, and is confirmed in the quotation. Larger quantities usually get a better rate.",
     ],
   },
   {
-    question: "Will I get a GST invoice?",
+    question: "I need many different items. Do I have to enquire for each one separately?",
     directAnswer:
-      "Yes. Every confirmed order is invoiced by Optima Connect Pvt. Ltd. with GST and HSN details.",
+      "No. Send the whole list or BOQ once and get one consolidated quotation.",
     answer: [
-      "Yes. Every confirmed order is invoiced by Optima Connect Pvt. Ltd. with the correct GST rate and HSN code, so it works for business purchases and input tax credit.",
+      "For maintenance shutdowns, lab setups or project BOQs, share the full list through the ",
+      { text: "request for quote", href: "/request-quote" },
+      " form or on WhatsApp. We price it line by line, suggest alternatives where something is unavailable, and send one quotation that is easy to compare and approve.",
     ],
   },
   {
-    question: "What kind of products does Optima Connect supply?",
+    question: "How can I be sure I'm getting a genuine product?",
     directAnswer:
-      "Industrial and electrical products: power tools, test and measuring instruments, wiring hardware and more.",
+      "We source from the brands and their authorised distributors and supply the manufacturer's packaging and documentation.",
     answer: [
-      "Optima Connect supplies industrial and electrical products: power tools, electrical connectors and wiring hardware, and precision measuring and testing instruments. Browse the ",
-      { text: "category directory", href: "/category" },
-      " or search for a specific ",
-      { text: "product", href: "/products" },
+      "Look-alike and grey-market instruments can give wrong readings and lose their warranty. Optima Connect sources from brands and authorised distributors, and we share model and warranty details before you order. See the ",
+      { text: "brands we work with", href: "/brand" },
       ".",
     ],
   },
   {
-    question: "Who supplies the products?",
+    question: "Will I get a GST invoice that my accounts team can use?",
     directAnswer:
-      "Every product is supplied directly by Optima Connect Pvt. Ltd., Ghaziabad.",
+      "Yes. Every confirmed order is billed by Optima Connect Pvt. Ltd. with GST rate and HSN code.",
     answer: [
-      "Every product is supplied directly by Optima Connect Pvt. Ltd. from Ghaziabad, sourced from brands and authorised distributors. See the ",
-      { text: "brands we stock", href: "/brand" },
-      ".",
+      "Share your GSTIN and billing details with your enquiry. The quotation and the GST tax invoice will carry them, along with the HSN code and tax rate for each item, so you can claim input tax credit and match the invoice with your purchase order.",
     ],
   },
   {
-    question: "How do I contact Optima Connect?",
+    question: "My instrument needs a calibration certificate for an audit. Can you confirm that before I order?",
+    directAnswer:
+      "Yes. Mention it in your enquiry and we confirm what documentation comes with the model.",
+    answer: [
+      "Some models ship with a factory test or calibration certificate and others do not. Tell us your requirement when you ask for a quote, and we confirm exactly what is supplied with the model you choose, so there are no surprises during an audit.",
+    ],
+  },
+  {
+    question: "How do I reach your team quickly?",
     directAnswer:
       "Call or WhatsApp +91 98182 30418, or use the contact page.",
     answer: [
-      "Call or WhatsApp +91 98182 30418, or write to us through the ",
+      "Call or WhatsApp +91 98182 30418 for the fastest reply, or write to us through the ",
       { text: "contact page", href: "/contact" },
+      ". Logged-in customers can also follow every enquiry and quotation under ",
+      { text: "My Inquiries", href: "/my-inquiries" },
       ".",
     ],
   },

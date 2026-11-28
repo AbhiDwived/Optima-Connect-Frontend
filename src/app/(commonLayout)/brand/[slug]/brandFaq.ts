@@ -11,25 +11,24 @@ export interface BrandFaqEntry {
 export function getDefaultBrandFaqs(brandName: string): BrandFaqEntry[] {
   return [
     {
-      question: `Are ${brandName} products on Optima Connect 100% genuine and original?`,
-      answer: `Yes, all ${brandName} tools and equipment listed on Optima Connect are sourced directly from verified manufacturers, authorized distributors, and genuine importers.`,
-      detail: `Every shipment arrives in original manufacturer packaging with valid warranty support and verified product authenticity.`,
+      question: `How do I pick the right ${brandName} model for my application?`,
+      answer: `Use the category and price filters on this page to shortlist ${brandName} models, then compare their specifications on the product pages.`,
+      detail: `Still unsure? Send us your application, working range and budget through "Get Best Quote" and our team will suggest the ${brandName} model that fits.`,
     },
     {
-      question: `Can corporate buyers get a GST tax invoice for ${brandName} purchases?`,
-      answer: `Yes, 100% of ${brandName} orders placed on Optima Connect include a compliant B2B GST tax invoice containing product HSN codes.`,
-      detail: `Registered businesses and contractors can share their GSTIN in the enquiry or RFQ to claim full Input Tax Credit (ITC).`,
+      question: `How do I know the ${brandName} product I receive is genuine?`,
+      answer: `We source ${brandName} products from the brand and its authorised distributors and supply them in the original packaging with the manufacturer's documentation.`,
+      detail: `Ask us for model and warranty details before ordering if you need them for internal approval.`,
     },
     {
-      question: `Does ${brandName} equipment come with manufacturer warranty?`,
-      answer: `Yes, ${brandName} products are covered by standard manufacturer warranty policies covering material defects and workmanship.`,
-      detail: `Warranty terms vary by product category, and official warranty cards or purchase documentation are supplied with every order.`,
+      question: `What warranty applies to ${brandName} products?`,
+      answer: `${brandName} products carry the manufacturer's warranty where the brand offers one, and the terms differ by product.`,
+      detail: `Mention the model in your enquiry and we confirm the warranty that applies before you place the order.`,
     },
     {
-      question: `How does bulk procurement and RFQ pricing work for ${brandName}?`,
-      answer: `Workshops, contractors, and factories requiring volume procurement of ${brandName} tools can click the 'Get Best Quote' button on any product listing.`,
-      detail: `Verified distributors respond directly with custom wholesale volume pricing and fast-track dispatch schedules.`,
+      question: `Can I get a GST invoice and quantity pricing for ${brandName}?`,
+      answer: `Yes. Click "Get Best Quote" on any ${brandName} product with your quantity, and every confirmed order is billed with a GST tax invoice by Optima Connect Pvt. Ltd.`,
+      detail: `Share your GSTIN with the enquiry so it appears on the quotation and invoice.`,
     },
   ];
 }
-

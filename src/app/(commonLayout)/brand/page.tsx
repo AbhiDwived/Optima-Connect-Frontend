@@ -87,7 +87,7 @@ export async function generateMetadata({
   const title = clampTitle(baseTitle, 60);
   const rawDescription =
     customContent?.metaDescription?.trim() ||
-    "Browse all top industrial brands on Optima Connect: Bosch, Makita, Dewalt, 3M, Taparia, Stanley & more. 100% genuine products with manufacturer warranty.";
+    "Browse all top industrial brands on Optima Connect: Fluke, HIOKI, UNI-T, INSIZE, Bosch, Taparia, Bakon & more. Genuine products from one supplier.";
   const description = page > 1 ? clampDescription(`${rawDescription} (Page ${page})`, 155) : clampDescription(rawDescription, 155);
   const keywords = customContent?.metaKeywords?.trim()
     ? customContent.metaKeywords.split(",").map((k: string) => k.trim()).filter(Boolean)
@@ -95,7 +95,6 @@ export async function generateMetadata({
         "industrial tool brands",
         "top tool manufacturers India",
         "Bosch industrial tools",
-        "Makita power tools",
         "Dewalt dealer India",
         "3M safety equipment",
         "Taparia hand tools",

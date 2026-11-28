@@ -47,23 +47,27 @@ interface CustomPageContent {
 const DEFAULT_BRAND_DIRECTORY_FAQS: PageFaqItem[] = [
   {
     id: "brand-faq-1",
-    question: "What industrial brands are available on Optima Connect?",
-    answer: "Optima Connect lists over 50+ leading global and Indian industrial brands across power tools, testing instruments, electronic repair stations, and factory hardware, including Bosch, Fluke, UNI-T, Hioki, DeWalt, Makita, Taparia, Stanley, Bakon, and Polymak.",
+    question: "Should I choose a premium brand or a value brand?",
+    answer:
+      "It depends on how the tool is used. For safety sign-off, audits and daily professional use, premium instrument brands such as Fluke, HIOKI or Testo are worth it. For occasional checks, training labs or backup units, value brands such as UNI-T, Mastech or HTC Instruments often do the job at a lower cost. Tell us your use and we will suggest both options.",
   },
   {
     id: "brand-faq-2",
-    question: "Are all brand listings on Optima Connect genuine and original?",
-    answer: "Yes, every brand product listed on Optima Connect is sourced from verified manufacturers, authorized distributors, and certified importers with full manufacturer warranty coverage.",
+    question: "How do I know a branded product is genuine?",
+    answer:
+      "We source from the brands and their authorised distributors and supply products in the original packaging with the manufacturer's documentation. Ask us for model and warranty details before ordering if you need them for approval.",
   },
   {
     id: "brand-faq-3",
-    question: "Can business buyers receive a B2B GST tax invoice for brand purchases?",
-    answer: "Yes, every order includes a 100% compliant B2B GST tax invoice with product HSN/SAC codes, allowing corporate buyers to claim full Input Tax Credit (ITC).",
+    question: "Can I get a GST invoice for branded products?",
+    answer:
+      "Yes. Every confirmed order is billed by Optima Connect Pvt. Ltd. with the GST rate and HSN code for each item. Share your GSTIN with the enquiry so it appears on the quotation and invoice.",
   },
   {
     id: "brand-faq-4",
-    question: "How can I request bulk quotes or wholesale rates for a specific brand?",
-    answer: "Buyers can click 'Get Best Quote' on any individual product page or submit a project RFQ at our Bulk Order portal to receive direct volume pricing from genuine brands.",
+    question: "How do I get quantity pricing for a particular brand?",
+    answer:
+      "Click \"Get Best Quote\" on the product with your quantity, or send a list of items for that brand through the Request a Quote page. We reply with one quotation for the full requirement.",
   },
 ];
 
@@ -212,7 +216,7 @@ export default function BrandPageClient({
     : "Industrial Brands & Tool Manufacturers";
   const metaDescription =
     customContent?.metaDescription?.trim() ||
-    "Browse all top industrial brands on Optima Connect: Bosch, Makita, Dewalt, 3M, Taparia, Stanley & more. 100% genuine products with manufacturer warranty.";
+    "Browse all top industrial brands on Optima Connect: Fluke, HIOKI, UNI-T, INSIZE, Bosch, Taparia, Bakon & more. Genuine products from one supplier.";
   const topContentHtml = customContent?.topContent?.trim() || "";
   const bottomTitle = customContent?.bottomTitle?.trim() || "";
   const bottomContentHtml = customContent?.bottomContent?.trim() || "";

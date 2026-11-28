@@ -2,39 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { faqData } from "./faqData";
 
-export const faqData = [
-    {
-      question: "What is Optima Connect?",
-      answer:
-        "Optima Connect Pvt. Ltd. is an industrial supplier from Ghaziabad. This website is our product catalog: browse tools, test instruments, hardware and safety equipment, then send us an enquiry for the best price.",
-    },
-    {
-      question: "How do I order a product?",
-      answer:
-        "Open the product and click \"Get Best Quote\" or send a WhatsApp enquiry with the quantity you need. Our team replies with the final price, stock and delivery time, and confirms the order with you directly.",
-    },
-    {
-      question: "How do I pay?",
-      answer:
-        "Once you accept our quotation, we share a proforma invoice. Payment is made by bank transfer (NEFT/RTGS/IMPS) or UPI to Optima Connect Pvt. Ltd. Every order comes with a GST tax invoice.",
-    },
-    {
-      question: "How quickly will I get a quote?",
-      answer:
-        "Most enquiries are answered within one business day, and WhatsApp enquiries are usually faster. Logged-in customers can see all their enquiries and quotations under My Inquiries.",
-    },
-    {
-      question: "Are the prices on the website final?",
-      answer:
-        "Listed prices are indicative and exclude GST. The final price depends on quantity, location and stock, and is confirmed in your quotation.",
-    },
-    {
-      question: "How can I contact customer support?",
-      answer:
-        "You can reach our team by email at info@optimaconnect.in or by calling or WhatsApp on +91 9818230418."
-    },
-  ];
+
 
 const FAQs = () => {
   const [open, setOpen] = useState<number | null>(null);

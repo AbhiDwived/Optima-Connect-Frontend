@@ -23,24 +23,24 @@ export const metadata: Metadata = {
 
 const LOCAL_FAQS = [
   {
-    question: "Where is Optima Connect located in Delhi NCR / Ghaziabad?",
+    question: "Where is Optima Connect based?",
     answer:
-      "Our main regional operations and logistics fulfillment center is located in Mohan Nagar, Ghaziabad, Uttar Pradesh, strategically positioned to service Delhi, Noida, Sahibabad, and the entire National Capital Region.",
+      "Optima Connect Pvt. Ltd. is based in Mohan Nagar, Ghaziabad, Uttar Pradesh, close to Delhi, Noida, Sahibabad and the rest of the NCR.",
   },
   {
-    question: "Do you offer same-day or 24-hour delivery in Delhi NCR?",
+    question: "My work is stuck and I need a tool or instrument quickly in Delhi NCR. What should I do?",
     answer:
-      "Yes, for in-stock power tools, testing instruments, and factory consumables, we provide express 24 to 48-hour delivery across Ghaziabad, Sahibabad Industrial Area, Noida, Greater Noida, Delhi, Gurugram, and Faridabad.",
+      "WhatsApp or call +91 9818230418 with the product or model and quantity. We confirm stock and the earliest dispatch for your location before you place the order.",
   },
   {
-    question: "Can contractors or factories place bulk orders with local GST invoicing?",
+    question: "Can contractors and factories in NCR get a GST invoice?",
     answer:
-      "Yes. All local orders include standard UP/Delhi GST-compliant tax invoices (CGST/SGST or IGST) with full HSN code breakdowns for seamless 100% input tax credit (ITC).",
+      "Yes. Every confirmed order is billed by Optima Connect Pvt. Ltd. with the correct GST (CGST/SGST or IGST) and HSN codes. Share your GSTIN with the enquiry so it appears on the quotation and invoice.",
   },
   {
-    question: "What industrial brands are available for fast dispatch in Delhi NCR?",
+    question: "Which product ranges can I source from you in NCR?",
     answer:
-      "We stock and distribute leading global and Indian brands including Bosch, UNI-T, Mastech, DeWalt, Bakon, Yihua, and Foster across power tools, digital multimeters, clamp meters, and soldering equipment.",
+      "Electrical testers, lab instruments, measuring tools, soldering equipment, hand and power tools and wiring supplies, from brands such as Fluke, UNI-T, HIOKI, INSIZE, Bakon, Taparia and Bosch.",
   },
 ];
 
@@ -250,7 +250,7 @@ export default function LocalDelhiNcrSupplierPage() {
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 font-bold flex items-center justify-center text-lg mb-3">🛡️</div>
             <h3 className="text-base font-bold text-gray-900 mb-1">100% Genuine Brands</h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Direct tie-ups with authorized master distributors for Bosch, UNI-T, Mastech, DeWalt, and Bakon with full warranty.
+              Direct tie-ups with authorized master distributors for Bosch, UNI-T, Mastech, Fluke, and Bakon with full warranty.
             </p>
           </div>
         </div>
