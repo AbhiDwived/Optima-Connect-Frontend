@@ -1,7 +1,6 @@
 import Link from "next/link";
 import SearchBar from "./Navbar/SearchBar";
 import UserProfile from "./Navbar/UserProfile";
-import NotificationBell from "@/app/(commonLayout)/components/shared/NotificationBell";
 import MobileMenu from "./Navbar/MobileMenu";
 import CustomerServiceDropdown from "./Navbar/CustomerServiceDropdown";
 import Image from "next/image";
@@ -52,8 +51,13 @@ const Navbar = () => {
           </svg>
         </Link>
 
-        <div className="container mx-auto flex items-stretch h-full flex-1 min-w-0 px-2 sm:px-4">
-          <nav className="hidden xl:flex items-center gap-5 text-sm ml-auto shrink-0">
+        <div className="w-full flex items-stretch h-full flex-1 min-w-0 px-2 sm:px-4 lg:pr-6">
+          {/* Desktop: search bar centred in the free space between the logo and the links */}
+          <div className="hidden lg:flex flex-1 items-center justify-center mx-4 min-w-0">
+            <SearchBar />
+          </div>
+
+          <nav className="hidden xl:flex items-center gap-5 text-sm shrink-0">
             <Link href="/" prefetch={false} className={navLinkClass}>
               <Home className="w-4 h-4 shrink-0" strokeWidth={2} />
               <span>Home</span>
@@ -75,8 +79,10 @@ const Navbar = () => {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3 ml-auto xl:ml-6 pl-2 shrink-0">
-            <SearchBar />
-            <NotificationBell className="hidden md:flex text-white hover:text-[#ff6600] transition p-1" />
+            {/* Phones/tablets keep the search icon on the right */}
+            <div className="lg:hidden">
+              <SearchBar />
+            </div>
             <UserProfile />
             <MobileMenu />
           </div>
