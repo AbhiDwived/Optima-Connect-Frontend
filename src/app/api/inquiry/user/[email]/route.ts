@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getProxyHeaders } from '@/lib/utils/proxyHelper';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL!.replace(/\/+$/, '');
+const API_URL = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || '').replace(/\/+$/, '');
 
 export async function GET(
   request: NextRequest,

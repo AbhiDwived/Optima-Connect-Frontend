@@ -3,7 +3,7 @@ import { getProxyHeaders } from '@/lib/utils/proxyHelper';
 
 export const dynamic = 'force-dynamic';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL!.replace(/\/+$/, '');
+const API_URL = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || '').replace(/\/+$/, '');
 
 export async function DELETE(
   request: NextRequest,
