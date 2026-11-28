@@ -1,5 +1,7 @@
 "use client";
 
+import CategoryTreeFilter from "../components/ui/CategoryTreeFilter";
+import type { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 import { useState, useEffect, useRef, startTransition } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -49,6 +51,8 @@ interface ProductsPageClientProps {
   initialCategory?: string;
   initialBrand?: string;
   initialPage?: number;
+  /** Two-level category tree for the sidebar filter */
+  categoryTree?: CategoryTreeNode[];
   /** Server-resolved category name passed from page.tsx */
   categoryName?: string;
   /** CMS page content for /products (only passed on the unfiltered listing) */
@@ -78,6 +82,7 @@ export default function ProductsPageClient({
   initialPage = 1,
   categoryName = "",
   customContent = null,
+  categoryTree = [],
 }: ProductsPageClientProps) {
   const router = useRouter();
 
@@ -449,9 +454,13 @@ export default function ProductsPageClient({
     ? dynamicBrands.filter((b: any) => categoryBrandSet.has((b.name || "").toLowerCase()))
     : dynamicBrands;
 
-  const visibleCategories = brandCategorySet
-    ? dynamicCategories.filter((c: any) => brandCategorySet.has((c.name || "").toLowerCase()))
-    : dynamicCategories;
+
+  // Category tree limited to the sub-categories the selected brand(s) have products in.
+  const visibleTree: CategoryTreeNode[] = brandCategorySet
+    ? categoryTree
+        .map((m) => ({ ...m, children: m.children.filter((c) => brandCategorySet.has(c.name.toLowerCase())) }))
+        .filter((m) => m.children.length > 0)
+    : categoryTree;
 
   const renderFilters = (hideHeading = false) => (
     <div className="flex flex-col gap-2.5">
@@ -468,82 +477,16 @@ export default function ProductsPageClient({
         </button>
       </div>
 
-      <div className="flex flex-col shrink-0 rounded-xl border border-gray-100 p-2">
-        <p className="text-xs font-bold text-gray-500 uppercase tracking-wide shrink-0 mb-1 px-1">
-          Category
-        </p>
-        <div className="no-scrollbar overflow-y-auto max-h-[192px] space-y-0 pr-0">
-          <label
-            className={`flex items-center gap-2 cursor-pointer rounded-lg px-1.5 py-1 min-w-0 transition-colors ${
-              selectedCategory === "" ? "bg-orange-50" : "hover:bg-gray-50"
-            }`}
-          >
-            <input
-              type="radio"
-              name="category"
-              value=""
-              checked={selectedCategory === ""}
-              onChange={() => {
-                setSelectedCategory("");
-                if (selectedBrands.length > 0) {
-                  router.push(`/products?brand=${encodeURIComponent(selectedBrands.join(','))}`);
-                } else {
-                  router.push("/products");
-                }
-              }}
-              className="shrink-0 accent-orange-600"
-            />
-            <span
-              className={`text-sm truncate min-w-0 flex-1 ${
-                selectedCategory === "" ? "text-orange-700 font-semibold" : "text-gray-700"
-              }`}
-            >
-              All Categories
-            </span>
-          </label>
-          {visibleCategories.length === 0 && brandCategorySet && (
-            <p className="text-xs text-gray-400 italic px-1.5 py-1">No categories for this brand.</p>
-          )}
-          {visibleCategories.map((cat) => {
-            const active = selectedCategory === cat.slug;
-            return (
-              <label
-                key={cat._id || cat.slug}
-                className={`flex items-center gap-2 cursor-pointer rounded-lg px-1.5 py-1 min-w-0 transition-colors ${
-                  active ? "bg-orange-50" : "hover:bg-gray-50"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="category"
-                  value={cat.slug}
-                  checked={active}
-                  onChange={() => {
-                    setSelectedCategory(cat.slug);
-                    const params = new URLSearchParams();
-                    params.set("category", cat.slug);
-                    if (selectedBrands.length > 0) {
-                      params.set("brand", selectedBrands.join(','));
-                    }
-                    router.push(`/products?${params.toString()}`);
-                  }}
-                  className="shrink-0 accent-orange-600"
-                />
-                {cat.bannerImage?.startsWith("http") && (
-                  <Image src={getOptimizedImageUrl(cat.bannerImage, '400')} alt={getCategoryAltText(cat.name)} title={getCategoryImageTitle(cat.name)} width={20} height={20} className="w-5 h-5 rounded-full object-cover shrink-0 border border-gray-100" />
-                )}
-                <span
-                  className={`text-sm truncate min-w-0 flex-1 ${
-                    active ? "text-orange-700 font-semibold" : "text-gray-700"
-                  }`}
-                >
-                  {cat.name}
-                </span>
-              </label>
-            );
-          })}
-        </div>
-      </div>
+      {visibleTree.length > 0 ? (
+        <CategoryTreeFilter
+          tree={visibleTree}
+          activeSlug={selectedCategory}
+          mode="category"
+          allHref="/products"
+        />
+      ) : brandCategorySet ? (
+        <p className="text-xs text-gray-400 italic px-1.5 py-1">No categories for this brand.</p>
+      ) : null}
 
       <div className="flex flex-col shrink-0 rounded-xl border border-gray-100 p-2">
         <div className="flex justify-between items-center shrink-0 mb-1 px-1">
@@ -651,7 +594,10 @@ export default function ProductsPageClient({
   );
 
   const selectedCategoryName =
-    dynamicCategories.find((c: any) => c.slug === selectedCategory)?.name || "";
+    categoryTree.find((m) => m.slug === selectedCategory)?.name ||
+    categoryTree.flatMap((m) => m.children).find((c) => c.slug === selectedCategory)?.name ||
+    dynamicCategories.find((c: any) => c.slug === selectedCategory)?.name ||
+    "";
 
   const chips: { label: string; onRemove: () => void }[] = [];
   if (selectedCategoryName)

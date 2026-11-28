@@ -2,6 +2,8 @@ import { cache } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import ServerProductGrid from "../../components/ui/ServerProductGrid";
+import CategoryTreeFilter from "../../components/ui/CategoryTreeFilter";
+import { getCategoryTree } from "@/lib/catalog/categoryTree";
 import type { Product } from "../../components/ui/ProductCart";
 import CategoryBanner from "../../../components/banners/CategoryBanner";
 import { getActiveBannersByType } from "../../../components/banners/banner.server";
@@ -320,11 +322,12 @@ const CategoryProductsPage = async ({
   // getProductsByCategory only needs categorySlug/requestedPage from the URL,
   // not the resolved category object, so it can run in parallel with
   // getCategory/getDynamicPageContent instead of waiting on them.
-  const [category, dynamicContent, initialProductsPage, activeBanners] = await Promise.all([
+  const [category, dynamicContent, initialProductsPage, activeBanners, categoryTree] = await Promise.all([
     getCategory(categorySlug),
     getDynamicPageContent(categorySlug),
     getProductsByCategory(categorySlug, requestedPage),
     getActiveBannersByType(),
+    getCategoryTree(),
   ]);
 
   if (!category || initialProductsPage.total === 0) {
@@ -535,129 +538,138 @@ const CategoryProductsPage = async ({
         )}
 
 
-        {Array.isArray((category as any)?.children) && (category as any).children.length > 0 && (
-          <div className="px-4 mb-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Sub-categories:
-            </span>
-            {(category as any).children.map((sub: { _id: string; name: string; slug: string }) => (
-              <Link
-                key={sub._id}
-                href={`/category/${sub.slug}`}
-                prefetch={false}
-                className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-orange-50 text-orange-800 hover:bg-orange-100 transition-colors border border-orange-200"
-              >
-                {sub.name}
-              </Link>
-            ))}
-          </div>
-        )}
-
-        {(category as any)?.parent?.slug && (
-          <div className="px-4 mb-3 text-sm text-gray-600">
-            Part of{" "}
-            <Link href={`/category/${(category as any).parent.slug}`} prefetch={false} className="font-semibold text-orange-700 hover:underline">
-              {(category as any).parent.name}
-            </Link>
-          </div>
-        )}
-
-        {categoryBrands.length > 0 && (
-          <div className="px-4 mb-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Top Brands:
-            </span>
-            {categoryBrands.map((brandName) => (
-              <Link
-                key={brandName}
-                href={`/brand/${slugify(brandName)}`}
-                prefetch={false}
-                className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
-              >
-                {brandName}
-              </Link>
-            ))}
-          </div>
-        )}
-
-        {total === 0 ? (
-          <p className="text-center py-10">No products found in this category.</p>
-        ) : (
-          <>
-            <h2 className="sr-only">{category.name} Products</h2>
-            <ServerProductGrid products={pageProducts} columns={7} eagerCount={categoryBanner ? 2 : 4} />
-
-            {totalPages > 1 && (
-              <nav
-                aria-label="Pagination"
-                className="flex items-center justify-center gap-2 sm:gap-2.5 mt-10 mb-6 py-4 flex-wrap"
-              >
-                {page > 1 ? (
-                  <Link
-                    href={categoryUrl(category.slug, page - 1)}
-                    prefetch={false}
-                    className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
-                  >
-                    Previous
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    aria-label="Previous page"
-                    className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-200 text-xs sm:text-sm text-gray-400 bg-gray-50 cursor-not-allowed opacity-60 flex items-center justify-center font-medium"
-                  >
-                    Previous
-                  </button>
+        <div className="flex flex-col lg:flex-row gap-4 px-4">
+          {categoryTree.length > 0 && (
+            <aside className="no-scrollbar hidden lg:flex lg:flex-col lg:w-[220px] xl:w-[240px] lg:shrink-0 self-start bg-white p-3 rounded-2xl border border-gray-100 shadow-sm sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto">
+              <CategoryTreeFilter tree={categoryTree} activeSlug={category.slug || categorySlug} mode="category" allHref="/products" />
+            </aside>
+          )}
+          <div className="flex-1 min-w-0">
+                {Array.isArray((category as any)?.children) && (category as any).children.length > 0 && (
+                  <div className="lg:hidden mb-4 flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      Sub-categories:
+                    </span>
+                    {(category as any).children.map((sub: { _id: string; name: string; slug: string }) => (
+                      <Link
+                        key={sub._id}
+                        href={`/category/${sub.slug}`}
+                        prefetch={false}
+                        className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-orange-50 text-orange-800 hover:bg-orange-100 transition-colors border border-orange-200"
+                      >
+                        {sub.name}
+                      </Link>
+                    ))}
+                  </div>
                 )}
 
-                {pageNumbers(page, totalPages).map((p, i) =>
-                  p === "…" ? (
-                    <span key={`e${i}`} className="min-w-[44px] min-h-[44px] px-2 text-gray-400 text-xs sm:text-sm flex items-center justify-center font-bold">
-                      …
-                    </span>
-                  ) : p === page ? (
-                    <span
-                      key={p}
-                      aria-current="page"
-                      className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg bg-orange-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
-                    >
-                      {p}
-                    </span>
-                  ) : (
-                    <Link
-                      key={p}
-                      href={categoryUrl(category.slug, p)}
-                      prefetch={false}
-                      className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
-                    >
-                      {p}
+                {(category as any)?.parent?.slug && (
+                  <div className="lg:hidden mb-3 text-sm text-gray-600">
+                    Part of{" "}
+                    <Link href={`/category/${(category as any).parent.slug}`} prefetch={false} className="font-semibold text-orange-700 hover:underline">
+                      {(category as any).parent.name}
                     </Link>
-                  )
+                  </div>
                 )}
 
-                {page < totalPages ? (
-                  <Link
-                    href={categoryUrl(category.slug, page + 1)}
-                    prefetch={false}
-                    className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
-                  >
-                    Next
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    aria-label="Next page"
-                    className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-200 text-xs sm:text-sm text-gray-400 bg-gray-50 cursor-not-allowed opacity-60 flex items-center justify-center font-medium"
-                  >
-                    Next
-                  </button>
+                {categoryBrands.length > 0 && (
+                  <div className="mb-4 flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      Top Brands:
+                    </span>
+                    {categoryBrands.map((brandName) => (
+                      <Link
+                        key={brandName}
+                        href={`/brand/${slugify(brandName)}`}
+                        prefetch={false}
+                        className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
+                      >
+                        {brandName}
+                      </Link>
+                    ))}
+                  </div>
                 )}
-              </nav>
-            )}
-          </>
-        )}
+
+                {total === 0 ? (
+                  <p className="text-center py-10">No products found in this category.</p>
+                ) : (
+                  <>
+                    <h2 className="sr-only">{category.name} Products</h2>
+                    <ServerProductGrid products={pageProducts} columns={categoryTree.length > 0 ? 6 : 7} eagerCount={categoryBanner ? 2 : 4} />
+
+                    {totalPages > 1 && (
+                      <nav
+                        aria-label="Pagination"
+                        className="flex items-center justify-center gap-2 sm:gap-2.5 mt-10 mb-6 py-4 flex-wrap"
+                      >
+                        {page > 1 ? (
+                          <Link
+                            href={categoryUrl(category.slug, page - 1)}
+                            prefetch={false}
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                          >
+                            Previous
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            aria-label="Previous page"
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-200 text-xs sm:text-sm text-gray-400 bg-gray-50 cursor-not-allowed opacity-60 flex items-center justify-center font-medium"
+                          >
+                            Previous
+                          </button>
+                        )}
+
+                        {pageNumbers(page, totalPages).map((p, i) =>
+                          p === "…" ? (
+                            <span key={`e${i}`} className="min-w-[44px] min-h-[44px] px-2 text-gray-400 text-xs sm:text-sm flex items-center justify-center font-bold">
+                              …
+                            </span>
+                          ) : p === page ? (
+                            <span
+                              key={p}
+                              aria-current="page"
+                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg bg-orange-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
+                            >
+                              {p}
+                            </span>
+                          ) : (
+                            <Link
+                              key={p}
+                              href={categoryUrl(category.slug, p)}
+                              prefetch={false}
+                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                            >
+                              {p}
+                            </Link>
+                          )
+                        )}
+
+                        {page < totalPages ? (
+                          <Link
+                            href={categoryUrl(category.slug, page + 1)}
+                            prefetch={false}
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                          >
+                            Next
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            aria-label="Next page"
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-200 text-xs sm:text-sm text-gray-400 bg-gray-50 cursor-not-allowed opacity-60 flex items-center justify-center font-medium"
+                          >
+                            Next
+                          </button>
+                        )}
+                      </nav>
+                    )}
+                  </>
+                )}
+          </div>
+        </div>
       </div>
 
       {!isEmpty && isFirstPage && (

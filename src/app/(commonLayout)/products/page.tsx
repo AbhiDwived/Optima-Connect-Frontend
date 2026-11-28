@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { Metadata } from "next";
 import ProductsPageClient from "./ProductsPageClient";
+import { getCategoryTree } from "@/lib/catalog/categoryTree";
 import { SITE_URL } from "@/app/lib/sitemapUtils";
 import BreadcrumbSchema from "@/app/components/seo/BreadcrumbSchema";
 import ItemListSchema from "@/app/components/seo/ItemListSchema";
@@ -241,10 +242,11 @@ export default async function ProductsPage({
   const brand = resolvedSearchParams?.brand || "";
   const page = Math.max(1, Number(resolvedSearchParams?.page) || 1);
 
-  const [{ categories, brands }, { products, totalProducts, totalPages }, customContent] = await Promise.all([
+  const [{ categories, brands }, { products, totalProducts, totalPages }, customContent, categoryTree] = await Promise.all([
     getFilters(),
     getProducts(category, brand, page),
     !category && !brand ? getProductsPageContent() : Promise.resolve(null),
+    getCategoryTree(),
   ]);
   const customFaqs: { question: string; answer: string }[] = Array.isArray(customContent?.faqs)
     ? customContent.faqs.filter((f: any) => f?.question && f?.answer)
@@ -252,7 +254,8 @@ export default async function ProductsPage({
 
   const categoryName =
     (category
-      ? categories.find((c: FilterOption) => c.slug === category)?.name ||
+      ? categoryTree.find((m) => m.slug === category)?.name ||
+        categories.find((c: FilterOption) => c.slug === category)?.name ||
         (await getCategoryName(category))
       : null) || "";
 
@@ -310,6 +313,7 @@ export default async function ProductsPage({
         initialPage={page}
         categoryName={categoryName}
         customContent={customContent}
+        categoryTree={categoryTree}
       />
     </>
   );
