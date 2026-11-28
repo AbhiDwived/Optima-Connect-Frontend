@@ -170,12 +170,10 @@ async function HomepageCatalogSections({ homeData, categoryTree = [] }: { homeDa
     (data?.categoryShowcases || []).map((s: any) => [s.categorySlug, s])
   );
 
-  // Top brands = the 8 brands with the most products that have a logo (no hard-coded names,
-  // so a brand with no products or no logo never shows up here).
+  // Top brands slider = every brand with products and a logo, most products first.
   const topBrandNames: string[] = [...(allBrands || [])]
     .filter((b: any) => b?.name && b?.logo)
     .sort((a: any, b: any) => (Number(b.productCount) || 0) - (Number(a.productCount) || 0))
-    .slice(0, 8)
     .map((b: any) => String(b.name));
   const matchedTopBrands = (allBrands || [])
     .filter((b: any) =>

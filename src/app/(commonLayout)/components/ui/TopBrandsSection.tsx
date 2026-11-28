@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import ProductRowScroller from "./ProductRowScroller";
 import { getOptimizedImageUrl } from "@/lib/utils/imageUrlHelper";
 
 interface BrandOption {
@@ -78,7 +79,8 @@ export default function TopBrandsSection({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3.5 pt-1">
+      {/* One sliding row of all brands: 12 visible on desktop, 6 on tablet, use the arrows for more. */}
+      <ProductRowScroller>
         {brands.map((brandName, bIdx) => {
           const matchedBrand = allBrands.find(
             (b) =>
@@ -90,48 +92,35 @@ export default function TopBrandsSection({
           const logoUrl = matchedBrand?.logo;
           const displayName = matchedBrand?.name || formatBrandTitle(brandName);
           const brandSlug = matchedBrand?.slug || brandName.toLowerCase().trim().replace(/\s+/g, "-");
-          const initials = getBrandInitials(displayName);
-
           return (
             <Link
-              key={`bottom-top-brand-${bIdx}`}
+              key={`top-brand-${bIdx}`}
               href={`/brand/${brandSlug}`}
-              className="group relative flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-white rounded-xl border border-gray-200/90 shadow-2xs hover:shadow-md hover:border-orange-500 transition-all duration-200 hover:-translate-y-0.5"
+              prefetch={false}
+              title={displayName}
+              className="group shrink-0 snap-start w-[96px] sm:w-[calc((100%-2.5rem)/6)] lg:w-[calc((100%-8.25rem)/12)] flex flex-col items-center gap-1.5 p-2 bg-white rounded-xl border border-gray-200/90 hover:border-orange-500 hover:shadow-md transition-all"
             >
-              {logoUrl ? (
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-white border border-gray-100 p-1 flex items-center justify-center flex-shrink-0 shadow-2xs group-hover:border-orange-200 transition-colors overflow-hidden">
+              <div className="w-full h-12 flex items-center justify-center">
+                {logoUrl ? (
                   <Image
                     src={getOptimizedImageUrl(logoUrl, "400")}
                     alt={`${displayName} Brand Logo`}
-                    title={`${displayName} Brand - Industrial Equipment on Optima Connect`}
-                    width={44}
-                    height={44}
-                    className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200"
+                    width={80}
+                    height={48}
+                    className="max-h-12 w-auto max-w-full object-contain group-hover:scale-105 transition-transform duration-200"
                     loading="lazy"
                   />
-                </div>
-              ) : (
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-100/90 flex items-center justify-center flex-shrink-0 text-xs sm:text-sm font-bold text-orange-700 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-200 shadow-2xs">
-                  {initials}
-                </div>
-              )}
-              <div className="min-w-0 flex-1">
-                <div className="text-xs sm:text-sm font-semibold text-gray-900 group-hover:text-orange-600 transition-colors truncate">
-                  {displayName}
-                </div>
+                ) : (
+                  <span className="text-sm font-bold text-orange-700">{getBrandInitials(displayName)}</span>
+                )}
               </div>
-              <svg
-                className="w-3.5 h-3.5 text-gray-300 group-hover:text-orange-500 transition-transform duration-200 group-hover:translate-x-0.5 flex-shrink-0"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
+              <span className="w-full text-center text-[11px] sm:text-xs font-semibold text-gray-800 group-hover:text-orange-600 truncate">
+                {displayName}
+              </span>
             </Link>
           );
         })}
-      </div>
+      </ProductRowScroller>
     </div>
   );
 }
