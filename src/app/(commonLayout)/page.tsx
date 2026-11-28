@@ -13,7 +13,6 @@ import CategoryShowcase from "./components/CategoryShowcase/CategoryShowcase";
 import FeaturedProducts from "./components/FeaturedProducts/FeaturedProducts";
 import Bestsellers from "./components/Bestsellers/Bestsellers";
 import TopBrandsSection from "./components/ui/TopBrandsSection";
-import Testimonials from "./components/shared/Testimonial/TestimonialSection";
 import RecentlyViewed from "./components/ui/RecentlyViewed";
 import PopularSearches from "./components/PopularSearches/PopularSearches";
 import TrustBadges from "./components/TrustBadges/TrustBadges";
@@ -223,7 +222,6 @@ async function HomepageCatalogSections({ homeData, categoryTree = [] }: { homeDa
         <RecentlyViewed />
       </div>
       <div className="cv-auto"><LatestBlogs initialBlogs={data?.latestBlogs} /></div>
-      <div className="cv-auto"><Testimonials /></div>
       <TrustBadges />
     </>
   );
