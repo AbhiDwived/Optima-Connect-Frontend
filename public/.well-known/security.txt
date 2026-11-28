@@ -1,4 +1,4 @@
-Contact: mailto:info@optimaconnect.in
+Contact: mailto:industryguruinfo@gmail.com
 Contact: tel:+91-98182-30418
 Preferred-Languages: en, hi
 Canonical: https://www.optimaconnect.in/.well-known/security.txt
