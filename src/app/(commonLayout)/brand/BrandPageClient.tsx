@@ -498,7 +498,7 @@ export default function BrandPageClient({
                   Verified Manufacturers
                 </div>
                 <h2 className="text-lg sm:text-2xl font-bold text-gray-900 tracking-tight">
-                  Featured Top Brands
+                  Top Brands
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
                   Explore certified industrial tools, testing equipment, and supplies from trusted brand partners.
