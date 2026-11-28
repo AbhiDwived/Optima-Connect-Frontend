@@ -154,34 +154,27 @@ export default function ServerProductGrid({
                   {product.name?.replace(/[<>"'&]/g, "") || "Product"}
                 </p>
 
-                <p className="flex items-center gap-1 text-[11px] leading-tight min-w-0">
-                  {product.brand && (
-                    <span className="text-gray-600 truncate shrink-0 max-w-[50%]">{product.brand.replace(/[<>"'&]/g, "")}</span>
-                  )}
-                  {product.brand && product.category && <span className="text-gray-300">·</span>}
-                  <span className="text-gray-700 font-medium truncate">{product.category?.replace(/[<>"'&]/g, "") || ""}</span>
+                <p className="flex items-center justify-between gap-1.5 text-[11px] leading-tight min-w-0">
+                  <span className="text-gray-600 truncate shrink-0 max-w-[55%]">{product.brand?.replace(/[<>"'&]/g, "") || ""}</span>
+                  <span className="text-gray-700 font-medium truncate text-right">{product.category?.replace(/[<>"'&]/g, "") || ""}</span>
                 </p>
 
-                <div className="pt-0.5 text-[10px] sm:text-[11px] leading-tight space-y-0.5">
-                  <div className="flex items-center justify-between gap-1 whitespace-nowrap">
-                    <span className="text-gray-500 truncate">
-                      {isDiscounted ? (
-                        <>
-                          MRP: <span className="line-through">₹{formatPrice(originalPrice)}</span>
-                        </>
-                      ) : null}
-                    </span>
-                    <span
-                      className={`font-semibold shrink-0 ${
-                        product.stockQuantity <= 0 ? "text-red-700" : product.stockQuantity < 5 ? "text-red-800" : "text-green-700"
-                      }`}
-                    >
-                      {product.stockQuantity <= 0 ? "Out of Stock" : product.stockQuantity < 5 ? `Only ${product.stockQuantity} left` : "In Stock"}
-                    </span>
+                <div className="pt-0.5 leading-tight space-y-0.5">
+                  {isDiscounted ? (
+                    <div className="text-[10px] sm:text-[11px] text-gray-500 whitespace-nowrap">
+                      MRP: <span className="line-through">₹{formatPrice(originalPrice)}</span>
+                    </div>
+                  ) : null}
+                  <div className="whitespace-nowrap">
+                    <span className="text-[11px] sm:text-xs text-[#9A3412] font-bold">₹{formatPrice(isDiscounted ? sellingPrice : originalPrice)}</span>
+                    <span className="text-[10px] sm:text-[11px] text-gray-600">+ {getGstRate(product)}% GST</span>
                   </div>
-                  <div className="whitespace-nowrap overflow-hidden">
-                    <span className="text-[#9A3412] font-bold text-[11px] sm:text-xs">₹{formatPrice(isDiscounted ? sellingPrice : originalPrice)}</span>
-                    <span className="text-gray-600">+{getGstRate(product)}% GST</span>
+                  <div
+                    className={`text-[10px] sm:text-[11px] font-semibold ${
+                      product.stockQuantity <= 0 ? "text-red-700" : product.stockQuantity < 5 ? "text-red-800" : "text-green-700"
+                    }`}
+                  >
+                    {product.stockQuantity <= 0 ? "Out of Stock" : product.stockQuantity < 5 ? `Only ${product.stockQuantity} left` : "In Stock"}
                   </div>
                 </div>
 
