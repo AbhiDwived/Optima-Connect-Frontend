@@ -1,6 +1,7 @@
 import { cache } from "react";
 import Link from "next/link";
 import { slugify } from "@/lib/utils/slug";
+import { getCategoryTree } from "@/lib/catalog/categoryTree";
 
 const API_BASE_URL = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL;
 
@@ -10,38 +11,6 @@ interface PopularProduct {
   urlSlug?: string;
 }
 
-const CATEGORY_GROUPS = [
-  { label: "Thermal Imager", slug: "thermal-imager" },
-  { label: "Crimping Tools", slug: "crimping-tools" },
-  { label: "Bosch Spare Parts", slug: "bosch-spare-parts" },
-  { label: "Electrical Tester", slug: "electrical-tester" },
-  { label: "Power Tools", slug: "power-tools" },
-  { label: "Drill Machine Price List", slug: "drill-machines" },
-  { label: "Connectors", slug: "connectors" },
-  { label: "Wire Connectors", slug: "wire-connectors" },
-  { label: "Cable Glands", slug: "cable-glands" },
-  { label: "Terminals", slug: "terminals" },
-  { label: "Electrical Screwdriver", slug: "electrical-screwdriver" },
-  { label: "Heavy Duty Multi-Pin Connectors", slug: "heavy-duty-multi-pin-connectors" },
-  { label: "Multimeter", slug: "multimeter" },
-  { label: "Abrasives", slug: "abrasives" },
-  { label: "Screwdriver", slug: "screwdriver" },
-  { label: "Battery", slug: "battery" },
-  { label: "Soldering Iron", slug: "soldering-iron" },
-  { label: "Torque Tester", slug: "torque-tester" },
-  { label: "Clamp Meter", slug: "clamp-meter" },
-  { label: "Vernier Caliper", slug: "vernier-caliper" },
-  { label: "Test Probes & Leads", slug: "test-probes-leads" },
-  { label: "Temperature Meter", slug: "temperature-meter" },
-  { label: "Insulation Tester", slug: "insulation-tester" },
-  { label: "Soldering Bits", slug: "soldering-bits" },
-  { label: "Hand Tools", slug: "hand-tools" },
-  { label: "Safety & PPE", slug: "safety-and-ppe" },
-  { label: "Measuring Tools", slug: "measuring-tools" },
-  { label: "Industrial Automation", slug: "industrial-automation" },
-];
-
-const DISPLAY_COUNT = 12;
 const PRODUCTS_PER_CATEGORY = 10;
 
 const getProductsByCategory = cache(async (slug: string): Promise<PopularProduct[]> => {
@@ -63,27 +32,13 @@ const getProductsByCategory = cache(async (slug: string): Promise<PopularProduct
   }
 });
 
+/** One column per main category (from the category tree) with its products. */
 export default async function PopularSearches() {
-  const populated: Array<{ label: string; slug: string; products: PopularProduct[] }> = [];
-
-  for (let i = 0; i < CATEGORY_GROUPS.length; i += DISPLAY_COUNT) {
-    if (populated.length >= DISPLAY_COUNT) break;
-    const batch = CATEGORY_GROUPS.slice(i, i + (DISPLAY_COUNT - populated.length + 2));
-    const results = await Promise.all(
-      batch.map(async (group) => ({
-        ...group,
-        products: await getProductsByCategory(group.slug),
-      }))
-    );
-    for (const r of results) {
-      // The slice windows can overlap across iterations, so guard against pushing the
-      // same category twice (which produced duplicate React keys on the homepage).
-      if (r.products.length > 0 && !populated.some((p) => p.slug === r.slug)) {
-        populated.push(r);
-        if (populated.length >= DISPLAY_COUNT) break;
-      }
-    }
-  }
+  const tree = await getCategoryTree();
+  const results = await Promise.all(
+    tree.map(async (m) => ({ label: m.name, slug: m.slug, products: await getProductsByCategory(m.slug) }))
+  );
+  const populated = results.filter((r) => r.products.length > 0);
 
   if (populated.length === 0) return null;
 
@@ -93,7 +48,7 @@ export default async function PopularSearches() {
         Popular Searches
       </h2>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
         {populated.map((group, gi) => (
           <div key={`${group.slug}-${gi}`} className="h-full flex flex-col min-w-0">
             <Link
