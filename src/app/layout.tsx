@@ -91,10 +91,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <link rel="manifest" href="/manifest.json" />
         <link rel="preconnect" href="https://d1byysqtn3kc9d.cloudfront.net" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://images.toolworld.in" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://industryguru.s3.ap-southeast-2.amazonaws.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://d1byysqtn3kc9d.cloudfront.net" />
         <link rel="dns-prefetch" href="https://images.toolworld.in" />
-        <link rel="dns-prefetch" href="https://industryguru.s3.ap-southeast-2.amazonaws.com" />
       </head>
       <body suppressHydrationWarning>
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? (

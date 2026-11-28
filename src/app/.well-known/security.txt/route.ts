@@ -1,6 +1,6 @@
 export const dynamic = "force-static";
 
-const SECURITY_TXT = `Contact: mailto:industryguruinfo@gmail.com
+const SECURITY_TXT = `Contact: mailto:info@optimaconnect.in
 Contact: tel:+91-98182-30418
 Preferred-Languages: en, hi
 Canonical: https://www.optimaconnect.in/.well-known/security.txt
