@@ -48,33 +48,31 @@ export default async function PopularSearches() {
         Popular Searches
       </h2>
 
-      {/* One row per main category: category name on the left, its product names along the row. */}
-      <div className="divide-y divide-gray-100">
-        {populated.map((group) => (
-          <div key={group.slug} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 py-1.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+        {populated.map((group, gi) => (
+          <div key={`${group.slug}-${gi}`} className="h-full flex flex-col min-w-0">
             <Link
               href={`/category/${group.slug}`}
               prefetch={false}
-              className="sm:w-48 shrink-0 truncate text-xs sm:text-sm font-bold text-[#0A3D62] hover:text-orange-600"
+              className="block w-full truncate whitespace-nowrap flex items-center text-xs sm:text-sm font-bold text-[#0A3D62] hover:text-orange-600 mb-1 pb-1 border-b border-gray-200"
               title={group.label}
             >
               {group.label}
             </Link>
-            <p className="min-w-0 flex-1 text-xs leading-relaxed text-gray-600">
-              {group.products.slice(0, PRODUCTS_PER_CATEGORY).map((product, i) => (
-                <span key={product._id}>
-                  {i > 0 && <span className="text-gray-300 mx-1.5" aria-hidden="true">|</span>}
+            <ul className="space-y-0.5 sm:space-y-1 w-full min-w-0">
+              {group.products.slice(0, PRODUCTS_PER_CATEGORY).map((product) => (
+                <li key={product._id} className="w-full min-w-0">
                   <Link
                     href={`/product/${product.urlSlug || (product.name ? slugify(product.name) : product._id)}`}
                     prefetch={false}
-                    className="hover:text-orange-600 hover:underline"
+                    className="ig-popular-link"
                     title={product.name}
                   >
                     {product.name}
                   </Link>
-                </span>
+                </li>
               ))}
-            </p>
+            </ul>
           </div>
         ))}
       </div>
