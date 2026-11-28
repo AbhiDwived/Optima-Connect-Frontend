@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+import ProductCardImage from './ProductCardImage';
 import Link from 'next/link';
 import { formatPrice, calculateDiscountPercentage, calculateFinalPrice } from '@/lib/utils/productUtils';
 import { getOptimizedImageUrl } from '@/lib/utils/imageUrlHelper';
@@ -165,11 +165,10 @@ const RecentlyViewed: React.FC = () => {
           >
             <div className="bg-gray-50 rounded p-1 sm:p-3 hover:shadow-md transition-shadow">
               <div className="relative w-full h-12 sm:h-24 mb-1 sm:mb-2">
-                <Image
-                  src={getOptimizedImageUrl(product.image, '400')}
+                <ProductCardImage
+                  images={product.image ? [getOptimizedImageUrl(product.image, '400')].filter(Boolean) : []}
                   alt={getProductAltText(product, { context: 'card' })}
                   title={getProductImageTitle(product, { context: 'card' })}
-                  fill
                   sizes="(max-width: 640px) 25vw, (max-width: 768px) 16vw, 12vw"
                   className="object-contain rounded"
                 />

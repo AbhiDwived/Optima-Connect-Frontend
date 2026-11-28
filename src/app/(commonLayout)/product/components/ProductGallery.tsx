@@ -27,6 +27,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
 }) => {
   const [showImageModal, setShowImageModal] = useState(false);
   const [isImageZoomed, setIsImageZoomed] = useState(false);
+  const [failed, setFailed] = useState<Set<string>>(() => new Set());
 
   const mainAltText = getProductAltText({ name: productName, brand, category }, { context: 'details' });
   const mainTitleText = getProductImageTitle({ name: productName, brand, category }, { context: 'details' });
@@ -38,7 +39,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
         <div className="flex-1 min-w-0">
           <div className="relative w-full h-72 sm:h-96 md:h-[460px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs group flex items-center justify-center p-2">
             <Image
-              src={getOptimizedImageUrl(selectedImage, "600")}
+              src={selectedImage && !failed.has(selectedImage) ? getOptimizedImageUrl(selectedImage, "600") : "/placeholder-product.svg"}
               alt={mainAltText}
               title={mainTitleText}
               width={600}
@@ -54,10 +55,15 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
                   target.src = selectedImage;
                   return;
                 }
-                const allAvailableImages = [...(productImages || [])];
-                const nextImage = allAvailableImages.find((img) => img !== selectedImage);
+                // This image is broken: try another one that has not failed, else show the placeholder.
+                const nowFailed = new Set(failed);
+                if (selectedImage) nowFailed.add(selectedImage);
+                setFailed(nowFailed);
+                const nextImage = [...(allImages || []), ...(productImages || [])].find((img) => img && !nowFailed.has(img));
                 if (nextImage) {
                   onSelectImage(nextImage);
+                } else if (!target.src.endsWith("/placeholder-product.svg")) {
+                  target.src = "/placeholder-product.svg";
                 }
               }}
               onClick={() => setShowImageModal(true)}
