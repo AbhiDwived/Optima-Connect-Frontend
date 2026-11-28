@@ -31,7 +31,7 @@ export default function MobileListingFilters(props: {
       </button>
       {open && <div className="fixed inset-0 bg-black/40 z-[70]" onClick={() => setOpen(false)} />}
       <div
-        className={`fixed top-0 left-0 h-full w-[85%] max-w-sm bg-white z-[71] flex flex-col shadow-2xl transition-transform duration-300 ${
+        className={`fixed top-0 left-0 h-full w-[72%] max-w-[280px] bg-white z-[71] flex flex-col shadow-2xl transition-transform duration-300 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
         aria-hidden={!open}
