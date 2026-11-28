@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import ServerProductGrid from "../../components/ui/ServerProductGrid";
 import ListingFilters from "../../components/ui/ListingFilters";
+import MobileListingFilters from "../../components/ui/MobileListingFilters";
 import { getListingFacets, getBrandOptions } from "@/lib/catalog/listingFilters";
 import { getCategoryTree } from "@/lib/catalog/categoryTree";
 import type { Product } from "../../components/ui/ProductCart";
@@ -566,9 +567,14 @@ export default async function BrandProductsPage({
             </aside>
           )}
           <div className="flex-1 min-w-0">
+            {categoryTree.length > 0 && (
+              <div className="lg:hidden mb-3">
+                <MobileListingFilters tree={categoryTree} facets={facets} allBrands={brandOptions} value={{ brands: [brand.slug || slug] }} />
+              </div>
+            )}
                 {brandCategories.length > 0 && (
-                  <div className="lg:hidden mb-4 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <div className="lg:hidden mb-3 flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible">
+                    <span className="shrink-0 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                       Top Categories:
                     </span>
                     {brandCategories.map((catName) => (
@@ -576,7 +582,7 @@ export default async function BrandProductsPage({
                         key={catName}
                         href={`/category/${slugify(catName)}`}
                         prefetch={false}
-                        className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
+                        className="shrink-0 whitespace-nowrap inline-flex items-center px-3 py-1.5 sm:px-3.5 sm:py-2.5 sm:min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
                       >
                         {catName}
                       </Link>

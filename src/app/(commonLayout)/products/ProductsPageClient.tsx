@@ -547,11 +547,11 @@ export default function ProductsPageClient({
 
       {/* Mobile filter drawer */}
       {isMobileFilterOpen && (
-        <div className="fixed inset-0 bg-black/40 z-40 lg:hidden" onClick={resetMobile} />
+        <div className="fixed inset-0 bg-black/40 z-[70] lg:hidden" onClick={resetMobile} />
       )}
       {hasOpenedMobileFilter && (
         <div
-          className={`fixed top-0 left-0 h-full w-[85%] max-w-sm bg-white z-50 flex flex-col shadow-2xl transition-transform duration-300 lg:hidden ${
+          className={`fixed top-0 left-0 h-full w-[85%] max-w-sm bg-white z-[71] flex flex-col shadow-2xl transition-transform duration-300 lg:hidden ${
             isMobileFilterOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >

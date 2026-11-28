@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import ServerProductGrid from "../../components/ui/ServerProductGrid";
 import ListingFilters from "../../components/ui/ListingFilters";
+import MobileListingFilters from "../../components/ui/MobileListingFilters";
 import { getListingFacets, getBrandOptions } from "@/lib/catalog/listingFilters";
 import { getCategoryTree } from "@/lib/catalog/categoryTree";
 import type { Product } from "../../components/ui/ProductCart";
@@ -553,9 +554,14 @@ const CategoryProductsPage = async ({
             </aside>
           )}
           <div className="flex-1 min-w-0">
+            {categoryTree.length > 0 && (
+              <div className="lg:hidden mb-3">
+                <MobileListingFilters tree={categoryTree} facets={facets} allBrands={brandOptions} value={{ category: category.slug || categorySlug }} />
+              </div>
+            )}
                 {Array.isArray((category as any)?.children) && (category as any).children.length > 0 && (
-                  <div className="lg:hidden mb-4 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <div className="lg:hidden mb-3 flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible">
+                    <span className="shrink-0 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                       Sub-categories:
                     </span>
                     {(category as any).children.map((sub: { _id: string; name: string; slug: string }) => (
@@ -563,7 +569,7 @@ const CategoryProductsPage = async ({
                         key={sub._id}
                         href={`/category/${sub.slug}`}
                         prefetch={false}
-                        className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-orange-50 text-orange-800 hover:bg-orange-100 transition-colors border border-orange-200"
+                        className="shrink-0 whitespace-nowrap inline-flex items-center px-3 py-1.5 sm:px-3.5 sm:py-2.5 sm:min-h-[44px] rounded-full text-xs font-medium bg-orange-50 text-orange-800 hover:bg-orange-100 transition-colors border border-orange-200"
                       >
                         {sub.name}
                       </Link>
@@ -581,8 +587,8 @@ const CategoryProductsPage = async ({
                 )}
 
                 {categoryBrands.length > 0 && (
-                  <div className="mb-4 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <div className="mb-3 flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible">
+                    <span className="shrink-0 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                       Top Brands:
                     </span>
                     {categoryBrands.map((brandName) => (
@@ -590,7 +596,7 @@ const CategoryProductsPage = async ({
                         key={brandName}
                         href={`/brand/${slugify(brandName)}`}
                         prefetch={false}
-                        className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
+                        className="shrink-0 whitespace-nowrap inline-flex items-center px-3 py-1.5 sm:px-3.5 sm:py-2.5 sm:min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
                       >
                         {brandName}
                       </Link>

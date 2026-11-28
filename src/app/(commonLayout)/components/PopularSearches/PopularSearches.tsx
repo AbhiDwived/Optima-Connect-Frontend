@@ -60,8 +60,8 @@ export default async function PopularSearches() {
               {group.label}
             </Link>
             <ul className="space-y-0.5 sm:space-y-1 w-full min-w-0">
-              {group.products.slice(0, PRODUCTS_PER_CATEGORY).map((product) => (
-                <li key={product._id} className="w-full min-w-0">
+              {group.products.slice(0, PRODUCTS_PER_CATEGORY).map((product, pi) => (
+                <li key={product._id} className={`w-full min-w-0 ${pi >= 5 ? "hidden sm:block" : ""}`}>
                   <Link
                     href={`/product/${product.urlSlug || (product.name ? slugify(product.name) : product._id)}`}
                     prefetch={false}
