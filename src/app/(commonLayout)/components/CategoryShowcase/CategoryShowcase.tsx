@@ -172,7 +172,7 @@ export default async function CategoryShowcase({
   }
   const topBrands = [...brandCounts.values()]
     .sort((a, b) => b.count - a.count)
-    .slice(0, 4)
+    .slice(0, 5)
     .map((b) => ({
       display: String(b.display || ""),
       slug: b.slug ? String(b.slug) : undefined,
@@ -186,18 +186,18 @@ export default async function CategoryShowcase({
     .sort((a, b) => b.score - a.score);
   const relatedCandidates: CategoryData[] = [];
   for (const s of scored) {
-    if (s.score > 0 && relatedCandidates.length < 5) relatedCandidates.push(s.cat);
+    if (s.score > 0 && relatedCandidates.length < 7) relatedCandidates.push(s.cat);
   }
-  if (relatedCandidates.length < 5 && others.length > 0) {
+  if (relatedCandidates.length < 7 && others.length > 0) {
     let hash = 0;
     for (const ch of categoryData.slug) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-    for (let i = 0; i < others.length && relatedCandidates.length < 5; i++) {
+    for (let i = 0; i < others.length && relatedCandidates.length < 7; i++) {
       const c = others[(hash + i) % others.length];
       if (!relatedCandidates.includes(c)) relatedCandidates.push(c);
     }
   }
 
-  const related = (subCategories && subCategories.length > 0 ? subCategories : relatedCandidates).map((r: any) => ({
+  const related = (subCategories && subCategories.length > 0 ? subCategories : relatedCandidates).slice(0, 7).map((r: any) => ({
     _id: String(r._id || ""),
     name: String(r.name || ""),
     slug: String(r.slug || ""),
@@ -225,15 +225,15 @@ export default async function CategoryShowcase({
         {(topBrands.length > 0 || related.length > 0) && (
           <div className="flex flex-col lg:flex-row gap-4 mb-4 sm:mb-6">
             {topBrands.length > 0 && (
-              <div className="w-full lg:w-[32%] shrink-0 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 flex flex-col justify-between">
+              <div className="w-full lg:w-[34%] shrink-0 rounded-xl border border-gray-200 bg-white p-3 sm:p-4 flex flex-col justify-between">
                 <p className="text-sm font-semibold text-gray-800 mb-3 sm:mb-4">
                   Top brands in {categoryData.name}
                 </p>
-                <div className="grid grid-cols-4 gap-2 sm:gap-3 items-center justify-items-center">
+                <div className="grid grid-cols-5 gap-1.5 sm:gap-2 items-center justify-items-center">
                   {topBrands.map((brand) => {
                     const content = (
                       <>
-                        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-gray-200 bg-white shadow-xs group-hover:shadow-md group-hover:border-orange-300 flex items-center justify-center overflow-hidden p-1.5 sm:p-2 transition-all">
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-gray-200 bg-white shadow-xs group-hover:shadow-md group-hover:border-orange-300 flex items-center justify-center overflow-hidden p-1.5 sm:p-2 transition-all">
                           {getSafeImageUrl(brand.logo, '') ? (
                             <Image
                               src={getSafeImageUrl(brand.logo)}
@@ -283,7 +283,7 @@ export default async function CategoryShowcase({
             )}
 
             {related.length > 0 && (
-              <div className="flex-1 min-w-0 flex overflow-x-auto no-scrollbar gap-2 sm:gap-3 snap-x">
+              <div className="flex-1 min-w-0 flex lg:grid lg:grid-cols-7 overflow-x-auto lg:overflow-visible no-scrollbar gap-2 snap-x">
                 {related.map((cat) => {
                   const img = cat.bannerImage || cat.image;
                   const safeImg = getSafeImageUrl(img, '');
@@ -292,9 +292,9 @@ export default async function CategoryShowcase({
                       key={cat._id}
                       href={`/category/${cat.slug}`}
                       prefetch={false}
-                      className="group rounded-xl border border-gray-200 bg-white p-2 sm:p-3 text-center hover:shadow-md transition-all flex flex-col justify-between shrink-0 w-[110px] sm:w-[150px] snap-start"
+                      className="group rounded-xl border border-gray-200 bg-white p-1.5 sm:p-2 text-center hover:shadow-md transition-all flex flex-col justify-between shrink-0 w-[110px] lg:w-auto min-w-0 snap-start"
                     >
-                      <div className="relative w-full h-20 sm:h-28 rounded-lg bg-white border border-gray-100 overflow-hidden mb-1.5 sm:mb-2 flex items-center justify-center">
+                      <div className="relative w-full h-20 sm:h-24 rounded-lg bg-white border border-gray-100 overflow-hidden mb-1.5 sm:mb-2 flex items-center justify-center">
                         {safeImg ? (
                           <Image
                             src={safeImg}
