@@ -52,15 +52,6 @@ export default function HeroCategorySidebar({
       <span className="text-sm font-bold tracking-wide uppercase">Categories</span>
     </div>
   );
-  const footer = (
-    <Link
-      href="/category"
-      prefetch={false}
-      className="block px-4 py-2.5 text-sm font-semibold text-[#C24500] border-t border-gray-100 hover:bg-orange-50 rounded-b-xl"
-    >
-      View all categories →
-    </Link>
-  );
 
   // Two-level menu: main categories, sub-categories open to the right on hover.
   if (tree.length > 0) {
@@ -98,7 +89,6 @@ export default function HeroCategorySidebar({
           </li>
         ))}
       </ul>
-      {footer}
     </aside>
   );
 }

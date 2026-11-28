@@ -76,13 +76,6 @@ export default function TopBrandsSection({
             Explore certified industrial tools, testing equipment, and supplies from trusted brand partners.
           </p>
         </div>
-        <Link
-          href="/brand"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-orange-800 hover:text-orange-900 bg-orange-50 hover:bg-orange-100/80 border border-orange-300 px-3 py-1.5 rounded-lg transition-all shadow-2xs group flex-shrink-0 self-start sm:self-auto"
-        >
-          <span>View All Brands</span>
-          <span className="transition-transform group-hover:translate-x-0.5 font-bold">→</span>
-        </Link>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3.5 pt-1">

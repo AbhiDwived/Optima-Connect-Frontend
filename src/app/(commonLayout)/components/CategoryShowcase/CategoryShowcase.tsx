@@ -213,13 +213,6 @@ export default async function CategoryShowcase({
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">
           {categoryData.name}
         </h2>
-        <Link
-          href={`/category/${categoryData.slug}`}
-          aria-label={`View all ${categoryData.name}`}
-          className="text-sm font-semibold text-gray-700 hover:text-[#C24500] border border-gray-300 rounded-md px-4 py-2.5 min-h-[48px] min-w-[100px] inline-flex items-center justify-center transition-colors"
-        >
-          View all
-        </Link>
       </div>
 
         {(topBrands.length > 0 || related.length > 0) && (

@@ -132,13 +132,6 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
             </li>
           ))}
         </ul>
-        <Link
-          href="/category"
-          prefetch={false}
-          className="block px-4 py-2.5 text-sm font-semibold text-[#C24500] border-t border-gray-100 hover:bg-orange-50 rounded-b-xl"
-        >
-          View all categories →
-        </Link>
       </aside>
 
       {main && (

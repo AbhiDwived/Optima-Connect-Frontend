@@ -46,13 +46,6 @@ export default async function NewArrivals({ limit = 12, initialProducts }: NewAr
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">
           New Arrivals
         </h2>
-        <Link
-          href="/products"
-          aria-label="View all new arrivals"
-          className="text-sm font-semibold text-gray-700 hover:text-[#C24500] border border-gray-300 rounded-md px-4 py-2.5 min-h-[48px] min-w-[100px] inline-flex items-center justify-center transition-colors"
-        >
-          View all
-        </Link>
       </div>
       <ServerProductGrid products={products} columns={12} singleRow eagerCount={0} />
     </section>
