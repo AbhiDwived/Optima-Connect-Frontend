@@ -1030,16 +1030,6 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                     )}
                   </div>
 
-                  {((product.data.averageRating || product.data.rating || 0) > 0 && (product.data.totalReviews || 0) > 0) && (
-                    <div className="flex items-center gap-2">
-                      <div className="flex items-center">
-                        {renderStars(product.data.averageRating || product.data.rating || 0)}
-                      </div>
-                      <span className="text-sm text-gray-600">
-                        {(product.data.averageRating || product.data.rating || 0).toFixed(1)} ({product.data.totalReviews} reviews)
-                      </span>
-                    </div>
-                  )}
                   <div className="space-y-3">
                     {isQuarantinedOrQuote ? (
                       <div className="bg-amber-50/90 border border-amber-300 rounded-xl p-4 sm:p-5 shadow-xs">
@@ -1560,17 +1550,6 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                   className="dynamic-rich-text text-sm text-gray-700 leading-relaxed mb-6"
                   dangerouslySetInnerHTML={{ __html: sanitizeHtml(dynamicContent.bottomContent) }}
                 />
-                {dynamicContent.faqs && dynamicContent.faqs.length > 0 && (
-                  <div className="space-y-4 pt-2 border-t border-gray-100">
-                    <h3 className="text-base font-bold text-gray-800">Frequently Asked Questions</h3>
-                    {dynamicContent.faqs.map((faq: any) => (
-                      <div key={faq.id || faq.question} className="border border-gray-100 rounded-lg p-4 bg-gray-50/50">
-                        <h4 className="font-semibold text-gray-900 text-sm mb-1">{faq.question}</h4>
-                        <p className="text-sm text-gray-600">{faq.answer}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
               </div>
             ) : isBk999 ? (
               <div className="cv-auto bg-white p-6 border border-gray-200 rounded-lg shadow-sm">
@@ -1624,21 +1603,6 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                   </table>
                 </div>
 
-                <div className="space-y-4 pt-2">
-                  <h3 className="text-base font-bold text-gray-800">Frequently Asked Questions</h3>
-                  <div className="border border-gray-100 rounded-lg p-4 bg-gray-50/50">
-                    <h4 className="font-semibold text-gray-900 text-sm mb-1">What is the difference between Bakon BK999 and BK969?</h4>
-                    <p className="text-sm text-gray-600">
-                      The Bakon BK999 is a 90W high-frequency eddy current lead-free soldering station with rapid thermal recovery, digital calibration, and password temperature lock designed for multi-layer PCBs and heavy ground planes, whereas the BK969 is a 60W standard ceramic heater station suited for general light electronics repair.
-                    </p>
-                  </div>
-                  <div className="border border-gray-100 rounded-lg p-4 bg-gray-50/50">
-                    <h4 className="font-semibold text-gray-900 text-sm mb-1">Is the Bakon BK999 suitable for high-density lead-free soldering?</h4>
-                    <p className="text-sm text-gray-600">
-                      Yes, the BK999 is engineered specifically for lead-free solder alloys like SAC305. Its high-frequency sensor-close-to-tip design delivers instantaneous thermal compensation, preventing cold joints on high-copper PCB layers.
-                    </p>
-                  </div>
-                </div>
               </div>
             ) : null}
 
@@ -1650,97 +1614,8 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
               <RecentlyViewed />
             </div>
 
-            {/* Visible Product Key Takeaways & Frequently Asked Questions (AEO & GEO Grounded) */}
-            <section className="cv-auto bg-white p-5 sm:p-6 border border-gray-200 rounded-xl shadow-xs" id="product-overview-faqs" aria-label="Product Summary and FAQs">
-              <div className="mb-6 p-4 rounded-lg bg-orange-50/60 border border-orange-100">
-                <h2 className="text-sm font-bold text-orange-950 uppercase tracking-wider mb-2 flex items-center gap-2">
-                  <span className="text-orange-600">⚡</span> Product Overview &amp; Key Takeaway
-                </h2>
-                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                  The <strong className="text-gray-900 font-semibold">{product.data.name}</strong> is a professional-grade {product.data.category ? product.data.category.toLowerCase() : "industrial"} product manufactured by {product.data.brand || "Optima Connect"}. It is designed specifically for engineers, technicians, industrial buyers, and workshop managers across commercial and manufacturing sectors. {product.data.description ? `Key details: ${cleanProductDescription(product.data.description)}` : `Key use cases include high-performance operation, durability, and reliability for ${product.data.category || "industrial"} applications.`}
-                </p>
-              </div>
-
-              <div className="border-t border-gray-100 pt-5">
-                <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <span className="text-orange-500">💬</span> Frequently Asked Questions
-                </h2>
-
-                <div className="space-y-3">
-                  <details className="group border border-gray-200/80 rounded-lg p-3.5 bg-gray-50/50 hover:bg-orange-50/20 transition-colors" open>
-                    <summary className="font-semibold text-gray-900 text-sm sm:text-base cursor-pointer list-none flex justify-between items-center select-none">
-                      <h3 className="text-sm sm:text-base font-semibold text-gray-900 inline m-0 p-0">What is {product.data.name}?</h3>
-                      <span className="text-gray-400 group-open:rotate-180 transition-transform ml-2 shrink-0">▼</span>
-                    </summary>
-                    <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed pl-0.5">
-                      {cleanProductDescription(product.data.description) || `The ${product.data.name} is a high-quality ${product.data.category || "industrial"} product engineered for durability and reliability in commercial and industrial environments.`}
-                    </p>
-                  </details>
-
-                  {product.data.materials && (
-                    <details className="group border border-gray-200/80 rounded-lg p-3.5 bg-gray-50/50 hover:bg-orange-50/20 transition-colors">
-                      <summary className="font-semibold text-gray-900 text-sm sm:text-base cursor-pointer list-none flex justify-between items-center select-none">
-                        <h3 className="text-sm sm:text-base font-semibold text-gray-900 inline m-0 p-0">What materials are used to manufacture this product?</h3>
-                        <span className="text-gray-400 group-open:rotate-180 transition-transform ml-2 shrink-0">▼</span>
-                      </summary>
-                      <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed pl-0.5">
-                        This product is manufactured from high-quality {product.data.materials}, ensuring structural strength, heat resistance, and long-term performance under demanding operating conditions.
-                      </p>
-                    </details>
-                  )}
-
-                  {product.data.warranty && (
-                    <details className="group border border-gray-200/80 rounded-lg p-3.5 bg-gray-50/50 hover:bg-orange-50/20 transition-colors">
-                      <summary className="font-semibold text-gray-900 text-sm sm:text-base cursor-pointer list-none flex justify-between items-center select-none">
-                        <h3 className="text-sm sm:text-base font-semibold text-gray-900 inline m-0 p-0">Does this product come with a warranty?</h3>
-                        <span className="text-gray-400 group-open:rotate-180 transition-transform ml-2 shrink-0">▼</span>
-                      </summary>
-                      <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed pl-0.5">
-                        Yes, the {product.data.name} is backed by a {product.data.warranty} warranty, covering structural defects and manufacturer failures during standard operations.
-                      </p>
-                    </details>
-                  )}
-
-                  <details className="group border border-gray-200/80 rounded-lg p-3.5 bg-gray-50/50 hover:bg-orange-50/20 transition-colors">
-                    <summary className="font-semibold text-gray-900 text-sm sm:text-base cursor-pointer list-none flex justify-between items-center select-none">
-                      <h3 className="text-sm sm:text-base font-semibold text-gray-900 inline m-0 p-0">How do I choose the correct specifications or size?</h3>
-                      <span className="text-gray-400 group-open:rotate-180 transition-transform ml-2 shrink-0">▼</span>
-                    </summary>
-                    <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed pl-0.5">
-                      Browse the specifications section on this page to select the exact dimension, size, or inner slug configuration required for your project. You can submit quotes for bulk volumes directly to verified suppliers.
-                    </p>
-                  </details>
-
-                  {isBk999 && (
-                    <>
-                      <details className="group border border-gray-200/80 rounded-lg p-3.5 bg-gray-50/50 hover:bg-orange-50/20 transition-colors">
-                        <summary className="font-semibold text-gray-900 text-sm sm:text-base cursor-pointer list-none flex justify-between items-center select-none">
-                          <h3 className="text-sm sm:text-base font-semibold text-gray-900 inline m-0 p-0">What is the difference between Bakon BK999 and BK969?</h3>
-                          <span className="text-gray-400 group-open:rotate-180 transition-transform ml-2 shrink-0">▼</span>
-                        </summary>
-                        <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed pl-0.5">
-                          The Bakon BK999 is a 90W high-frequency eddy current lead-free soldering station with rapid thermal recovery, digital calibration, and password temperature lock designed for multi-layer PCBs and heavy ground planes, whereas the BK969 is a 60W standard ceramic heater station suited for general light electronics repair.
-                        </p>
-                      </details>
-                      <details className="group border border-gray-200/80 rounded-lg p-3.5 bg-gray-50/50 hover:bg-orange-50/20 transition-colors">
-                        <summary className="font-semibold text-gray-900 text-sm sm:text-base cursor-pointer list-none flex justify-between items-center select-none">
-                          <h3 className="text-sm sm:text-base font-semibold text-gray-900 inline m-0 p-0">Is the Bakon BK999 suitable for high-density lead-free soldering?</h3>
-                          <span className="text-gray-400 group-open:rotate-180 transition-transform ml-2 shrink-0">▼</span>
-                        </summary>
-                        <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed pl-0.5">
-                          Yes, the BK999 is engineered specifically for lead-free solder alloys like SAC305. Its high-frequency sensor-close-to-tip design delivers instantaneous thermal compensation, preventing cold joints on high-copper PCB layers.
-                        </p>
-                      </details>
-                    </>
-                  )}
-                </div>
-              </div>
-            </section>
           </div>
 
-          <div className="cv-auto pt-8 w-full px-4 sm:px-6 lg:px-12">
-            {reviewsSlot}
-          </div>
 
 
           {uiState.showShareModal && (

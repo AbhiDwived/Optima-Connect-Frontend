@@ -7,7 +7,6 @@ import { BannerType } from "../../../components/banners/types";
 import ProductSchema, { buildEnrichedProductDescription } from "../../../components/seo/ProductSchema";
 import BreadcrumbSchema from "../../../components/seo/BreadcrumbSchema";
 import WebPageSchema from "../../../components/seo/WebPageSchema";
-import FaqSchema from "../../../components/seo/FaqSchema";
 import { slugify } from "@/lib/utils/slug";
 import { normalizeBrandName } from "@/lib/utils/brand";
 import { getOptimizedImageUrl } from "@/lib/utils/imageUrlHelper";
@@ -16,7 +15,6 @@ import { clampTitle, clampDescription } from "@/lib/utils/seoClamp";
 import { SITE_URL } from "@/app/lib/sitemapUtils";
 import Link from "next/link";
 import RelatedProductsSection from "./RelatedProductsSection";
-import ProductReviewsSection from "./ProductReviewsSection";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -362,43 +360,10 @@ const ProductPage = async ({ params }: { params: Promise<tParams> }) => {
       }
     }
 
-    const rawRating = Number(product.data.rating);
-    const rawTotalReviews = Number(product.data.totalReviews);
-    const hasStoredRating = !isNaN(rawRating) && rawRating > 0;
-    const hasStoredReviews = !isNaN(rawTotalReviews) && rawTotalReviews > 0;
-    const hasReviewIds = Array.isArray(product.data.reviews) && product.data.reviews.length > 0;
-
-    let realReviews: any[] = [];
-    if (hasStoredReviews || hasReviewIds || hasStoredRating) {
-      try {
-        const reviewsRes = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/reviews/${encodeURIComponent(product.data._id)}`,
-          { next: { revalidate: 3600 } }
-        );
-        if (reviewsRes.ok) {
-          const reviewsJson = await reviewsRes.json();
-          realReviews = Array.isArray(reviewsJson?.data) ? reviewsJson.data : [];
-        }
-      } catch (err) {
-        console.error("Failed to fetch product reviews for schema:", err);
-      }
-    }
-
-    const calculatedTotalReviews = realReviews.length > 0
-      ? realReviews.length
-      : (hasStoredReviews ? rawTotalReviews : (hasStoredRating ? 1 : undefined));
-
-    const calculatedRating = realReviews.length > 0
-      ? realReviews.reduce((sum: number, r: any) => sum + (Number(r.rating) || 0), 0) / realReviews.length
-      : (hasStoredRating ? rawRating : undefined);
-
-    const effectiveRating = calculatedRating && calculatedRating > 0
-      ? Math.round(calculatedRating * 10) / 10
-      : undefined;
-
-    const effectiveTotalReviews = calculatedTotalReviews && calculatedTotalReviews > 0
-      ? calculatedTotalReviews
-      : undefined;
+    // Reviews are switched off on Optima Connect: no stars, review list or review schema.
+    const realReviews: any[] = [];
+    const effectiveRating = undefined;
+    const effectiveTotalReviews = undefined;
 
     let brandLogo: string | null = null;
     if (brandsResponse?.ok) {
@@ -480,32 +445,6 @@ const ProductPage = async ({ params }: { params: Promise<tParams> }) => {
             { name: product.data.name, path: `/product/${product.data.urlSlug || product.data._id}` },
           ]}
         />
-        <FaqSchema
-          faqs={[
-            ...(Array.isArray(dynamicContent?.faqs) && dynamicContent.faqs.length > 0
-              ? dynamicContent.faqs.map((f: any) => ({
-                  question: f.question,
-                  answer: f.answer,
-                }))
-              : []),
-            {
-              question: `What is the ${product.data.name}?`,
-              answer: product.data.description || `The ${product.data.name} is a high-quality product designed for commercial and industrial applications, offering durability and performance.`
-            },
-            ...(product.data.materials ? [{
-              question: `What materials are used to manufacture this product?`,
-              answer: `This product is made from high-quality ${product.data.materials}, which ensures durability, long lifespan, and reliability in heavy-duty or industrial environments.`
-            }] : []),
-            ...(product.data.warranty && typeof product.data.warranty === 'string' ? [{
-              question: `Does this product come with a warranty?`,
-              answer: `Yes, the ${product.data.name} includes a ${product.data.warranty} warranty. This warranty covers manufacturing defects and structural issues under standard operating conditions.`
-            }] : []),
-            {
-              question: `How do I choose the correct specifications or variants?`,
-              answer: `You should check the specifications section below to match sizes, colors, and dimensions for your project. If you have questions about specific variants (such as sizes or packaging standard), you can submit an inquiry via the "Request Quote" or "Ask Question" sections.`
-            },
-          ]}
-        />
 
         <div className="w-full px-4 sm:px-6 lg:px-12 pt-4">
           <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-gray-500 flex flex-wrap items-center gap-1">
@@ -533,11 +472,7 @@ const ProductPage = async ({ params }: { params: Promise<tParams> }) => {
               <RelatedProductsSection productId={product.data._id} />
             </Suspense>
           }
-          reviewsSlot={
-            <Suspense fallback={<div className="h-48 w-full rounded-lg bg-gray-100 animate-pulse" />}>
-              <ProductReviewsSection productId={product.data._id} productName={product.data.name} initialReviews={realReviews} />
-            </Suspense>
-          }
+          reviewsSlot={null}
         />
       </>
     );
