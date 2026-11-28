@@ -92,93 +92,127 @@ export default async function SeoContentBlock({
   return (
     <section className="w-full py-3 sm:py-5 px-4 bg-white rounded-lg shadow-sm">
       <div className="w-full text-gray-800 text-[13px] sm:text-sm leading-relaxed">
-        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-gray-900 mb-4">
-          Optima Connect: Test Instruments, Tools &amp; Electrical Supplies, Quoted Directly
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-gray-900 mb-1">
+          Optima Connect – One Platform for All Industrial Solutions
         </h2>
+        <p className="text-sm sm:text-base font-medium text-orange-700 mb-3">
+          Test instruments, tools and electrical supplies, with honest prices and expert help in choosing.
+        </p>
+        <p className="mb-3">
+          Buying industrial equipment is rarely as simple as adding something to a cart. You need the right model for
+          the job, a genuine product, a fair price, a proper GST invoice and, for many instruments, the right paperwork.
+          When the requirement runs into dozens of items, buyers often end up calling several vendors, comparing
+          quotations that don&apos;t match and still not being sure they bought the right thing.
+        </p>
         <p className="mb-6">
-          Optima Connect Pvt. Ltd. is a Ghaziabad-based supplier for businesses that depend on accurate instruments and
-          reliable tools. Factories, testing labs, electrical contractors, maintenance departments, electronics
-          manufacturers and training institutes come to us when they need the right product without spending days
-          collecting prices from different vendors. Our catalogue brings together close to 5,000 products from more
-          than 95 brands, and every listing shows the MRP, our price and the applicable GST, so you always know where
-          you stand before you speak to us.
+          Optima Connect Pvt. Ltd., based in Ghaziabad (Delhi NCR), was set up to remove that friction. Our catalogue
+          brings together close to 5,000 products from more than 95 brands, from electrical testers and lab
+          instruments to precision measuring tools, soldering equipment, hand and power tools and wiring supplies.
+          Every listing shows the MRP, our price and the GST rate, and one team handles your enquiry from the first
+          question to the final invoice. Below are the problems our customers bring to us most often, and how we
+          solve them.
         </p>
 
         <div className="columns-1 lg:columns-2 lg:gap-10">
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>What We Supply</h3>
+            <h3 className={h3Cls}>&quot;Which model is right for my work?&quot;</h3>
             <p className="mb-2">
-              Our strongest area is test and measurement. The {C("electrical-testers", "Electrical Testers")} range
-              covers the instruments an electrician or maintenance engineer uses every day, from digital multimeters
-              and clamp meters to insulation, earth and battery testers. For R&amp;D and electronics production we
-              supply oscilloscopes, bench power supplies, function generators and electronic loads, and for plant
-              and quality teams there are thermal cameras, thermometers, sound and light meters and thickness gauges.
-            </p>
-            <p className="mb-2">
-              Precision {C("measuring-tools", "Measuring Tools")} such as vernier calipers, micrometers, dial
-              indicators and height gauges serve inspection rooms and machine shops, while our{" "}
-              {C("soldering", "Soldering")} range takes an electronics bench from a basic iron to a
-              temperature-controlled station, hot air rework, tips, solder wire and fume extraction.
+              Choosing on price alone is the most common and most expensive mistake. A multimeter used on distribution
+              panels needs the right CAT safety rating, not just a long list of functions. A clamp meter for solar or
+              battery systems must measure DC current, which many basic models cannot. An insulation tester for motors
+              and cables is selected by its test voltage, typically 500 V, 1 kV or higher for HT equipment. In
+              measuring tools, a 0.01 mm micrometer and a 0.02 mm caliper solve very different inspection problems.
             </p>
             <p>
-              On the workshop side we carry hand tools, power tools and their accessories, along with the cable
-              glands, lugs, connectors and heat shrink that panel builders and electricians need to finish a job.
+              Tell us what you need to test, measure or repair, the range you work in and your budget. Our team will
+              shortlist suitable models from {C("electrical-testers", "electrical testers")},{" "}
+              {C("measuring-tools", "measuring tools")} or {C("soldering", "soldering equipment")}, explain the
+              difference between them, and quote the one that actually fits the job.
             </p>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>Brands You Already Trust</h3>
+            <h3 className={h3Cls}>&quot;How do I know the product is genuine?&quot;</h3>
             <p>
-              We stock well-known names across every range: Fluke, HIOKI, Testo, UNI-T and HTC Instruments for test
-              equipment; INSIZE for precision measuring tools; Bakon, Weller and YIHUA for soldering; and Taparia,
-              STANLEY, Jainson and Bosch for hand and power tools. Products are sourced from the brands and their
-              authorised distributors, so what reaches you is the genuine item with the manufacturer&apos;s
-              documentation.
+              Look-alike instruments and grey-market imports are a real problem in this category. They may work on day
+              one, but the readings drift, the safety rating is not what the label says, and the brand will not honour
+              the warranty. We source from the brands and their authorised distributors, supply products with the
+              manufacturer&apos;s packaging and documentation, and are happy to share model and warranty details
+              before you place the order.
             </p>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>How Buying Works</h3>
+            <h3 className={h3Cls}>&quot;Am I paying a fair price?&quot;</h3>
             <p>
-              We do not run a cart or online checkout. Instead, you find the product, check its price on the page and
-              send us an enquiry with &quot;Get Best Quote&quot; or WhatsApp. Our sales team confirms the best price,
-              current stock and dispatch time, and once you approve, the order is supplied with a proper GST tax
-              invoice in the name of Optima Connect Pvt. Ltd. If you have a long list of items, you can send it in one
-              go through our{" "}
+              Many suppliers only reveal a price after several calls. On Optima Connect, the MRP, our selling price and
+              the GST rate are shown on every product, so you can compare brands and models and plan your budget before
+              you contact us. When you need a better rate for quantity, the &quot;Get Best Quote&quot; button on each
+              product sends your exact requirement straight to our sales team.
+            </p>
+          </div>
+
+          <div className="break-inside-avoid mb-6">
+            <h3 className={h3Cls}>&quot;I have a long list and no time to chase vendors.&quot;</h3>
+            <p>
+              Maintenance shutdowns, new lab setups and project BOQs usually involve many items across different brands.
+              Instead of sending the same list to five suppliers, send it once through our{" "}
               <Link href="/request-quote" className={linkCls}>
                 request for quote
               </Link>{" "}
-              form and receive a single quotation for everything.
+              form or on WhatsApp. We price it line by line, suggest alternatives where an item is unavailable, and
+              return one consolidated quotation that is easy to compare and approve.
             </p>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>Help Choosing the Right Model</h3>
+            <h3 className={h3Cls}>&quot;We need a proper GST invoice.&quot;</h3>
             <p>
-              Not every buyer knows the exact model number, and that is fine. Tell us what you need to measure, inspect,
-              solder or fix, along with any range, accuracy or budget you have in mind, and our team will suggest
-              suitable options from the catalogue and explain the difference between them before you decide.
+              Every confirmed order is billed by Optima Connect Pvt. Ltd. with a GST tax invoice showing the HSN code and
+              tax rate, so registered businesses can claim input tax credit. Share your GSTIN and billing details with
+              your enquiry and the quotation and invoice will match your purchase order, which keeps your accounts and
+              audit trail clean.
             </p>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>For Plants, Institutes and Repeat Orders</h3>
+            <h3 className={h3Cls}>&quot;Does it come with a calibration certificate?&quot;</h3>
             <p>
-              Many of our customers buy the same instruments and consumables again and again. Plants and institutes
-              can share their full requirement list or BOQ and get it priced line by line, and regular buyers can ask
-              for repeat-order pricing on items they use every month. Whether you need one meter or a full lab setup,
-              the process stays the same: one conversation, one quotation and one invoice.
+              For instruments used in quality checks, audits or safety sign-off, paperwork matters as much as the
+              product. What comes in the box differs by brand and model: some ship with a factory test or calibration
+              certificate, others do not. Mention your requirement when you ask for a quote and we will confirm exactly
+              what documentation is supplied with the model you choose, so there are no surprises during an audit.
             </p>
           </div>
 
           <div className="break-inside-avoid mb-6">
-            <h3 className={h3Cls}>Get in Touch</h3>
+            <h3 className={h3Cls}>&quot;Our consumables keep running out.&quot;</h3>
             <p>
-              Call or WhatsApp us on <strong className="text-gray-900">+91 98182 30418</strong>, or reach us through the{" "}
+              Soldering tips, screwdriver bits, cable ties, abrasives and test leads are small items that stop work when
+              they run out. Regular buyers can share their monthly usage with us and ask for repeat-order pricing, so
+              restocking becomes a quick message instead of a fresh search every time.
+            </p>
+          </div>
+
+          <div className="break-inside-avoid mb-6">
+            <h3 className={h3Cls}>Who We Work With</h3>
+            <p>
+              Manufacturing plants and their maintenance teams, electrical and MEP contractors, panel builders,
+              electronics manufacturers and repair centres, R&amp;D and testing laboratories, and engineering colleges
+              and training institutes. Whether you need a single meter or equipment for an entire facility, you deal
+              with one supplier, one quotation and one invoice.
+            </p>
+          </div>
+
+          <div className="break-inside-avoid mb-6">
+            <h3 className={h3Cls}>Talk to Our Team</h3>
+            <p>
+              Call or WhatsApp <strong className="text-gray-900">+91 98182 30418</strong>, or reach us through the{" "}
               <Link href="/contact" className={linkCls}>
                 contact page
               </Link>
-              . Every product page also carries a quote button, so you can ask about that exact item in a single click.
+              . Share what you are working on and we will help you find the right product, at the right price, with
+              the right paperwork.
             </p>
           </div>
         </div>
