@@ -9,7 +9,6 @@ import BreadcrumbSchema from "../../components/seo/BreadcrumbSchema";
 import WebPageSchema from "../../components/seo/WebPageSchema";
 import FaqSchema from "../../components/seo/FaqSchema";
 import { sanitizeHtml } from "@/lib/utils/sanitizeHtml";
-import { buildWhatsAppUrl, SUPPORT_PHONE_FORMATTED } from "@/lib/constants/contact";
 import type { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 
 interface Category {
@@ -471,43 +470,6 @@ export default function CategoryPageClient({
             </div>
           )}
         </div>
-
-        {/* WhatsApp B2B CTA */}
-        {(() => {
-          const waUrl = buildWhatsAppUrl("Hi Optima Connect, I need bulk pricing and a quote for industrial supplies. Please share details.");
-          return (
-            <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-gray-900 leading-snug">
-                  Need bulk pricing or a B2B quotation?
-                </p>
-                <p className="text-xs text-gray-600 mt-0.5">
-                  WhatsApp our B2B desk for instant pricing, GST invoice and verified distributor quotes — {SUPPORT_PHONE_FORMATTED}
-                </p>
-              </div>
-              <div className="flex items-center gap-2 flex-shrink-0">
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 transition-colors no-underline"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 flex-shrink-0" aria-hidden="true">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-                    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.561 4.14 1.535 5.874L.057 23.882a.5.5 0 0 0 .613.613l6.008-1.478A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.015-1.374l-.36-.214-3.724.916.933-3.609-.234-.372A9.818 9.818 0 1 1 12 21.818z"/>
-                  </svg>
-                  WhatsApp Enquiry
-                </a>
-                <a
-                  href="/bulk-order"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs sm:text-sm font-medium px-3 py-2.5 transition-colors no-underline"
-                >
-                  Bulk Order
-                </a>
-              </div>
-            </div>
-          );
-        })()}
 
         <div className="cv-auto space-y-4 pb-6 border-b border-gray-200/80">
           <h2 className="text-lg sm:text-xl font-bold text-gray-900">
