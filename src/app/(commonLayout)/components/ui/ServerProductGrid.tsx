@@ -125,7 +125,7 @@ export default function ServerProductGrid({
               aria-label={product.name?.replace(/[<>"'&]/g, "") || "View product"}
               className="ig-card-link"
             >
-              <div className="relative w-full h-24 sm:h-28 mt-5 bg-white">
+              <div className="relative w-full h-28 sm:h-32 bg-white">
                 {(() => {
                   const safeImage = validImage ? getSafeImageUrl(validImage, "") : "";
                   return safeImage ? (
@@ -139,11 +139,12 @@ export default function ServerProductGrid({
                       fetchPriority={isAboveTheFold ? "high" : "low"}
                       quality={60}
                       sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 200px"
-                      className="object-contain p-1 sm:p-2 group-hover:scale-105 transition-transform duration-300"
+                      className="object-contain p-0.5 group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
-                    <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">
-                      No Image
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/icon-192.png" alt="" className="w-12 h-12 opacity-30" />
                     </span>
                   );
                 })()}

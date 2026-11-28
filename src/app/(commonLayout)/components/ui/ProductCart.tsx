@@ -497,7 +497,7 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
                   aria-label={product.name?.replace(/[<>"'&]/g, '') || 'View product'}
                   className="block flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F85606] rounded-b-lg"
                 >
-                  <div className="relative w-full h-24 sm:h-28 mt-5 bg-white">
+                  <div className="relative w-full h-28 sm:h-32 bg-white">
                     {(() => {
                       const validImage =
                         product.productImages?.find(
@@ -524,16 +524,17 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
                           fetchPriority={isAboveTheFold ? "high" : "low"}
                           quality={60}
                           sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 200px"
-                          className="object-contain p-2 sm:p-3 group-hover:scale-105 transition-transform duration-300"
+                          className="object-contain p-0.5 group-hover:scale-105 transition-transform duration-300"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;
                             target.src = "/placeholder-image.svg";
                           }}
                         />
                       ) : (
-                        <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">
-                          No Image
-                        </span>
+                        <span className="absolute inset-0 flex items-center justify-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/icon-192.png" alt="" className="w-12 h-12 opacity-30" />
+                    </span>
                       );
                     })()}
                   </div>
