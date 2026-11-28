@@ -29,7 +29,7 @@ const PINNED_SLUGS = [
 const MAX_ROWS = 12;
 
 const asideClass =
-  "hidden lg:flex flex-col w-64 xl:w-72 shrink-0 h-[clamp(281px,14.73vw_+_167.87px,380px)] min-[1440px]:h-[clamp(380px,20.83vw_+_80px,480px)] bg-white border border-gray-200 rounded-xl shadow-xs relative z-20";
+  "hidden lg:flex flex-col w-64 xl:w-72 shrink-0 h-[clamp(301px,14.73vw_+_187.87px,400px)] min-[1440px]:h-[clamp(400px,20.83vw_+_100px,500px)] bg-white border border-gray-200 rounded-xl shadow-xs relative z-20";
 
 function Thumb({ src, name, small }: { src?: string; name: string; small?: boolean }) {
   return (

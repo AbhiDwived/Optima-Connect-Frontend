@@ -56,7 +56,7 @@ const HomepageHeroBanner: React.FC<HomepageHeroBannerProps> = ({ initialBanners 
     return (
       <div 
         id="hero-banner-section" 
-        className="relative bg-gray-900 h-[clamp(190px,44vw,281px)] min-[768px]:h-[clamp(281px,14.73vw_+_167.87px,380px)] min-[1440px]:h-[clamp(380px,20.83vw_+_80px,480px)] overflow-hidden"
+        className="relative bg-gray-900 h-[clamp(190px,44vw,281px)] min-[768px]:h-[clamp(301px,14.73vw_+_187.87px,400px)] min-[1440px]:h-[clamp(400px,20.83vw_+_100px,500px)] overflow-hidden"
       >
         <div className="relative z-10 w-full h-full px-4 sm:px-8 py-3 flex flex-col items-center justify-center text-center">
           <h2 className="text-lg sm:text-2xl md:text-4xl font-extrabold text-white mb-1.5 sm:mb-3 tracking-tight drop-shadow-md">
@@ -82,7 +82,7 @@ const HomepageHeroBanner: React.FC<HomepageHeroBannerProps> = ({ initialBanners 
   return (
     <div 
       id="hero-banner-section"
-      className="relative bg-gray-900 h-[clamp(190px,44vw,281px)] min-[768px]:h-[clamp(281px,14.73vw_+_167.87px,380px)] min-[1440px]:h-[clamp(380px,20.83vw_+_80px,480px)] overflow-hidden"
+      className="relative bg-gray-900 h-[clamp(190px,44vw,281px)] min-[768px]:h-[clamp(301px,14.73vw_+_187.87px,400px)] min-[1440px]:h-[clamp(400px,20.83vw_+_100px,500px)] overflow-hidden"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
     >

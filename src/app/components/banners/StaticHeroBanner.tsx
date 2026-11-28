@@ -15,7 +15,7 @@ export default function StaticHeroBanner({ firstBanner }: StaticHeroBannerProps)
         id="hero-banner-section"
         href="/products"
         aria-label="Optima Connect – Your trusted partner in industrial solutions. Browse products"
-        className="relative block bg-[#f4f6f9] h-[clamp(140px,37vw,281px)] min-[768px]:h-[clamp(281px,14.73vw_+_167.87px,380px)] min-[1440px]:h-[clamp(380px,20.83vw_+_80px,480px)] overflow-hidden"
+        className="relative block bg-[#f4f6f9] h-[clamp(140px,37vw,281px)] min-[768px]:h-[clamp(301px,14.73vw_+_187.87px,400px)] min-[1440px]:h-[clamp(400px,20.83vw_+_100px,500px)] overflow-hidden"
       >
         <Image
           src="/images/optima-hero-banner.webp"
@@ -67,7 +67,7 @@ export default function StaticHeroBanner({ firstBanner }: StaticHeroBannerProps)
   return (
     <div
       id="hero-banner-section"
-      className="relative bg-gray-900 h-[clamp(190px,44vw,281px)] min-[768px]:h-[clamp(281px,14.73vw_+_167.87px,380px)] min-[1440px]:h-[clamp(380px,20.83vw_+_80px,480px)] overflow-hidden"
+      className="relative bg-gray-900 h-[clamp(190px,44vw,281px)] min-[768px]:h-[clamp(301px,14.73vw_+_187.87px,400px)] min-[1440px]:h-[clamp(400px,20.83vw_+_100px,500px)] overflow-hidden"
     >
       {firstBanner.buttonLink && !hasOverlay ? (
         <a href={firstBanner.buttonLink} className="block w-full h-full relative">
