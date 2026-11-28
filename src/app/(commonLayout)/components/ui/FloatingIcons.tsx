@@ -61,23 +61,15 @@ const FloatingIcons: React.FC<FloatingIconsProps> = ({
     ? `Hi Optima Connect, I need quotation / details for this page:\n${currentUrl}`
     : "Hi Optima Connect, I have an inquiry.";
 
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia("(min-width: 640px)").matches) {
-      setIsDesktop(true);
-    }
-  }, []);
-
   const whatsappUrl = buildWhatsAppUrl(inquiryMessage, formattedWhatsapp);
 
   return (
     <>
-      {/* Desktop Floating Circular Icons (client-only on >= 640px) */}
-      {isDesktop && (
+      {/* Desktop floating icons and mobile bottom bar are switched by CSS breakpoints (no flash on load) */}
+      {(
         <div 
           id="floating-contact-buttons" 
-          className="fixed bottom-6 right-6 flex flex-col items-center space-y-3 z-40"
+          className="hidden sm:flex fixed bottom-6 right-6 flex-col items-center space-y-3 z-40"
         >
           {formattedWhatsapp && (
             <button
@@ -108,10 +100,10 @@ const FloatingIcons: React.FC<FloatingIconsProps> = ({
       )}
 
       {/* Mobile Sticky Bottom Conversion Bar: Call + WhatsApp + Get Quote */}
-      {!isDesktop && !isProductPage && (
+      {!isProductPage && (
         <div 
           id="mobile-bottom-lead-bar"
-          className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/90 py-2 px-3 flex items-center justify-between gap-2 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
+          className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/90 py-2 px-3 flex items-center justify-between gap-2 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
         >
         {formattedPhone && (
           <a
