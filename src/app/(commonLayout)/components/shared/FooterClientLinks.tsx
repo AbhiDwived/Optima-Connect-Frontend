@@ -155,6 +155,15 @@ const FooterClientLinks = () => {
           </li>
           <li>
             <Link
+              href="/blog"
+              prefetch={false}
+              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
+            >
+              Blog
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/brand"
               prefetch={false}
               className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
@@ -178,15 +187,6 @@ const FooterClientLinks = () => {
               className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
             >
               Contact Us
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/blog"
-              prefetch={false}
-              className="py-1.5 inline-flex items-center text-gray-200 hover:text-white hover:underline"
-            >
-              Blog
             </Link>
           </li>
         </ul>
