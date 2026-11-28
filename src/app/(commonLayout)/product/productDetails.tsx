@@ -26,7 +26,6 @@ import ProductDetailsSkeleton from "../components/skeleton/ProductDetailsSkeleto
 import ProductGallery from "./components/ProductGallery";
 import ProductInfoCard from "./components/ProductInfoCard";
 import ProductSpecifications from "./components/ProductSpecifications";
-import ProductInternalLinks from "./components/ProductInternalLinks";
 import { normalizeProductSpecs } from "@/lib/utils/productHighlights";
 import { buildWhatsAppUrl, SUPPORT_PHONE_FORMATTED, SUPPORT_PHONE_NUMBER } from "@/lib/constants/contact";
 import { calculateFinalPrice, calculateDiscountPercentage, formatPrice, getGstRate, cleanProductDescription, MAX_DISPLAY_DISCOUNT_PCT } from "@/lib/utils/productUtils";
@@ -1531,14 +1530,6 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
 
             <div className="cv-auto">
               {relatedProductsSlot}
-            </div>
-
-            <div className="cv-auto">
-              <ProductInternalLinks
-                category={product.data.category}
-                brand={product.data.brand}
-                currentProductName={product.data.name}
-              />
             </div>
 
             {dynamicContent?.bottomContent ? (
