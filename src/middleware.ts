@@ -219,6 +219,14 @@ export function middleware(request: NextRequest) {
       pathname.toLowerCase() === "/products" &&
       request.nextUrl.searchParams.has("category") &&
       !FILTER_KEYS.some((k) => request.nextUrl.searchParams.has(k));
+    // Same for a single brand on its own: /products?brand=x -> /brand/x
+    const brandParam = (request.nextUrl.searchParams.get("brand") || "").trim();
+    const isProductsWithOnlyBrand =
+      pathname.toLowerCase() === "/products" &&
+      !!brandParam &&
+      !brandParam.includes(",") &&
+      !request.nextUrl.searchParams.has("category") &&
+      !FILTER_KEYS.filter((k) => k !== "brand").some((k) => request.nextUrl.searchParams.has(k));
 
     if (
       isApex ||
@@ -227,7 +235,8 @@ export function middleware(request: NextRequest) {
       hasUppercase ||
       hasTrailingSlash ||
       hasPageOne ||
-      isProductsWithCategory
+      isProductsWithCategory ||
+      isProductsWithOnlyBrand
     ) {
       const targetUrl = new URL(request.url);
 
@@ -237,7 +246,11 @@ export function middleware(request: NextRequest) {
         targetUrl.port = "";
       }
 
-      if (isProductsWithCategory) {
+      if (isProductsWithOnlyBrand) {
+        const pageNo = Number(request.nextUrl.searchParams.get("page") || "1");
+        targetUrl.pathname = `/brand/${encodeURIComponent(brandParam.toLowerCase().replace(/\s+/g, "-"))}`;
+        targetUrl.search = Number.isInteger(pageNo) && pageNo > 1 ? `?page=${pageNo}` : "";
+      } else if (isProductsWithCategory) {
         const categorySlug = request.nextUrl.searchParams.get("category");
         const pageNo = Number(request.nextUrl.searchParams.get("page") || "1");
         targetUrl.pathname = `/category/${encodeURIComponent((categorySlug || "").trim())}`;

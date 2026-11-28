@@ -41,8 +41,13 @@ export function listingHref(v: ListingFilterValue, page = 1): string {
   if (v.featured) q.set("featured", "1");
   if (v.newArrival) q.set("newArrival", "1");
   if (v.q) q.set("q", v.q);
-  const onlyCategory = v.category && [...q.keys()].length === 1;
-  if (onlyCategory) return `/category/${v.category}${page > 1 ? `?page=${page}` : ""}`;
+  const keys = [...q.keys()];
+  const pageQs = page > 1 ? `?page=${page}` : "";
+  // A category on its own -> /category/<slug>; a single brand on its own -> /brand/<slug>.
+  if (v.category && keys.length === 1) return `/category/${v.category}${pageQs}`;
+  if (keys.length === 1 && keys[0] === "brand" && v.brands && v.brands.length === 1) {
+    return `/brand/${encodeURIComponent(v.brands[0].trim().toLowerCase().replace(/\s+/g, "-"))}${pageQs}`;
+  }
   if (page > 1) q.set("page", String(page));
   const s = q.toString();
   return `/products${s ? `?${s}` : ""}`;
