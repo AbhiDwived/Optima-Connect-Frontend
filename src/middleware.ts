@@ -212,8 +212,13 @@ export function middleware(request: NextRequest) {
       pageParam !== null &&
       (!Number.isInteger(Number(pageParam)) || Number(pageParam) <= 1);
 
+    // /products?category=x on its own is the same list as /category/x, so send it there. When other
+    // filters (brand, price, stock...) are combined with it, /products handles the combination.
+    const FILTER_KEYS = ["brand", "minPrice", "maxPrice", "inStock", "featured", "newArrival", "q", "sort"];
     const isProductsWithCategory =
-      pathname.toLowerCase() === "/products" && request.nextUrl.searchParams.has("category");
+      pathname.toLowerCase() === "/products" &&
+      request.nextUrl.searchParams.has("category") &&
+      !FILTER_KEYS.some((k) => request.nextUrl.searchParams.has(k));
 
     if (
       isApex ||
@@ -234,8 +239,9 @@ export function middleware(request: NextRequest) {
 
       if (isProductsWithCategory) {
         const categorySlug = request.nextUrl.searchParams.get("category");
+        const pageNo = Number(request.nextUrl.searchParams.get("page") || "1");
         targetUrl.pathname = `/category/${encodeURIComponent((categorySlug || "").trim())}`;
-        targetUrl.search = "";
+        targetUrl.search = Number.isInteger(pageNo) && pageNo > 1 ? `?page=${pageNo}` : "";
       } else if (targetRedirect) {
         targetUrl.pathname = targetRedirect;
         targetUrl.search = "";

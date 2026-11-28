@@ -19,13 +19,29 @@ export default function CategoryTreeFilter({
   mode = "products",
   extraQuery = "",
   allHref,
+  hrefForSlug,
+  counts,
 }: {
   tree: CategoryTreeNode[];
   activeSlug?: string;
   mode?: "products" | "category";
   extraQuery?: string;
   allHref?: string;
+  /** Custom link builder (overrides mode/extraQuery) */
+  hrefForSlug?: (slug: string) => string;
+  /** Product counts by sub-category name (lower-case). When given, only sub-categories with products show. */
+  counts?: Map<string, number> | null;
 }) {
+  if (counts) {
+    tree = tree
+      .map((m) => {
+        const children = m.children
+          .filter((c) => (counts.get(c.name.toLowerCase()) || 0) > 0 || c.slug === activeSlug)
+          .map((c) => ({ ...c, productCount: counts.get(c.name.toLowerCase()) || 0 }));
+        return { ...m, children, productCount: children.reduce((n, c) => n + (c.productCount || 0), 0) };
+      })
+      .filter((m) => m.children.length > 0 || m.slug === activeSlug);
+  }
   const mainOf = (slug: string) =>
     tree.find((m) => m.slug === slug || m.children.some((c) => c.slug === slug)) || null;
 
@@ -36,6 +52,7 @@ export default function CategoryTreeFilter({
   }, [activeSlug]);
 
   const hrefFor = (slug: string) => {
+    if (hrefForSlug) return hrefForSlug(slug);
     if (mode === "category") return `/category/${slug}`;
     const q = new URLSearchParams(extraQuery);
     q.set("category", slug);

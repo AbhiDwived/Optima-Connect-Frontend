@@ -53,7 +53,7 @@ interface ProductsResponse {
 }
 
 const API_BASE_URL = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL;
-const PER_PAGE = 30;
+const PER_PAGE = 70; // 7 per row x 10 rows
 
 async function fetchJson(path: string) {
   if (!API_BASE_URL) return null;
@@ -118,20 +118,69 @@ const getFilters = cache(async (): Promise<{ categories: FilterOption[]; brands:
   };
 });
 
-const getProducts = cache(async (categorySlug: string, brandSlugOrName: string, page: number): Promise<ProductsResponse> => {
-  const params = new URLSearchParams({
-    limit: String(PER_PAGE),
-    page: String(page),
-    compact: "true",
-    sort: "discount-desc",
-  });
-  if (categorySlug) params.set("category", categorySlug);
-  if (brandSlugOrName) params.set("brand", brandSlugOrName);
+type ListingQuery = {
+  category: string;
+  brand: string;
+  minPrice: string;
+  maxPrice: string;
+  inStock: boolean;
+  featured: boolean;
+  newArrival: boolean;
+  q: string;
+};
+
+function readListingQuery(sp: Record<string, string | undefined> | undefined): ListingQuery {
+  const num = (v?: string) => (v && Number(v) > 0 ? String(Math.round(Number(v))) : "");
+  const on = (v?: string) => v === "1" || v === "true";
+  return {
+    category: sp?.category || "",
+    brand: sp?.brand || "",
+    minPrice: num(sp?.minPrice),
+    maxPrice: num(sp?.maxPrice),
+    inStock: on(sp?.inStock),
+    featured: on(sp?.featured),
+    newArrival: on(sp?.newArrival),
+    q: (sp?.q || "").trim(),
+  };
+}
+
+function listingParams(f: ListingQuery): URLSearchParams {
+  const params = new URLSearchParams();
+  if (f.category) params.set("category", f.category);
+  if (f.brand) params.set("brand", f.brand);
+  if (f.minPrice) params.set("minPrice", f.minPrice);
+  if (f.maxPrice) params.set("maxPrice", f.maxPrice);
+  if (f.inStock) params.set("inStock", "true");
+  if (f.featured) params.set("featured", "true");
+  if (f.newArrival) params.set("newArrival", "true");
+  if (f.q) params.set("searchTerm", f.q);
+  return params;
+}
+
+const getListingFacets = cache(async (key: string) => {
+  const data = await fetchJson(`/product/listing-facets?${key}`);
+  const d = data?.data;
+  return d && Array.isArray(d.brands) && Array.isArray(d.categories)
+    ? (d as { brands: { name: string; count: number }[]; categories: { name: string; count: number }[] })
+    : null;
+});
+
+const getProducts = cache(async (filtersKey: string, page: number): Promise<ProductsResponse> => {
+  const params = new URLSearchParams(filtersKey);
+  params.set("limit", String(PER_PAGE));
+  params.set("page", String(page));
+  params.set("compact", "true");
+  params.set("sort", "discount-desc");
+  const categorySlug = params.get("category") || "";
+  const brandSlugOrName = params.get("brand") || "";
+  const hasAnyFilter = [...new URLSearchParams(filtersKey).keys()].length > 0;
 
   const data = await fetchJson(`/product?${params.toString()}`);
   let products = Array.isArray(data?.data) ? data.data : [];
 
-  if (products.length === 0 && !categorySlug && !brandSlugOrName && page === 1) {
+  void categorySlug;
+  void brandSlugOrName;
+  if (products.length === 0 && !hasAnyFilter && page === 1) {
     const [featuredData, arrivalsData] = await Promise.all([
       fetchJson("/product/featured?compact=true"),
       fetchJson("/product/new-arrivals?compact=true"),
@@ -235,18 +284,21 @@ export async function generateMetadata({
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ category?: string; page?: string; brand?: string }>;
+  searchParams?: Promise<{ category?: string; page?: string; brand?: string; [key: string]: string | undefined }>;
 }) {
   const resolvedSearchParams = await searchParams;
-  const category = resolvedSearchParams?.category || "";
-  const brand = resolvedSearchParams?.brand || "";
+  const filters = readListingQuery(resolvedSearchParams as Record<string, string | undefined>);
+  const category = filters.category;
+  const brand = filters.brand;
   const page = Math.max(1, Number(resolvedSearchParams?.page) || 1);
+  const filtersKey = listingParams(filters).toString();
 
-  const [{ categories, brands }, { products, totalProducts, totalPages }, customContent, categoryTree] = await Promise.all([
+  const [{ categories, brands }, { products, totalProducts, totalPages }, customContent, categoryTree, facets] = await Promise.all([
     getFilters(),
-    getProducts(category, brand, page),
+    getProducts(filtersKey, page),
     !category && !brand ? getProductsPageContent() : Promise.resolve(null),
     getCategoryTree(),
+    getListingFacets(filtersKey),
   ]);
   const customFaqs: { question: string; answer: string }[] = Array.isArray(customContent?.faqs)
     ? customContent.faqs.filter((f: any) => f?.question && f?.answer)
@@ -314,6 +366,17 @@ export default async function ProductsPage({
         categoryName={categoryName}
         customContent={customContent}
         categoryTree={categoryTree}
+        facets={facets}
+        filterValue={{
+          category: filters.category,
+          brands: filters.brand ? filters.brand.split(",").map((b) => b.trim()).filter(Boolean) : [],
+          minPrice: filters.minPrice,
+          maxPrice: filters.maxPrice,
+          inStock: filters.inStock,
+          featured: filters.featured,
+          newArrival: filters.newArrival,
+          q: filters.q,
+        }}
       />
     </>
   );

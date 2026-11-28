@@ -2,7 +2,8 @@ import { cache } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import ServerProductGrid from "../../components/ui/ServerProductGrid";
-import CategoryTreeFilter from "../../components/ui/CategoryTreeFilter";
+import ListingFilters from "../../components/ui/ListingFilters";
+import { getListingFacets, getBrandOptions } from "@/lib/catalog/listingFilters";
 import { getCategoryTree } from "@/lib/catalog/categoryTree";
 import type { Product } from "../../components/ui/ProductCart";
 import CategoryBanner from "../../../components/banners/CategoryBanner";
@@ -24,7 +25,7 @@ import { REDIRECT_MAP } from "@/lib/redirects/urlRedirects";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
-const PER_PAGE = 28;
+const PER_PAGE = 70; // 7 per row x 10 rows
 
 type TParams = { categorySlug: string };
 type TSearchParams = { page?: string };
@@ -322,12 +323,14 @@ const CategoryProductsPage = async ({
   // getProductsByCategory only needs categorySlug/requestedPage from the URL,
   // not the resolved category object, so it can run in parallel with
   // getCategory/getDynamicPageContent instead of waiting on them.
-  const [category, dynamicContent, initialProductsPage, activeBanners, categoryTree] = await Promise.all([
+  const [category, dynamicContent, initialProductsPage, activeBanners, categoryTree, facets, brandOptions] = await Promise.all([
     getCategory(categorySlug),
     getDynamicPageContent(categorySlug),
     getProductsByCategory(categorySlug, requestedPage),
     getActiveBannersByType(),
     getCategoryTree(),
+    getListingFacets({ category: categorySlug }),
+    getBrandOptions(),
   ]);
 
   if (!category || initialProductsPage.total === 0) {
@@ -541,7 +544,12 @@ const CategoryProductsPage = async ({
         <div className="flex flex-col lg:flex-row gap-4 px-4">
           {categoryTree.length > 0 && (
             <aside className="no-scrollbar hidden lg:flex lg:flex-col lg:w-[220px] xl:w-[240px] lg:shrink-0 self-start bg-white p-3 rounded-2xl border border-gray-100 shadow-sm sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto">
-              <CategoryTreeFilter tree={categoryTree} activeSlug={category.slug || categorySlug} mode="category" allHref="/products" />
+              <ListingFilters
+                tree={categoryTree}
+                facets={facets}
+                allBrands={brandOptions}
+                value={{ category: category.slug || categorySlug }}
+              />
             </aside>
           )}
           <div className="flex-1 min-w-0">
@@ -595,7 +603,7 @@ const CategoryProductsPage = async ({
                 ) : (
                   <>
                     <h2 className="sr-only">{category.name} Products</h2>
-                    <ServerProductGrid products={pageProducts} columns={categoryTree.length > 0 ? 6 : 7} eagerCount={categoryBanner ? 2 : 4} />
+                    <ServerProductGrid products={pageProducts} columns={7} eagerCount={categoryBanner ? 2 : 4} />
 
                     {totalPages > 1 && (
                       <nav

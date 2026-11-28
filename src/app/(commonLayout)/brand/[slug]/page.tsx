@@ -3,6 +3,9 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
 import ServerProductGrid from "../../components/ui/ServerProductGrid";
+import ListingFilters from "../../components/ui/ListingFilters";
+import { getListingFacets, getBrandOptions } from "@/lib/catalog/listingFilters";
+import { getCategoryTree } from "@/lib/catalog/categoryTree";
 import type { Product } from "../../components/ui/ProductCart";
 import BreadcrumbSchema from "../../../components/seo/BreadcrumbSchema";
 import ItemListSchema from "../../../components/seo/ItemListSchema";
@@ -23,7 +26,7 @@ import { clampTitle } from "@/lib/utils/seoClamp";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
-const PER_PAGE = 28;
+const PER_PAGE = 70; // 7 per row x 10 rows
 
 type TParams = { slug: string };
 type TSearchParams = { page?: string };
@@ -350,10 +353,13 @@ export default async function BrandProductsPage({
   const parsedPage = parseInt(rawPage.split(/[?&]/)[0], 10);
   const requestedPage = Math.max(1, isNaN(parsedPage) ? 1 : parsedPage);
 
-  const [brandData, dynamicContent, activeBanners] = await Promise.all([
+  const [brandData, dynamicContent, activeBanners, categoryTree, facets, brandOptions] = await Promise.all([
     getBrandData(slug, requestedPage, PER_PAGE),
     getDynamicPageContent(slug),
     getActiveBannersByType(),
+    getCategoryTree(),
+    getListingFacets({ brand: slug }),
+    getBrandOptions(),
   ]);
   if (!brandData || !brandData.brand || brandData.total === 0) {
     notFound();
@@ -553,102 +559,111 @@ export default async function BrandProductsPage({
           )
         )}
 
-        {brandCategories.length > 0 && (
-          <div className="px-4 mb-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Top Categories:
-            </span>
-            {brandCategories.map((catName) => (
-              <Link
-                key={catName}
-                href={`/category/${slugify(catName)}`}
-                prefetch={false}
-                className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
-              >
-                {catName}
-              </Link>
-            ))}
+        <div className="flex flex-col lg:flex-row gap-4 px-4">
+          {categoryTree.length > 0 && (
+            <aside className="no-scrollbar hidden lg:flex lg:flex-col lg:w-[220px] xl:w-[240px] lg:shrink-0 self-start bg-white p-3 rounded-2xl border border-gray-100 shadow-sm sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto">
+              <ListingFilters tree={categoryTree} facets={facets} allBrands={brandOptions} value={{ brands: [brand.slug || slug] }} />
+            </aside>
+          )}
+          <div className="flex-1 min-w-0">
+                {brandCategories.length > 0 && (
+                  <div className="lg:hidden mb-4 flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      Top Categories:
+                    </span>
+                    {brandCategories.map((catName) => (
+                      <Link
+                        key={catName}
+                        href={`/category/${slugify(catName)}`}
+                        prefetch={false}
+                        className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
+                      >
+                        {catName}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {total === 0 ? (
+                  <p className="text-center py-10">No products found for this brand.</p>
+                ) : (
+                  <>
+                    <h2 className="sr-only">{brand.name} Products</h2>
+                    <ServerProductGrid products={products} columns={7} eagerCount={brandBanner ? 0 : 1} />
+
+                    {totalPages > 1 && (
+                      <nav
+                        aria-label="Pagination"
+                        className="flex items-center justify-center gap-2 sm:gap-2.5 mt-10 mb-6 py-4 flex-wrap"
+                      >
+                        {page > 1 ? (
+                          <Link
+                            href={buildBrandUrl(slug, page - 1)}
+                            prefetch={false}
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                          >
+                            Previous
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            aria-label="Previous page"
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-200 text-xs sm:text-sm text-gray-400 bg-gray-50 cursor-not-allowed opacity-60 flex items-center justify-center font-medium"
+                          >
+                            Previous
+                          </button>
+                        )}
+
+                        {pageNumbers(page, totalPages).map((p, i) =>
+                          p === "…" ? (
+                            <span key={`e${i}`} className="min-w-[44px] min-h-[44px] px-2 text-gray-400 text-xs sm:text-sm flex items-center justify-center font-bold">
+                              …
+                            </span>
+                          ) : p === page ? (
+                            <span
+                              key={p}
+                              aria-current="page"
+                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg bg-orange-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
+                            >
+                              {p}
+                            </span>
+                          ) : (
+                            <Link
+                              key={p}
+                              href={buildBrandUrl(slug, p)}
+                              prefetch={false}
+                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                            >
+                              {p}
+                            </Link>
+                          )
+                        )}
+
+                        {page < totalPages ? (
+                          <Link
+                            href={buildBrandUrl(slug, page + 1)}
+                            prefetch={false}
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                          >
+                            Next
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            aria-label="Next page"
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-200 text-xs sm:text-sm text-gray-400 bg-gray-50 cursor-not-allowed opacity-60 flex items-center justify-center font-medium"
+                          >
+                            Next
+                          </button>
+                        )}
+                      </nav>
+                    )}
+                  </>
+                )}
           </div>
-        )}
-
-        {total === 0 ? (
-          <p className="text-center py-10">No products found for this brand.</p>
-        ) : (
-          <>
-            <h2 className="sr-only">{brand.name} Products</h2>
-            <ServerProductGrid products={products} columns={7} eagerCount={brandBanner ? 0 : 1} />
-
-            {totalPages > 1 && (
-              <nav
-                aria-label="Pagination"
-                className="flex items-center justify-center gap-2 sm:gap-2.5 mt-10 mb-6 py-4 flex-wrap"
-              >
-                {page > 1 ? (
-                  <Link
-                    href={buildBrandUrl(slug, page - 1)}
-                    prefetch={false}
-                    className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
-                  >
-                    Previous
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    aria-label="Previous page"
-                    className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-200 text-xs sm:text-sm text-gray-400 bg-gray-50 cursor-not-allowed opacity-60 flex items-center justify-center font-medium"
-                  >
-                    Previous
-                  </button>
-                )}
-
-                {pageNumbers(page, totalPages).map((p, i) =>
-                  p === "…" ? (
-                    <span key={`e${i}`} className="min-w-[44px] min-h-[44px] px-2 text-gray-400 text-xs sm:text-sm flex items-center justify-center font-bold">
-                      …
-                    </span>
-                  ) : p === page ? (
-                    <span
-                      key={p}
-                      aria-current="page"
-                      className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg bg-orange-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
-                    >
-                      {p}
-                    </span>
-                  ) : (
-                    <Link
-                      key={p}
-                      href={buildBrandUrl(slug, p)}
-                      prefetch={false}
-                      className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
-                    >
-                      {p}
-                    </Link>
-                  )
-                )}
-
-                {page < totalPages ? (
-                  <Link
-                    href={buildBrandUrl(slug, page + 1)}
-                    prefetch={false}
-                    className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
-                  >
-                    Next
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    aria-label="Next page"
-                    className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-200 text-xs sm:text-sm text-gray-400 bg-gray-50 cursor-not-allowed opacity-60 flex items-center justify-center font-medium"
-                  >
-                    Next
-                  </button>
-                )}
-              </nav>
-            )}
-          </>
-        )}
+        </div>
       </div>
 
       {total > 0 && (

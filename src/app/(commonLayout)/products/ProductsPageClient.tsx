@@ -1,6 +1,6 @@
 "use client";
 
-import CategoryTreeFilter from "../components/ui/CategoryTreeFilter";
+import ListingFilters, { listingHref, type ListingFacets, type ListingFilterValue } from "../components/ui/ListingFilters";
 import type { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 import { useState, useEffect, useRef, startTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -53,6 +53,10 @@ interface ProductsPageClientProps {
   initialPage?: number;
   /** Two-level category tree for the sidebar filter */
   categoryTree?: CategoryTreeNode[];
+  /** Brand / sub-category counts for the current filters */
+  facets?: ListingFacets | null;
+  /** Filters from the URL (category, brand, price, stock, featured, new) */
+  filterValue?: ListingFilterValue;
   /** Server-resolved category name passed from page.tsx */
   categoryName?: string;
   /** CMS page content for /products (only passed on the unfiltered listing) */
@@ -83,6 +87,8 @@ export default function ProductsPageClient({
   categoryName = "",
   customContent = null,
   categoryTree = [],
+  facets = null,
+  filterValue = {},
 }: ProductsPageClientProps) {
   const router = useRouter();
 
@@ -93,9 +99,7 @@ export default function ProductsPageClient({
   const [dynamicBrands, setDynamicBrands] = useState<any[]>(initialBrands);
   const [filtersReady, setFiltersReady] = useState(true);
 
-  const [categoryBrandSet, setCategoryBrandSet] = useState<Set<string> | null>(null);
 
-  const [brandCategorySet, setBrandCategorySet] = useState<Set<string> | null>(null);
 
   const [selectedBrands, setSelectedBrands] = useState<string[]>(
     initialBrand ? initialBrand.split(',').map((b) => b.trim()).filter(Boolean) : []
@@ -116,7 +120,7 @@ export default function ProductsPageClient({
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [totalPages, setTotalPages] = useState(initialTotalPages);
   const [totalProducts, setTotalProducts] = useState(initialTotalProducts);
-  const perPage = 30;
+  const perPage = 70;
 
   const lastFetchedFilters = useRef({
     category: initialCategory,
@@ -138,76 +142,6 @@ export default function ProductsPageClient({
     }, 250);
     return () => clearTimeout(t);
   }, [searchText]);
-
-  useEffect(() => {
-    if (!selectedCategory) {
-      setCategoryBrandSet(null);
-      return;
-    }
-    let active = true;
-    (async () => {
-      try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/product/category/${selectedCategory}/facets`);
-        if (!res.ok) {
-          if (active) setCategoryBrandSet(null);
-          return;
-        }
-        const json = await res.json();
-        const facets: Array<{ name?: string }> = Array.isArray(json.data?.brands) ? json.data.brands : [];
-        if (facets.length === 0) {
-          if (active) setCategoryBrandSet(null);
-          return;
-        }
-        const names = new Set(
-          facets
-            .map((brand) => (brand.name || "").toString().trim().toLowerCase())
-            .filter(Boolean)
-        );
-        if (active) setCategoryBrandSet(names.size > 0 ? names : null);
-      } catch {
-        if (active) setCategoryBrandSet(null);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, [selectedCategory]);
-
-  useEffect(() => {
-    if (selectedBrands.length === 0) {
-      setBrandCategorySet(null);
-      return;
-    }
-    let active = true;
-    (async () => {
-      try {
-        const brandNames = selectedBrands.map(
-          (slug) => dynamicBrands.find((b: any) => b.slug === slug)?.name || slug
-        );
-        const results = await Promise.all(
-          brandNames.map((name) =>
-            fetch(`${process.env.NEXT_PUBLIC_API_URL}/product/brand/${encodeURIComponent(name)}`)
-              .then((r) => (r.ok ? r.json() : { data: [] }))
-              .catch(() => ({ data: [] }))
-          )
-        );
-        const names = new Set<string>();
-        for (const json of results) {
-          const prods: any[] = Array.isArray(json.data) ? json.data : (Array.isArray(json.data?.products) ? json.data.products : []);
-          for (const p of prods) {
-            const c = (p.category || "").toString().trim().toLowerCase();
-            if (c) names.add(c);
-          }
-        }
-        if (active) setBrandCategorySet(names.size > 0 ? names : null);
-      } catch {
-        if (active) setBrandCategorySet(null);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, [selectedBrands, dynamicBrands]);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -273,133 +207,6 @@ export default function ProductsPageClient({
     init();
   }, []);
 
-  useEffect(() => {
-    if (!filtersReady) return;
-
-    const filtersMatch =
-      selectedCategory === lastFetchedFilters.current.category &&
-      JSON.stringify(selectedBrands) === JSON.stringify(lastFetchedFilters.current.brands) &&
-      priceRange[0] === lastFetchedFilters.current.priceRange[0] &&
-      priceRange[1] === lastFetchedFilters.current.priceRange[1] &&
-      showFeatured === lastFetchedFilters.current.showFeatured &&
-      showNewArrival === lastFetchedFilters.current.showNewArrival &&
-      onlyInStock === lastFetchedFilters.current.onlyInStock &&
-      sortBy === lastFetchedFilters.current.sortBy &&
-      searchTerm === lastFetchedFilters.current.searchTerm &&
-      currentPage === lastFetchedFilters.current.page;
-
-    if (filtersMatch) {
-      return;
-    }
-
-    const fetchProducts = async () => {
-      setLoading(true);
-      try {
-        let list: Product[] = [];
-        let total = 0;
-        let pages = 1;
-
-        if (showFeatured && !showNewArrival) {
-          const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/product/featured?compact=true`);
-          list = res.data.data || [];
-          total = list.length;
-          pages = 1;
-        } else if (showNewArrival && !showFeatured) {
-          const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/product/new-arrivals?compact=true`);
-          list = res.data.data || [];
-          total = list.length;
-          pages = 1;
-        } else if (showFeatured && showNewArrival) {
-          const [featRes, newRes] = await Promise.all([
-            axios.get(`${process.env.NEXT_PUBLIC_API_URL}/product/featured?compact=true`),
-            axios.get(`${process.env.NEXT_PUBLIC_API_URL}/product/new-arrivals?compact=true`),
-          ]);
-          const featIds = new Set((featRes.data.data || []).map((p: Product) => p._id));
-          list = (newRes.data.data || []).filter((p: Product) => featIds.has(p._id));
-          total = list.length;
-          pages = 1;
-        } else {
-          const params: any = { page: currentPage, limit: perPage, sort: sortBy, compact: true };
-          if (searchTerm) params.searchTerm = searchTerm;
-
-          if (selectedCategory) {
-            const catObj = dynamicCategories.find((c: any) => c.slug === selectedCategory);
-            params.category = catObj ? catObj.name : selectedCategory;
-          }
-          if (selectedBrands.length > 0) {
-            const brandNames = selectedBrands.map((slug) => {
-              const b = dynamicBrands.find((br: any) => br.slug === slug);
-              return b ? b.name : slug;
-            });
-            params.brand = brandNames.join(',');
-          }
-          if (priceRange[0] > 0) params.minPrice = priceRange[0];
-          if (priceRange[1] < 999999) params.maxPrice = priceRange[1];
-
-          const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/product`, { params });
-          list = res.data.data || [];
-          total = res.data.meta?.total || 0;
-          pages = res.data.meta?.totalPage || 1;
-        }
-
-        if (onlyInStock) list = list.filter((p) => p.stockQuantity > 0);
-
-        if (showFeatured || showNewArrival) {
-          if (sortBy === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
-          else if (sortBy === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
-          else if (sortBy === "name-asc") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
-        }
-
-        setProducts(list);
-        setTotalPages(pages);
-        setTotalProducts(total);
-
-        lastFetchedFilters.current = {
-          category: selectedCategory,
-          brands: [...selectedBrands],
-          priceRange: [...priceRange] as [number, number],
-          showFeatured,
-          showNewArrival,
-          onlyInStock,
-          sortBy,
-          searchTerm,
-          page: currentPage
-        };
-      } catch (error) {
-        console.error("Error fetching products:", error);
-        setProducts([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProducts();
-  }, [
-    currentPage,
-    selectedBrands,
-    priceRange,
-    showFeatured,
-    showNewArrival,
-    onlyInStock,
-    selectedCategory,
-    sortBy,
-    searchTerm,
-    filtersReady,
-  ]);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [
-    selectedBrands,
-    priceRange,
-    showFeatured,
-    showNewArrival,
-    onlyInStock,
-    selectedCategory,
-    sortBy,
-    searchTerm,
-  ]);
-
   const handleBrandToggle = (slug: string) => {
     setSelectedBrands((prev) =>
       prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]
@@ -418,20 +225,10 @@ export default function ProductsPageClient({
 
   const handlePageChange = (newPage: number) => {
     if (newPage < 1 || newPage > totalPages) return;
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    if (hasAdvancedFilters) {
-      setCurrentPage(newPage);
-      return;
-    }
-
-    const params = new URLSearchParams();
-    if (selectedCategory) params.set("category", selectedCategory);
-    if (newPage > 1) params.set("page", String(newPage));
-    const query = params.toString();
-    router.push(`/products${query ? `?${query}` : ""}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    router.push(listingHref(filterValue, newPage));
   };
+
 
   const resetMobile = () => setIsMobileFilterOpen(false);
 
@@ -450,147 +247,16 @@ export default function ProductsPageClient({
     router.push("/products");
   };
 
-  const visibleBrands = categoryBrandSet
-    ? dynamicBrands.filter((b: any) => categoryBrandSet.has((b.name || "").toLowerCase()))
-    : dynamicBrands;
-
-
-  // Category tree limited to the sub-categories the selected brand(s) have products in.
-  const visibleTree: CategoryTreeNode[] = brandCategorySet
-    ? categoryTree
-        .map((m) => ({ ...m, children: m.children.filter((c) => brandCategorySet.has(c.name.toLowerCase())) }))
-        .filter((m) => m.children.length > 0)
-    : categoryTree;
 
   const renderFilters = (hideHeading = false) => (
-    <div className="flex flex-col gap-2.5">
-      <div className="flex justify-between items-center shrink-0 pb-2 border-b border-gray-100">
-        {hideHeading ? (
-          <span />
-        ) : (
-          <h2 className="font-bold text-base text-gray-900 flex items-center gap-1.5">
-            <Filter size={16} className="text-accent-orange-dark" /> Filters
-          </h2>
-        )}
-        <button onClick={resetFilters} className="text-xs font-semibold text-accent-orange-dark hover:text-orange-800 transition-colors">
-          Clear All
-        </button>
-      </div>
-
-      {visibleTree.length > 0 ? (
-        <CategoryTreeFilter
-          tree={visibleTree}
-          activeSlug={selectedCategory}
-          mode="category"
-          allHref="/products"
-        />
-      ) : brandCategorySet ? (
-        <p className="text-xs text-gray-400 italic px-1.5 py-1">No categories for this brand.</p>
-      ) : null}
-
-      <div className="flex flex-col shrink-0 rounded-xl border border-gray-100 p-2">
-        <div className="flex justify-between items-center shrink-0 mb-1 px-1">
-          <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">Brand</p>
-          {selectedBrands.length > 0 && (
-            <button onClick={() => setSelectedBrands([])} className="text-xs font-semibold text-accent-orange-dark hover:text-orange-800 transition-colors">
-              Clear
-            </button>
-          )}
-        </div>
-        <div className="no-scrollbar overflow-y-auto max-h-[192px] space-y-0 pr-0">
-          {visibleBrands.length === 0 && categoryBrandSet && (
-            <p className="text-xs text-gray-400 italic px-1.5 py-1">No brands in this category.</p>
-          )}
-          {(showAllBrands ? visibleBrands : visibleBrands.slice(0, 15)).map((brand) => {
-            const active = selectedBrands.includes(brand.slug);
-            return (
-              <label
-                key={brand._id || brand.slug}
-                className={`flex items-center gap-2 cursor-pointer rounded-lg px-1.5 py-1 min-w-0 transition-colors ${
-                  active ? "bg-orange-50" : "hover:bg-gray-50"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  value={brand.slug}
-                  checked={active}
-                  onChange={() => handleBrandToggle(brand.slug)}
-                  className="shrink-0 accent-orange-600"
-                />
-                {brand.logo?.startsWith("http") && (
-                  <Image src={getOptimizedImageUrl(brand.logo, '400')} alt={getBrandAltText(brand.name, 'logo')} title={getBrandImageTitle(brand.name, 'logo')} width={20} height={20} className="w-5 h-5 rounded-full object-cover shrink-0 border border-gray-100" />
-                )}
-                <span
-                  className={`text-sm truncate min-w-0 flex-1 ${
-                    active ? "text-orange-700 font-semibold" : "text-gray-700"
-                  }`}
-                >
-                  {brand.name}
-                </span>
-              </label>
-            );
-          })}
-          {visibleBrands.length > 15 && (
-            <button
-              type="button"
-              onClick={() => setShowAllBrands(!showAllBrands)}
-              className="text-xs font-semibold text-accent-orange-dark hover:underline pt-1.5 px-1.5 block w-full text-left cursor-pointer"
-            >
-              {showAllBrands ? "– Show less" : `+ Show all (${visibleBrands.length})`}
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div className="shrink-0 rounded-xl border border-gray-100 p-2">
-        <p className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-1 px-1">Price Range</p>
-        <div className="flex items-center gap-1.5">
-          <input
-            type="number" min={0} placeholder="Min"
-            value={priceInput[0]}
-            onChange={(e) => setPriceInput([e.target.value, priceInput[1]])}
-            onBlur={(e) => {
-              const val = Math.max(0, Number(e.target.value) || 0);
-              setPriceInput([String(val), priceInput[1]]);
-              setPriceRange([val, priceRange[1]]);
-            }}
-            className="w-1/2 px-2 py-1 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
-          />
-          <span className="text-gray-300 text-sm shrink-0">–</span>
-          <input
-            type="number" min={0} placeholder="Max"
-            value={priceInput[1]}
-            onChange={(e) => setPriceInput([priceInput[0], e.target.value])}
-            onBlur={(e) => {
-              const val = e.target.value === "" ? 999999 : Math.max(0, Number(e.target.value) || 0);
-              setPriceInput([priceInput[0], e.target.value]);
-              setPriceRange([priceRange[0], val]);
-            }}
-            className="w-1/2 px-2 py-1 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
-          />
-        </div>
-      </div>
-
-      <div className="shrink-0 rounded-xl border border-gray-100 p-2 space-y-0">
-        {[
-          { label: "In Stock Only", checked: onlyInStock, onChange: () => setOnlyInStock(!onlyInStock) },
-          { label: "Featured Products", checked: showFeatured, onChange: () => setShowFeatured(!showFeatured) },
-          { label: "New Arrivals", checked: showNewArrival, onChange: () => setShowNewArrival(!showNewArrival) },
-        ].map(({ label, checked, onChange }) => (
-          <label
-            key={label}
-            className={`flex items-center gap-2 cursor-pointer rounded-lg px-1.5 py-1 transition-colors ${
-              checked ? "bg-orange-50" : "hover:bg-gray-50"
-            }`}
-          >
-            <input type="checkbox" checked={checked} onChange={onChange} className="shrink-0 accent-orange-600" />
-            <span className={`text-sm ${checked ? "text-orange-700 font-semibold" : "text-gray-700"}`}>
-              {label}
-            </span>
-          </label>
-        ))}
-      </div>
-    </div>
+    <ListingFilters
+      tree={categoryTree}
+      facets={facets}
+      allBrands={dynamicBrands}
+      value={filterValue}
+      hideHeading={hideHeading}
+      onNavigate={() => setIsMobileFilterOpen(false)}
+    />
   );
 
   const selectedCategoryName =
@@ -599,32 +265,25 @@ export default function ProductsPageClient({
     dynamicCategories.find((c: any) => c.slug === selectedCategory)?.name ||
     "";
 
+  // Active filter chips, built from the URL filters; removing one keeps all the others.
+  const fv = filterValue;
+  const goTo = (next: Partial<ListingFilterValue>) => router.push(listingHref({ ...fv, ...next }));
   const chips: { label: string; onRemove: () => void }[] = [];
-  if (selectedCategoryName)
-    chips.push({ label: selectedCategoryName, onRemove: () => router.push("/products") });
-  for (const slug of selectedBrands) {
-    const name = dynamicBrands.find((b: any) => b.slug === slug)?.name || slug;
-    chips.push({ label: name, onRemove: () => handleBrandToggle(slug) });
+  if (selectedCategoryName) chips.push({ label: selectedCategoryName, onRemove: () => goTo({ category: "" }) });
+  for (const b of fv.brands || []) {
+    const name =
+      dynamicBrands.find((x: any) => x.slug === b || (x.name || "").toLowerCase() === b.toLowerCase())?.name || b;
+    chips.push({ label: name, onRemove: () => goTo({ brands: (fv.brands || []).filter((x) => x !== b) }) });
   }
-  if (priceRange[0] > 0 || priceRange[1] < 999999)
+  if (fv.minPrice || fv.maxPrice)
     chips.push({
-      label: `₹${priceRange[0].toLocaleString("en-IN")} – ${priceRange[1] < 999999 ? `₹${priceRange[1].toLocaleString("en-IN")}` : "any"}`,
-      onRemove: () => {
-        setPriceRange([0, 999999]);
-        setPriceInput(["0", ""]);
-      },
+      label: `₹${Number(fv.minPrice || 0).toLocaleString("en-IN")} – ${fv.maxPrice ? `₹${Number(fv.maxPrice).toLocaleString("en-IN")}` : "any"}`,
+      onRemove: () => goTo({ minPrice: "", maxPrice: "" }),
     });
-  if (onlyInStock) chips.push({ label: "In Stock", onRemove: () => setOnlyInStock(false) });
-  if (showFeatured) chips.push({ label: "Featured", onRemove: () => setShowFeatured(false) });
-  if (showNewArrival) chips.push({ label: "New Arrivals", onRemove: () => setShowNewArrival(false) });
-  if (searchTerm)
-    chips.push({
-      label: `"${searchTerm}"`,
-      onRemove: () => {
-        setSearchText("");
-        setSearchTerm("");
-      },
-    });
+  if (fv.inStock) chips.push({ label: "In Stock", onRemove: () => goTo({ inStock: false }) });
+  if (fv.featured) chips.push({ label: "Featured", onRemove: () => goTo({ featured: false }) });
+  if (fv.newArrival) chips.push({ label: "New Arrivals", onRemove: () => goTo({ newArrival: false }) });
+  if (fv.q) chips.push({ label: `"${fv.q}"`, onRemove: () => goTo({ q: "" }) });
 
   const heroTitle =
     categoryName ||
@@ -810,7 +469,7 @@ export default function ProductsPageClient({
                     {selectedCategoryName ? `${selectedCategoryName} Products` : "Browse All Industrial Products"}
                   </h2>
 
-                  <ProductCart products={products} columns={6} eagerCount={4} />
+                  <ProductCart products={products} columns={7} eagerCount={4} />
 
                   {totalPages > 1 && (
                     <div className="w-full flex flex-col sm:flex-row justify-between items-center bg-white px-4 py-3.5 sm:px-5 rounded-2xl border border-gray-100 shadow-sm mt-6 gap-3">
@@ -823,13 +482,7 @@ export default function ProductsPageClient({
                       <nav aria-label="Products pagination" className="flex items-center gap-1.5 order-1 sm:order-2">
                         {currentPage > 1 ? (
                           <Link
-                            href={(() => {
-                              const params = new URLSearchParams();
-                              if (selectedCategory) params.set("category", selectedCategory);
-                              if (currentPage - 1 > 1) params.set("page", String(currentPage - 1));
-                              const query = params.toString();
-                              return `/products${query ? `?${query}` : ""}`;
-                            })()}
+                            href={listingHref(filterValue, currentPage - 1)}
                             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                             className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-[#F6550C] hover:text-white hover:border-[#F6550C] transition-all duration-300 shadow-sm"
                             aria-label="Previous page"
@@ -851,13 +504,7 @@ export default function ProductsPageClient({
                             ) : (
                               <Link
                                 key={p}
-                                href={(() => {
-                                  const params = new URLSearchParams();
-                                  if (selectedCategory) params.set("category", selectedCategory);
-                                  if (p > 1) params.set("page", String(p));
-                                  const query = params.toString();
-                                  return `/products${query ? `?${query}` : ""}`;
-                                })()}
+                                href={listingHref(filterValue, p)}
                                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                                 className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-sm font-bold text-gray-500 hover:bg-gray-50 hover:text-[#F6550C] transition-all duration-300"
                               >{p}</Link>
@@ -867,12 +514,7 @@ export default function ProductsPageClient({
 
                         {currentPage < totalPages ? (
                           <Link
-                            href={(() => {
-                              const params = new URLSearchParams();
-                              if (selectedCategory) params.set("category", selectedCategory);
-                              params.set("page", String(currentPage + 1));
-                              return `/products?${params.toString()}`;
-                            })()}
+                            href={listingHref(filterValue, currentPage + 1)}
                             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                             className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-[#F6550C] hover:text-white hover:border-[#F6550C] transition-all duration-300 shadow-sm"
                             aria-label="Next page"
