@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import Banner from "./components/shared/Banner";
 import HeroCategorySidebar from "./components/ui/HeroCategorySidebar";
-import { getCategoryTree } from "@/lib/catalog/categoryTree";
+import { getCategoryTree, type CategoryTreeNode } from "@/lib/catalog/categoryTree";
 import { getCarouselCategories } from "./components/ui/CategoryCarouselSection";
 import BreadcrumbSchema from "@/app/components/seo/BreadcrumbSchema";
 import JsonLd from "@/app/components/seo/JsonLd";
@@ -144,7 +144,7 @@ const getAggregatedHomepageData = cache(async () => {
   }
 });
 
-async function HomepageCatalogSections({ homeData }: { homeData?: any }) {
+async function HomepageCatalogSections({ homeData, categoryTree = [] }: { homeData?: any; categoryTree?: CategoryTreeNode[] }) {
   const data = homeData ?? (await getAggregatedHomepageData());
 
   const carouselCategories =
@@ -188,39 +188,20 @@ async function HomepageCatalogSections({ homeData }: { homeData?: any }) {
   return (
     <>
       <NewArrivals limit={12} initialProducts={data?.newArrivals} />
-      {slugs.slice(0, 3).map((slug, i) => {
-        const sc = showcaseMap.get(slug);
-        return (
-          <div className="cv-auto" key={`showcase-a-${slug}-${i}`}>
-            <CategoryShowcase
-              category={slug}
-              limit={12}
-              initialProducts={sc?.products}
-              initialFacets={sc?.facets}
-              prefetchedCategories={carouselCategories}
-              prefetchedBrands={allBrands}
-            />
-          </div>
-        );
-      })}
+      {categoryTree.map((main) => (
+        <div className="cv-auto" key={`main-${main.slug}`}>
+          <CategoryShowcase
+            category={main.slug}
+            limit={12}
+            subCategories={main.children}
+            prefetchedCategories={carouselCategories}
+            prefetchedBrands={allBrands}
+          />
+        </div>
+      ))}
       <div className="cv-auto">
         <FeaturedProducts limit={12} initialProducts={data?.featuredProducts} />
       </div>
-      {slugs.slice(3, 6).map((slug, i) => {
-        const sc = showcaseMap.get(slug);
-        return (
-          <div className="cv-auto" key={`showcase-b-${slug}-${i}`}>
-            <CategoryShowcase
-              category={slug}
-              limit={12}
-              initialProducts={sc?.products}
-              initialFacets={sc?.facets}
-              prefetchedCategories={carouselCategories}
-              prefetchedBrands={allBrands}
-            />
-          </div>
-        );
-      })}
       <div className="cv-auto">
         <Bestsellers limit={12} initialProducts={data?.bestsellers} />
       </div>
@@ -333,7 +314,7 @@ const HomePage = async () => {
           </div>
         </div>
 
-        <HomepageCatalogSections homeData={homeData} />
+        <HomepageCatalogSections homeData={homeData} categoryTree={categoryTree} />
 
         <div className="cv-auto-home-seo">
           <SeoContentBlock prefetchedCategories={rawCategories} prefetchedBrands={homeData?.brands} />

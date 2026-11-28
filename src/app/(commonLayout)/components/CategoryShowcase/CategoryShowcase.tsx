@@ -99,6 +99,8 @@ function nameSimilarity(a: string, b: string): number {
 interface CategoryShowcaseProps {
   category: string; 
   limit?: number;
+  /** Main category: show these sub-categories instead of related categories */
+  subCategories?: { _id: string; name: string; slug: string; image?: string }[];
   prefetchedBrands?: BrandData[];
   prefetchedCategories?: CategoryData[];
   initialProducts?: Product[];
@@ -115,6 +117,7 @@ function formatCategoryName(slug: string): string {
 export default async function CategoryShowcase({
   category,
   limit = 12,
+  subCategories,
   prefetchedBrands,
   prefetchedCategories,
   initialProducts,
@@ -194,7 +197,7 @@ export default async function CategoryShowcase({
     }
   }
 
-  const related = relatedCandidates.map((r) => ({
+  const related = (subCategories && subCategories.length > 0 ? subCategories : relatedCandidates).map((r: any) => ({
     _id: String(r._id || ""),
     name: String(r.name || ""),
     slug: String(r.slug || ""),
@@ -280,7 +283,7 @@ export default async function CategoryShowcase({
             )}
 
             {related.length > 0 && (
-              <div className="flex-1 flex sm:grid overflow-x-auto sm:overflow-visible grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 scrollbar-none snap-x snap-mandatory">
+              <div className="flex-1 min-w-0 flex overflow-x-auto no-scrollbar gap-2 sm:gap-3 snap-x">
                 {related.map((cat) => {
                   const img = cat.bannerImage || cat.image;
                   const safeImg = getSafeImageUrl(img, '');
@@ -289,7 +292,7 @@ export default async function CategoryShowcase({
                       key={cat._id}
                       href={`/category/${cat.slug}`}
                       prefetch={false}
-                      className="group rounded-xl border border-gray-200 bg-white p-2 sm:p-3 text-center hover:shadow-md transition-all flex flex-col justify-between shrink-0 w-[110px] sm:w-auto snap-start"
+                      className="group rounded-xl border border-gray-200 bg-white p-2 sm:p-3 text-center hover:shadow-md transition-all flex flex-col justify-between shrink-0 w-[110px] sm:w-[150px] snap-start"
                     >
                       <div className="relative w-full h-20 sm:h-28 rounded-lg bg-white border border-gray-100 overflow-hidden mb-1.5 sm:mb-2 flex items-center justify-center">
                         {safeImg ? (
