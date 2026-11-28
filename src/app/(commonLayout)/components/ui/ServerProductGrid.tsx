@@ -110,7 +110,7 @@ export default function ServerProductGrid({
           <div
             key={product._id}
             className={`relative bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition-transform duration-300 hover:scale-[1.03] group flex flex-col ${
-              isRow ? "shrink-0 w-[140px] sm:w-[calc((100%-3rem)/5)] lg:w-[calc((100%-4.5rem)/7)] xl:w-[calc((100%-6rem)/9)] snap-start" : singleRow ? "shrink-0 w-[145px] sm:w-auto snap-start" : ""
+              isRow ? "shrink-0 w-[calc((100%-0.75rem)/3)] sm:w-[calc((100%-3rem)/5)] lg:w-[calc((100%-4.5rem)/7)] xl:w-[calc((100%-6rem)/9)] snap-start" : singleRow ? "shrink-0 w-[145px] sm:w-auto snap-start" : ""
             }`}
           >
             {isDiscounted && (
@@ -150,9 +150,10 @@ export default function ServerProductGrid({
                       MRP: <span className="line-through">₹{formatPrice(originalPrice)}</span>
                     </div>
                   ) : null}
-                  <div className="whitespace-nowrap">
-                    <span className="text-[11px] sm:text-xs text-[#9A3412] font-bold">₹{formatPrice(isDiscounted ? sellingPrice : originalPrice)}</span>
-                    <span className="text-[10px] sm:text-[11px] text-gray-600">+ {getGstRate(product)}% GST</span>
+                  {/* Price + GST: GST drops to the next line only when the card is too narrow */}
+                  <div className="flex flex-wrap items-baseline gap-x-0.5">
+                    <span className="whitespace-nowrap text-[11px] sm:text-xs text-[#9A3412] font-bold">₹{formatPrice(isDiscounted ? sellingPrice : originalPrice)}</span>
+                    <span className="whitespace-nowrap text-[10px] sm:text-[11px] text-gray-600">+ {getGstRate(product)}% GST</span>
                   </div>
                   <div
                     className={`text-[10px] sm:text-[11px] font-semibold ${

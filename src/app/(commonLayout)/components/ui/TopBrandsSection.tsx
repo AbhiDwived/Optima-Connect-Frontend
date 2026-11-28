@@ -83,23 +83,23 @@ export default function TopBrandsSection({
               href={`/brand/${brandSlug}`}
               prefetch={false}
               title={displayName}
-              className="group shrink-0 snap-start w-[96px] sm:w-[calc((100%-2.5rem)/6)] lg:w-[calc((100%-8.25rem)/12)] flex flex-col items-center gap-1.5 p-2 bg-white rounded-xl border border-gray-200/90 hover:border-orange-500 hover:shadow-md transition-all"
+              className="group shrink-0 snap-start w-[calc((100%-1.5rem)/5)] sm:w-[calc((100%-2.5rem)/6)] lg:w-[calc((100%-8.25rem)/12)] flex flex-col items-center gap-1 sm:gap-1.5 p-1 sm:p-2 bg-white rounded-xl border border-gray-200/90 hover:border-orange-500 hover:shadow-md transition-all"
             >
-              <div className="w-full h-12 flex items-center justify-center">
+              <div className="w-full h-9 sm:h-12 flex items-center justify-center">
                 {logoUrl ? (
                   <Image
                     src={getOptimizedImageUrl(logoUrl, "400")}
                     alt={`${displayName} Brand Logo`}
                     width={80}
                     height={48}
-                    className="max-h-12 w-auto max-w-full object-contain group-hover:scale-105 transition-transform duration-200"
+                    className="max-h-9 sm:max-h-12 w-auto max-w-full object-contain group-hover:scale-105 transition-transform duration-200"
                     loading="lazy"
                   />
                 ) : (
                   <span className="text-sm font-bold text-orange-700">{getBrandInitials(displayName)}</span>
                 )}
               </div>
-              <span className="w-full text-center text-[11px] sm:text-xs font-semibold text-gray-800 group-hover:text-orange-600 truncate">
+              <span className="w-full text-center text-[10px] sm:text-xs font-semibold text-gray-800 group-hover:text-orange-600 truncate">
                 {displayName}
               </span>
             </Link>

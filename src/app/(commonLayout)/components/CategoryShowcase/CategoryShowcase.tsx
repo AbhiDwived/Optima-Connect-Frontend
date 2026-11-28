@@ -286,7 +286,7 @@ export default async function CategoryShowcase({
                       key={cat._id}
                       href={`/category/${cat.slug}`}
                       prefetch={false}
-                      className="group rounded-xl border border-gray-200 bg-white p-1.5 sm:p-2 text-center hover:shadow-md transition-all flex flex-col justify-between shrink-0 w-[110px] lg:w-auto min-w-0 snap-start"
+                      className="group rounded-xl border border-gray-200 bg-white p-1.5 sm:p-2 text-center hover:shadow-md transition-all flex flex-col justify-between shrink-0 w-[calc((100%-1rem)/3)] sm:w-[110px] lg:w-auto min-w-0 snap-start"
                     >
                       <div className="relative w-full h-20 sm:h-24 rounded-lg bg-white border border-gray-100 overflow-hidden mb-1.5 sm:mb-2 flex items-center justify-center">
                         {safeImg ? (

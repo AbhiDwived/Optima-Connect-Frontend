@@ -46,7 +46,7 @@ export default function ProductRowScroller({ children, autoPlay }: { children: R
       <button type="button" aria-label="Previous" onClick={() => scroll(-1)} className={`${btn} -left-1`}>
         <ChevronLeft className="w-5 h-5" />
       </button>
-      <div ref={ref} className="w-full px-1 py-1 flex overflow-x-auto no-scrollbar gap-1.5 sm:gap-2 lg:gap-3 snap-x scroll-smooth">
+      <div ref={ref} className="w-full px-0 sm:px-1 py-1 flex overflow-x-auto no-scrollbar gap-1.5 sm:gap-2 lg:gap-3 snap-x scroll-smooth">
         {children}
       </div>
       <button type="button" aria-label="Next" onClick={() => scroll(1)} className={`${btn} -right-1`}>
