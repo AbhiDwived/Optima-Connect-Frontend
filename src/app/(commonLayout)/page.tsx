@@ -190,6 +190,13 @@ async function HomepageCatalogSections({ homeData, categoryTree = [] }: { homeDa
 
   return (
     <>
+      {/* Top Brands slider sits right below the hero banner */}
+      <div className="px-2 sm:px-4">
+        <TopBrandsSection
+          brands={topBrandNames}
+          prefetchedBrands={matchedTopBrands}
+        />
+      </div>
       <NewArrivals limit={12} initialProducts={data?.newArrivals} />
       {categoryTree.map((main) => (
         <div className="cv-auto" key={`main-${main.slug}`}>
@@ -207,14 +214,6 @@ async function HomepageCatalogSections({ homeData, categoryTree = [] }: { homeDa
       </div>
       <div className="cv-auto">
         <Bestsellers limit={12} initialProducts={data?.bestsellers} />
-      </div>
-      <div className="cv-auto px-2 sm:px-4">
-        <TopBrandsSection
-          brands={topBrandNames}
-          prefetchedBrands={matchedTopBrands}
-        />
-      </div>
-      <div className="cv-auto">
       </div>
       <div className="cv-auto">
         <RecentlyViewed />
