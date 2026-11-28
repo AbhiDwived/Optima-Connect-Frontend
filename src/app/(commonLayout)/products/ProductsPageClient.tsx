@@ -454,7 +454,7 @@ export default function ProductsPageClient({
               )}
 
               {loading ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-1 sm:gap-2 lg:gap-4">
+                <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-1 sm:gap-2 lg:gap-4">
                   {Array.from({ length: perPage }).map((_, i) => (
                     <ProductCardSkeleton key={i} />
                   ))}

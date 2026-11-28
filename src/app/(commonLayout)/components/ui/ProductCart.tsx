@@ -442,7 +442,7 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
     <>
       <div className={`w-full px-1 py-1 grid gap-1 sm:gap-2 lg:gap-4 ${
         columns === 7
-          ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7'
+          ? 'grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7'
           : columns === 5
             ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'
             : columns === 4
@@ -540,9 +540,9 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
                           MRP: <span className="line-through">₹{formatPrice(originalPrice)}</span>
                         </div>
                       ) : null}
-                      <div className="whitespace-nowrap">
-                        <span className="text-[11px] sm:text-xs text-[#9A3412] font-bold">₹{formatPrice(isDiscounted ? sellingPrice : originalPrice)}</span>
-                        <span className="text-[10px] sm:text-[11px] text-gray-600">+ {getGstRate(product)}% GST</span>
+                      <div className="flex flex-wrap items-baseline gap-x-0.5">
+                        <span className="whitespace-nowrap text-[11px] sm:text-xs text-[#9A3412] font-bold">₹{formatPrice(isDiscounted ? sellingPrice : originalPrice)}</span>
+                        <span className="whitespace-nowrap text-[10px] sm:text-[11px] text-gray-600">+ {getGstRate(product)}% GST</span>
                       </div>
                       <div
                         className={`text-[10px] sm:text-[11px] font-semibold ${
