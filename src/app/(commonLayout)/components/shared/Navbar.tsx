@@ -53,7 +53,7 @@ const Navbar = () => {
         </Link>
 
         <div className="container mx-auto flex items-stretch h-full flex-1 min-w-0 px-2 sm:px-4">
-          <nav className="hidden xl:flex items-center gap-5 lg:gap-6 text-sm ml-4 lg:ml-6 flex-1 min-w-0">
+          <nav className="hidden xl:flex items-center gap-5 text-sm ml-auto shrink-0">
             <Link href="/" prefetch={false} className={navLinkClass}>
               <Home className="w-4 h-4 shrink-0" strokeWidth={2} />
               <span>Home</span>
@@ -74,7 +74,7 @@ const Navbar = () => {
             <CustomerServiceDropdown />
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3 ml-auto pl-2 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 ml-auto xl:ml-6 pl-2 shrink-0">
             <SearchBar />
             <NotificationBell className="hidden md:flex text-white hover:text-[#ff6600] transition p-1" />
             <UserProfile />

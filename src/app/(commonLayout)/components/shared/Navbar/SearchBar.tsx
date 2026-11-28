@@ -298,7 +298,7 @@ const SearchBar = () => {
     <>
       {/* Desktop Search Bar */}
       <div
-        className="hidden lg:flex w-full min-w-[200px] max-w-[280px] xl:max-w-[340px] relative"
+        className="hidden lg:flex w-[340px] xl:w-[400px] 2xl:w-[520px] relative"
         ref={desktopSearchRef}
       >
         <input
