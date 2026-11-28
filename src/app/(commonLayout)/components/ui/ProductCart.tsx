@@ -524,7 +524,7 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
                           fetchPriority={isAboveTheFold ? "high" : "low"}
                           quality={60}
                           sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 200px"
-                          className="object-contain p-0.5 group-hover:scale-105 transition-transform duration-300"
+                          className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;
                             target.src = "/placeholder-image.svg";

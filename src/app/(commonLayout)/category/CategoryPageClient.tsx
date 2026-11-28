@@ -274,7 +274,7 @@ export default function CategoryPageClient({
                           fill
                           loading="lazy"
                           sizes="(max-width: 640px) 56px, 80px"
-                          className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                          className="object-contain p-1 group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
                       <span className="mt-1.5 text-xs sm:text-sm font-medium text-gray-800 group-hover:text-orange-700 transition truncate w-full block">
@@ -318,7 +318,7 @@ export default function CategoryPageClient({
                         fetchPriority={idx < 7 ? "high" : "low"}
                         loading={idx < 7 ? "eager" : "lazy"}
                         sizes="(max-width: 640px) 64px, 96px"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                        className="object-contain p-1 group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <span className="mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium text-gray-800 group-hover:text-orange-700 transition truncate w-full block">

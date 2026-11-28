@@ -139,7 +139,7 @@ export default function ServerProductGrid({
                       fetchPriority={isAboveTheFold ? "high" : "low"}
                       quality={60}
                       sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 200px"
-                      className="object-contain p-0.5 group-hover:scale-105 transition-transform duration-300"
+                      className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
                     <span className="absolute inset-0 flex items-center justify-center">
