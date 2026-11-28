@@ -95,7 +95,6 @@ export async function generateMetadata({
         "industrial tool brands",
         "top tool manufacturers India",
         "Bosch industrial tools",
-        "Dewalt dealer India",
         "3M safety equipment",
         "Taparia hand tools",
       ];
