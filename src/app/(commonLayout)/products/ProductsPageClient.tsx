@@ -292,12 +292,12 @@ export default function ProductsPageClient({
   const topContentHtml = !categoryName ? customContent?.topContent?.trim() || "" : "";
 
   return (
-    <section className="w-full py-3 sm:py-6 px-2 sm:px-4">
+    <section className="w-full py-2 sm:py-3 px-2 sm:px-4">
 
       {/* Breadcrumb — matches /category page exactly */}
       <nav
         aria-label="Breadcrumb"
-        className="text-xs sm:text-sm text-gray-500 mb-3 sm:mb-4 flex items-center gap-1.5"
+        className="text-xs sm:text-sm text-gray-500 mb-1.5 sm:mb-2 flex items-center gap-1.5"
       >
         <Link href="/" prefetch={false} className="hover:text-orange-600 transition-colors">Home</Link>
         <span className="text-gray-400 select-none" aria-hidden="true">/</span>
@@ -311,10 +311,10 @@ export default function ProductsPageClient({
       </nav>
 
       {/* Main content wrapper — same as /category */}
-      <div className="w-full space-y-4 sm:space-y-6">
+      <div className="w-full space-y-2.5 sm:space-y-3">
 
         {/* H1 + description */}
-        <div className="text-left space-y-2 sm:space-y-4">
+        <div className="text-left space-y-1 sm:space-y-1.5">
           <h1 id="plp-title-heading" className="text-lg sm:text-2xl font-bold text-gray-900">
             {heroTitle}
           </h1>
@@ -396,9 +396,9 @@ export default function ProductsPageClient({
         </div>
 
         {/* Browse Products section — matches category grid section style */}
-        <div className="space-y-3 sm:space-y-4 pb-4 sm:pb-6 border-b border-gray-200/80">
+        <div className="space-y-2 sm:space-y-2.5 pb-4 sm:pb-6 border-b border-gray-200/80">
           {/* Section header row: title + count + mobile filter */}
-          <div className="flex items-center justify-between border-b pb-2 sm:pb-3">
+          <div className="flex items-center justify-between border-b pb-1.5 sm:pb-2">
             <h2 className="text-lg sm:text-xl font-bold text-gray-900">Browse Products</h2>
             <div className="flex items-center gap-3">
               {totalProducts > 0 && (
