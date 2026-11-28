@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/app/lib/redux/store";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Image from "next/image";
+import ProductCardImage from "./ProductCardImage";
 import { Star, Heart, ShoppingCart } from "lucide-react";
 import { WhatsAppIcon } from "@/app/components/icons/WhatsAppIcon";
 import toast from "react-hot-toast";
@@ -513,28 +513,13 @@ const ProductCart = ({ products, columns, singleRow, eagerCount }: ProductCartPr
                       const productAltText = getProductAltText(product, { context: 'card' });
                       const productTitleText = getProductImageTitle(product, { context: 'card' });
                       const safeImage = validImage ? getSafeImageUrl(validImage, '') : '';
-                      return safeImage ? (
-                        <Image
-                          src={safeImage}
+                      return (
+                        <ProductCardImage
+                          images={safeImage ? [safeImage] : []}
                           alt={productAltText}
                           title={productTitleText}
-                          fill
                           priority={isAboveTheFold}
-                          loading={isAboveTheFold ? "eager" : "lazy"}
-                          fetchPriority={isAboveTheFold ? "high" : "low"}
-                          quality={60}
-                          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 200px"
-                          className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.src = "/placeholder-image.svg";
-                          }}
                         />
-                      ) : (
-                        <span className="absolute inset-0 flex items-center justify-center">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/icon-192.png" alt="" className="w-12 h-12 opacity-30" />
-                    </span>
                       );
                     })()}
                   </div>

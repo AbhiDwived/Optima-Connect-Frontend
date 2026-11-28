@@ -186,8 +186,12 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
                         <span className="relative h-9 w-9 flex-shrink-0 rounded-lg bg-gray-50 border border-gray-200/70 overflow-hidden">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={p.image ? getOptimizedImageUrl(p.image, "400") || p.image : "/placeholder-category.svg"}
+                            src={p.image ? getOptimizedImageUrl(p.image, "400") || p.image : "/placeholder-product.svg"}
                             alt={p.name}
+                            onError={(e) => {
+                              const img = e.currentTarget;
+                              if (!img.src.endsWith("/placeholder-product.svg")) img.src = "/placeholder-product.svg";
+                            }}
                             loading="lazy"
                             decoding="async"
                             className="w-full h-full object-contain p-0.5 group-hover/p:scale-105 transition duration-200"

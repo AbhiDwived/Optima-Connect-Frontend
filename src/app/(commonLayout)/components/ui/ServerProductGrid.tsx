@@ -1,7 +1,7 @@
 import ProductRowScroller from "./ProductRowScroller";
+import ProductCardImage from "./ProductCardImage";
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Star } from "lucide-react";
 import { calculateDiscountPercentage, calculateFinalPrice, formatPrice, getGstRate, MAX_DISPLAY_DISCOUNT_PCT } from "@/lib/utils/productUtils";
 import { getOptimizedImageUrl, getSafeImageUrl } from "@/lib/utils/imageUrlHelper";
@@ -126,28 +126,12 @@ export default function ServerProductGrid({
               className="ig-card-link"
             >
               <div className="relative w-full h-28 sm:h-32 bg-white">
-                {(() => {
-                  const safeImage = validImage ? getSafeImageUrl(validImage, "") : "";
-                  return safeImage ? (
-                    <Image
-                      src={safeImage}
-                      alt={productAltText}
-                      title={productTitleText}
-                      fill
-                      priority={isAboveTheFold}
-                      loading={isAboveTheFold ? "eager" : "lazy"}
-                      fetchPriority={isAboveTheFold ? "high" : "low"}
-                      quality={60}
-                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 200px"
-                      className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <span className="absolute inset-0 flex items-center justify-center">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/icon-192.png" alt="" className="w-12 h-12 opacity-30" />
-                    </span>
-                  );
-                })()}
+                <ProductCardImage
+                  images={validImage ? [getSafeImageUrl(validImage, "")].filter(Boolean) : []}
+                  alt={productAltText}
+                  title={productTitleText}
+                  priority={isAboveTheFold}
+                />
               </div>
 
               <div className="px-2 pt-1 pb-2 space-y-0.5">
