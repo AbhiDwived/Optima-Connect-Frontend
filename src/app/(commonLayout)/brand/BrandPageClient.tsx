@@ -493,16 +493,9 @@ export default function BrandPageClient({
           <div className="cv-auto space-y-4 pt-6 sm:pt-8 border-t border-gray-200/90">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-3 sm:pb-4 border-b border-gray-100 gap-2.5">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide uppercase bg-orange-100/80 text-orange-800 mb-1.5">
-                  <ShieldCheck size={14} className="text-orange-600" />
-                  Verified Manufacturers
-                </div>
                 <h2 className="text-lg sm:text-2xl font-bold text-gray-900 tracking-tight">
                   Top Brands
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
-                  Explore certified industrial tools, testing equipment, and supplies from trusted brand partners.
-                </p>
               </div>
             </div>
 
