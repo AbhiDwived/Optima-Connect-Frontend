@@ -171,7 +171,8 @@ export default async function CategoryShowcase({
     });
   }
   const topBrands = [...brandCounts.values()]
-    .sort((a, b) => b.count - a.count)
+    // Brands with a logo first (so the row shows images), then by product count.
+    .sort((a, b) => Number(Boolean(b.logo)) - Number(Boolean(a.logo)) || b.count - a.count)
     .slice(0, 5)
     .map((b) => ({
       display: String(b.display || ""),
