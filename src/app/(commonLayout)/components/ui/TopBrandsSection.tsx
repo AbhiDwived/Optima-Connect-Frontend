@@ -65,7 +65,7 @@ export default function TopBrandsSection({
       <h2 className="sr-only">Top Brands</h2>
 
       {/* One sliding row of all brands: 12 visible on desktop, 6 on tablet, use the arrows for more. */}
-      <ProductRowScroller>
+      <ProductRowScroller autoPlay={2500}>
         {brands.map((brandName, bIdx) => {
           const matchedBrand = allBrands.find(
             (b) =>
