@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Award, ChevronRight, Clock, FileText, Mail, MapPin, Package, Phone, ShieldCheck } from "lucide-react";
+import { Award, ChevronRight, Clock, FileText, Mail, MapPin, Package, Phone } from "lucide-react";
 import { SUPPORT_PHONE_FORMATTED, SUPPORT_PHONE_NUMBER } from "@/lib/constants/contact";
-import { FooterNewsletterForm, FooterSocialLinks } from "./FooterClientLinks";
+import { FooterSocialLinks } from "./FooterClientLinks";
 
 const TRUST_ITEMS = [
   { title: "Genuine Brands", text: "Original products, brand warranty", Icon: Award },
@@ -100,7 +100,7 @@ const FooterSSR = () => {
       </div>
 
       {/* Main */}
-      <div className="container relative mx-auto px-4 pb-8 pt-12 sm:px-6">
+      <div className="container relative mx-auto px-4 pb-10 pt-12 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-3">
@@ -159,7 +159,7 @@ const FooterSSR = () => {
             ))}
           </div>
 
-          {/* Contact + newsletter */}
+          {/* Contact */}
           <div className="md:col-span-2 lg:col-span-3">
             <ColumnHeading>Get in Touch</ColumnHeading>
             <ul className="mt-4 space-y-3 text-sm">
@@ -202,33 +202,7 @@ const FooterSSR = () => {
                 </span>
               </li>
             </ul>
-            <div className="mt-5">
-              <p className="mb-2 text-xs text-slate-400">Price updates &amp; new arrivals by email</p>
-              <FooterNewsletterForm />
-            </div>
           </div>
-        </div>
-
-        {/* Buyer protection advisory */}
-        <div className="mt-10 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3 text-xs">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-300">
-              <ShieldCheck className="h-[18px] w-[18px]" aria-hidden="true" />
-            </span>
-            <p className="leading-relaxed text-slate-400">
-              <span className="font-semibold text-white">Buyer Protection &amp; Official Payment Advisory: </span>
-              official invoices &amp; communication come only from{" "}
-              <span
-                className="font-medium text-white"
-                dangerouslySetInnerHTML={{ __html: "<!--email_off-->@optimaconnect.in<!--email_on-->" }}
-              />{" "}
-              and verified number <span className="font-medium text-white">{SUPPORT_PHONE_FORMATTED}</span>. We never
-              ask for OTP, passwords or UPI PIN.
-            </p>
-          </div>
-          <span className="inline-flex shrink-0 items-center self-start rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium text-emerald-200 sm:self-auto">
-            ✓ Verified B2B Store
-          </span>
         </div>
       </div>
 
