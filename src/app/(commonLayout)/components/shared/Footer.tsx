@@ -85,7 +85,7 @@ const FooterSSR = () => {
         <div className="container mx-auto px-4 sm:px-6">
           <ul className="grid grid-cols-2 gap-x-4 divide-white/10 lg:grid-cols-4 lg:gap-x-0 lg:divide-x">
             {TRUST_ITEMS.map(({ title, text, Icon }) => (
-              <li key={title} className="flex items-center gap-3 py-5 lg:px-6 lg:first:pl-0">
+              <li key={title} className="flex items-center gap-3 py-3 lg:px-6 lg:first:pl-0">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F39C12]/15 text-[#F5B041] ring-1 ring-[#F39C12]/30">
                   <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
@@ -100,7 +100,7 @@ const FooterSSR = () => {
       </div>
 
       {/* Main */}
-      <div className="container relative mx-auto px-4 pb-10 pt-12 sm:px-6">
+      <div className="container relative mx-auto px-4 pb-8 pt-6 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-3">
