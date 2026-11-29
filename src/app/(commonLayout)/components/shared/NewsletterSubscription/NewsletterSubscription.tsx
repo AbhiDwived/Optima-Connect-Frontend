@@ -70,7 +70,7 @@ export default function Newsletter() {
             />
             <button
               type="submit"
-              className="bg-[#C24500] hover:bg-orange-600 transition-colors text-white px-6 py-2.5 sm:px-8 sm:py-3 min-h-[48px] rounded-full font-semibold shadow-md text-sm sm:text-base cursor-pointer shrink-0"
+              className="bg-[#C24500] hover:bg-brand-600 transition-colors text-white px-6 py-2.5 sm:px-8 sm:py-3 min-h-[48px] rounded-full font-semibold shadow-md text-sm sm:text-base cursor-pointer shrink-0"
             >
               Subscribe
             </button>

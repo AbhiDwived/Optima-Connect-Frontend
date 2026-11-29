@@ -69,7 +69,7 @@ const PopupBanner: React.FC = () => {
           <a
             href={banner.buttonLink}
             onClick={() => setIsVisible(false)}
-            className="inline-block bg-[#F39C12] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#E67E22] transition"
+            className="inline-block bg-[#F39C12] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#F85606] transition"
           >
             {banner.buttonText}
           </a>

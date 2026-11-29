@@ -118,18 +118,18 @@ export default function ProductInternalLinks({
   return (
     <section className="w-full bg-white border border-gray-200 rounded-lg p-5 shadow-xs my-6" aria-label="Related Product Categories and Navigation">
       <h3 className="text-base font-bold text-gray-900 mb-3 flex items-center gap-2">
-        <span className="text-orange-600">🔗</span> Explore More Industrial Supplies &amp; Related Categories
+        <span className="text-brand-600">🔗</span> Explore More Industrial Supplies &amp; Related Categories
       </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
         {category && (
-          <div className="p-3 bg-orange-50/60 rounded-md border border-orange-100">
-            <span className="block text-xs font-semibold text-orange-900 uppercase tracking-wide mb-1">
+          <div className="p-3 bg-brand-50/60 rounded-md border border-brand-100">
+            <span className="block text-xs font-semibold text-brand-900 uppercase tracking-wide mb-1">
               Category Hub
             </span>
             <Link
               href={`/category/${catSlug}`}
-              className="font-medium text-orange-700 hover:text-orange-800 hover:underline transition-colors inline-flex items-center gap-1"
+              className="font-medium text-brand-700 hover:text-brand-800 hover:underline transition-colors inline-flex items-center gap-1"
             >
               Browse all {category} listings →
             </Link>
@@ -137,13 +137,13 @@ export default function ProductInternalLinks({
         )}
 
         {brand && brandSlug && (
-          <div className="p-3 bg-blue-50/60 rounded-md border border-blue-100">
-            <span className="block text-xs font-semibold text-blue-900 uppercase tracking-wide mb-1">
+          <div className="p-3 bg-navy-50/60 rounded-md border border-navy-100">
+            <span className="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1">
               Brand Store
             </span>
             <Link
               href={`/brand/${brandSlug}`}
-              className="font-medium text-blue-700 hover:text-blue-800 hover:underline transition-colors inline-flex items-center gap-1"
+              className="font-medium text-navy-700 hover:text-navy-800 hover:underline transition-colors inline-flex items-center gap-1"
             >
               More from {brand} →
             </Link>
@@ -156,7 +156,7 @@ export default function ProductInternalLinks({
           </span>
           <Link
             href="/bulk-order"
-            className="font-medium text-gray-800 hover:text-orange-600 hover:underline transition-colors inline-flex items-center gap-1"
+            className="font-medium text-gray-800 hover:text-brand-600 hover:underline transition-colors inline-flex items-center gap-1"
           >
             Request Bulk GST Quote on {category || "this product"} →
           </Link>
@@ -172,14 +172,14 @@ export default function ProductInternalLinks({
             <Link
               key={sib.slug}
               href={`/category/${sib.slug}`}
-              className="inline-block px-2.5 py-1 text-xs rounded-full bg-gray-100 text-gray-700 hover:bg-orange-100 hover:text-orange-700 transition-colors"
+              className="inline-block px-2.5 py-1 text-xs rounded-full bg-gray-100 text-gray-700 hover:bg-brand-100 hover:text-brand-700 transition-colors"
             >
               {sib.name}
             </Link>
           ))}
           <Link
             href="/products"
-            className="inline-block px-2.5 py-1 text-xs rounded-full bg-orange-100 text-orange-800 hover:bg-orange-200 font-medium transition-colors"
+            className="inline-block px-2.5 py-1 text-xs rounded-full bg-brand-100 text-brand-800 hover:bg-brand-200 font-medium transition-colors"
           >
             All Products Catalog →
           </Link>

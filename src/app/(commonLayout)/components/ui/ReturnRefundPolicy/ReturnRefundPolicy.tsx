@@ -11,7 +11,7 @@ const ReturnRefundPolicy = () => {
           aria-label="Breadcrumb"
           className="text-xs sm:text-sm text-gray-500 mb-6 flex items-center gap-1.5"
         >
-          <Link href="/" className="hover:text-orange-600 transition-colors">
+          <Link href="/" className="hover:text-brand-600 transition-colors">
             Home
           </Link>
           <span className="text-gray-400">/</span>

@@ -54,7 +54,7 @@ const FooterBanner: React.FC = () => {
               </p>
               <a
                 href={banner.buttonLink}
-                className="inline-block bg-[#F39C12] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#E67E22] transition w-fit"
+                className="inline-block bg-[#F39C12] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#F85606] transition w-fit"
               >
                 {banner.buttonText}
               </a>

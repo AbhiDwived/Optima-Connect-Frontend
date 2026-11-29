@@ -8,13 +8,13 @@ export default function RfqBanner() {
           <h2 className="text-xl sm:text-2xl font-bold text-white">
             Buying in Bulk? Get a Custom Quote
           </h2>
-          <p className="mt-1 text-sm sm:text-base text-blue-100">
+          <p className="mt-1 text-sm sm:text-base text-navy-100">
             Tell us what you need and quantity - our team will respond directly with pricing.
           </p>
         </div>
         <Link
           href="/request-quote"
-          className="shrink-0 inline-block bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded-lg transition"
+          className="shrink-0 inline-block bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3 rounded-lg transition"
         >
           Request a Quote
         </Link>

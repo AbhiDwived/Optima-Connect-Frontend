@@ -82,9 +82,9 @@ export default async function LatestBlogs({
           <Link
             key={b._id}
             href={`/blog/${b.slug}`}
-            className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-orange-200 transition-all duration-300 flex flex-col group"
+            className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md hover:border-brand-200 transition-all duration-300 flex flex-col group"
           >
-            <div className="relative w-full h-44 sm:h-48 aspect-[16/9] bg-slate-900 overflow-hidden">
+            <div className="relative w-full h-44 sm:h-48 aspect-[16/9] bg-gray-900 overflow-hidden">
               {b.featuredImage &&
               typeof b.featuredImage === "string" &&
               (b.featuredImage.startsWith("http") || b.featuredImage.startsWith("/")) ? (
@@ -97,7 +97,7 @@ export default async function LatestBlogs({
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-slate-500">
+                <div className="w-full h-full flex items-center justify-center text-gray-500">
                   <BookText className="w-8 h-8" />
                 </div>
               )}
@@ -109,15 +109,15 @@ export default async function LatestBlogs({
             </div>
 
             <div className="p-4 sm:p-5 flex flex-col flex-1">
-              <h3 className="font-bold text-slate-900 group-hover:text-[#0A3D62] transition-colors text-base line-clamp-2 mb-2 leading-snug">
+              <h3 className="font-bold text-gray-900 group-hover:text-[#0A3D62] transition-colors text-base line-clamp-2 mb-2 leading-snug">
                 {b.title}
               </h3>
               {b.excerpt && (
-                <p className="text-xs text-slate-700 line-clamp-2 mb-4 flex-1 leading-relaxed">
+                <p className="text-xs text-gray-700 line-clamp-2 mb-4 flex-1 leading-relaxed">
                   {b.excerpt}
                 </p>
               )}
-              <div className="flex items-center justify-between text-xs text-slate-700 pt-3 border-t border-slate-100 mt-auto">
+              <div className="flex items-center justify-between text-xs text-gray-700 pt-3 border-t border-gray-100 mt-auto">
                 <span className="flex items-center gap-1.5" suppressHydrationWarning>
                   <Calendar className="w-3.5 h-3.5 text-[#C24500]" />
                   {formatDate(b.publishedAt || b.createdAt)}

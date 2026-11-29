@@ -11,7 +11,7 @@ const TrustIndicators: React.FC = () => {
       icon: <HiShieldCheck className="w-6 h-6" />,
       title: "Warranty",
       subtitle: "Warranty as per brand",
-      color: "from-blue-500 to-blue-600"
+      color: "from-navy-500 to-navy-600"
     },
     {
       icon: <HiCheckCircle className="w-6 h-6" />,
@@ -23,13 +23,13 @@ const TrustIndicators: React.FC = () => {
       icon: <HiLockClosed className="w-6 h-6" />,
       title: "Quick Quotes",
       subtitle: "Reply within 1 business day",
-      color: "from-purple-500 to-purple-600"
+      color: "from-navy-500 to-navy-600"
     },
     {
       icon: <HiShieldCheck className="w-6 h-6" />,
       title: "Buyer Protection",
       subtitle: "100% Buyer protection",
-      color: "from-orange-500 to-orange-600"
+      color: "from-brand-500 to-brand-600"
     },
     {
       icon: <HiStar className="w-6 h-6" />,

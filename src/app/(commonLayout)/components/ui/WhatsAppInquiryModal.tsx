@@ -188,7 +188,7 @@ export const WhatsAppInquiryModal: React.FC<WhatsAppInquiryModalProps> = ({
 
   const modalJSX = (
     <div 
-      className="fixed inset-0 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs animate-fadeIn"
+      className="fixed inset-0 flex items-center justify-center p-4 bg-gray-900/70 backdrop-blur-xs animate-fadeIn"
       onClick={onClose}
       style={{
         position: 'fixed',
@@ -231,16 +231,16 @@ export const WhatsAppInquiryModal: React.FC<WhatsAppInquiryModalProps> = ({
         </div>
 
         {product?.name && (
-          <div className="p-3.5 bg-orange-50/70 border-b border-orange-100 flex items-start gap-2.5">
-            <div className="p-1.5 bg-orange-100 text-orange-600 rounded-lg shrink-0 mt-0.5">
+          <div className="p-3.5 bg-brand-50/70 border-b border-brand-100 flex items-start gap-2.5">
+            <div className="p-1.5 bg-brand-100 text-brand-600 rounded-lg shrink-0 mt-0.5">
               <Sparkles className="w-3.5 h-3.5" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[10px] uppercase font-medium text-orange-600 tracking-wider">Product Inquiry</span>
+                <span className="text-[10px] uppercase font-medium text-brand-600 tracking-wider">Product Inquiry</span>
                 {sellingPrice > 0 && (
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-xs font-semibold text-[#0A3D62] bg-white px-2 py-0.5 rounded border border-orange-200 shadow-2xs">
+                    <span className="text-xs font-semibold text-[#0A3D62] bg-white px-2 py-0.5 rounded border border-brand-200 shadow-2xs">
                       ₹{formatPrice(sellingPrice)} <span className="font-normal text-gray-500">+ GST</span>
                     </span>
                     {hasDiscount && (
@@ -265,7 +265,7 @@ export const WhatsAppInquiryModal: React.FC<WhatsAppInquiryModalProps> = ({
         <form onSubmit={handleSubmit} className="p-5 space-y-3.5">
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-orange-600" />
+              <Phone className="w-3.5 h-3.5 text-brand-600" />
               Mobile Number <span className="text-red-500">*</span>
             </label>
             <div className="relative flex rounded-xl border border-gray-300 focus-within:border-[#0A3D62] focus-within:ring-2 focus-within:ring-[#0A3D62]/20 transition-all overflow-hidden bg-white">

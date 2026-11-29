@@ -46,20 +46,20 @@ export default async function RelatedProductsSection({ category }: RelatedProduc
   if (relatedProducts.length === 0) return null;
 
   return (
-    <section className="my-12 pt-8 border-t border-slate-200">
-      <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-200">
+    <section className="my-12 pt-8 border-t border-gray-200">
+      <div className="flex items-center justify-between mb-6 pb-3 border-b border-gray-200">
         <div>
           <h3 className="text-xl sm:text-2xl font-bold text-[#0A3D62] flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-accent-orange-dark" />
             Recommended Equipment & Tools
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
             Verified industrial supplies related to this guide with GST billing & fast shipping
           </p>
         </div>
         <Link
           href={category ? `/category/${category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}` : "/products"}
-          className="text-xs sm:text-sm font-semibold text-accent-orange-dark hover:text-orange-800 flex items-center gap-1 transition"
+          className="text-xs sm:text-sm font-semibold text-accent-orange-dark hover:text-brand-800 flex items-center gap-1 transition"
         >
           Browse All <ArrowRight className="w-4 h-4" />
         </Link>
@@ -75,7 +75,7 @@ export default async function RelatedProductsSection({ category }: RelatedProduc
             <Link
               key={prod._id}
               href={`/product/${encodeURIComponent(prodSlug)}`}
-              className="group bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-300 transition-all flex flex-col p-3"
+              className="group bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col p-3"
             >
               <div className="relative w-full h-40 bg-gray-50 rounded-lg overflow-hidden mb-3">
                 <Image
@@ -92,21 +92,21 @@ export default async function RelatedProductsSection({ category }: RelatedProduc
                   {prod.brand}
                 </span>
               )}
-              <h4 className="font-semibold text-xs sm:text-sm text-slate-800 line-clamp-2 mb-2 group-hover:text-orange-600 transition-colors">
+              <h4 className="font-semibold text-xs sm:text-sm text-gray-800 line-clamp-2 mb-2 group-hover:text-brand-600 transition-colors">
                 {prod.name}
               </h4>
-              <div className="mt-auto pt-2 border-t border-slate-100 flex items-center justify-between">
+              <div className="mt-auto pt-2 border-t border-gray-100 flex items-center justify-between">
                 {displayPrice && displayPrice > 0 ? (
-                  <span className="text-sm font-bold text-slate-900">
+                  <span className="text-sm font-bold text-gray-900">
                     ₹{Number(displayPrice).toLocaleString("en-IN")}
-                    <span className="ml-1 text-[10px] font-normal text-slate-600">+ GST</span>
+                    <span className="ml-1 text-[10px] font-normal text-gray-600">+ GST</span>
                   </span>
                 ) : (
-                  <span className="text-xs font-semibold text-orange-600">
+                  <span className="text-xs font-semibold text-brand-600">
                     Quote on Request
                   </span>
                 )}
-                <span className="text-[11px] font-medium text-accent-orange-dark group-hover:text-orange-700 transition-colors">
+                <span className="text-[11px] font-medium text-accent-orange-dark group-hover:text-brand-700 transition-colors">
                   View Product →
                 </span>
               </div>

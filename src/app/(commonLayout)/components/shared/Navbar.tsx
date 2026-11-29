@@ -46,7 +46,7 @@ const Navbar = () => {
           >
             <path
               d="M 0 0 A 32 32 0 0 1 0 64 L 0 69 A 37 37 0 0 0 0 -5 L 0 0 Z"
-              fill="#ff6600"
+              fill="#f85606"
             />
           </svg>
         </Link>

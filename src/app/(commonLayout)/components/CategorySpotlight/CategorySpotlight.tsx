@@ -93,7 +93,7 @@ export default async function CategorySpotlight({ category, limit = 12 }: Catego
         <div className="text-center mt-1 sm:mt-2">
           <Link
             href={`/category/${categoryData.slug}`}
-            className="inline-block bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded-lg transition"
+            className="inline-block bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3 rounded-lg transition"
           >
             View All {categoryData.name}
           </Link>

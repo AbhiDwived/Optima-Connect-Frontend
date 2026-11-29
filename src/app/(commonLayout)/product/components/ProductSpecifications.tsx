@@ -64,12 +64,12 @@ export const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
   const visibleSpecs = isExpanded || !hasMore ? validSpecs : validSpecs.slice(0, COLLAPSE_LIMIT);
 
   return (
-    <div className={`bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs ${className}`} id="specifications">
-      <div className="bg-slate-50/80 px-4 py-3.5 border-b border-slate-200 flex items-center justify-between">
+    <div className={`bg-white border border-gray-200 rounded-xl overflow-hidden shadow-xs ${className}`} id="specifications">
+      <div className="bg-gray-50/80 px-4 py-3.5 border-b border-gray-200 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4 text-orange-600" />
-          <h2 className="text-base font-bold text-slate-900 tracking-tight">Product Specifications</h2>
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700">
+          <SlidersHorizontal className="w-4 h-4 text-brand-600" />
+          <h2 className="text-base font-bold text-gray-900 tracking-tight">Product Specifications</h2>
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-gray-200/80 text-gray-700">
             {validSpecs.length} specs
           </span>
         </div>
@@ -77,16 +77,16 @@ export const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
 
       <div className="overflow-x-auto">
         <table className="min-w-full text-sm">
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-gray-100">
             {visibleSpecs.map((spec, index) => (
               <tr
                 key={index}
-                className={`${index % 2 === 0 ? "bg-white" : "bg-slate-50/40"} hover:bg-orange-50/30 transition-colors`}
+                className={`${index % 2 === 0 ? "bg-white" : "bg-gray-50/40"} hover:bg-brand-50/30 transition-colors`}
               >
-                <td className="py-2.5 px-4 font-medium text-slate-700 w-1/3 sm:w-2/5 border-r border-slate-100 align-top">
+                <td className="py-2.5 px-4 font-medium text-gray-700 w-1/3 sm:w-2/5 border-r border-gray-100 align-top">
                   {spec.key || "Specification"}
                 </td>
-                <td className="py-2.5 px-4 text-slate-800 font-normal align-top leading-relaxed whitespace-pre-line">
+                <td className="py-2.5 px-4 text-gray-800 font-normal align-top leading-relaxed whitespace-pre-line">
                   {spec.value}
                 </td>
               </tr>
@@ -96,11 +96,11 @@ export const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
       </div>
 
       {hasMore && (
-        <div className="p-3 bg-slate-50/60 border-t border-slate-200 flex justify-center">
+        <div className="p-3 bg-gray-50/60 border-t border-gray-200 flex justify-center">
           <button
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-600 hover:text-orange-700 px-4 py-1.5 rounded-lg hover:bg-orange-50 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700 px-4 py-1.5 rounded-lg hover:bg-brand-50 transition-colors cursor-pointer"
           >
             {isExpanded ? (
               <>

@@ -224,7 +224,7 @@ const TestimonialsClient: FC<Props> = ({ initialReviews }) => {
               className="flex-shrink-0 px-2 box-border"
               style={{ width: `${100 / cardsPerView}%` }}
             >
-              <div className="bg-white border border-gray-200/90 hover:border-orange-300 shadow-xs hover:shadow-md transition-all duration-300 rounded-xl p-4 flex flex-col justify-between h-full min-h-[185px]">
+              <div className="bg-white border border-gray-200/90 hover:border-brand-300 shadow-xs hover:shadow-md transition-all duration-300 rounded-xl p-4 flex flex-col justify-between h-full min-h-[185px]">
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
                     <Image

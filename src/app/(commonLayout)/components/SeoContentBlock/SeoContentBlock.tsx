@@ -29,7 +29,7 @@ function CategoryMention({
   return (
     <Link
       href={`/category/${slug}`}
-      className="font-semibold text-orange-700 hover:text-orange-800 hover:underline transition-colors"
+      className="font-semibold text-brand-700 hover:text-brand-800 hover:underline transition-colors"
     >
       {label}
     </Link>
@@ -49,7 +49,7 @@ function BrandMention({
     return (
       <Link
         href={`/brand/${slug}`}
-        className="font-semibold text-orange-700 hover:text-orange-800 hover:underline transition-colors"
+        className="font-semibold text-brand-700 hover:text-brand-800 hover:underline transition-colors"
       >
         {label}
       </Link>
@@ -85,7 +85,7 @@ export default async function SeoContentBlock({
   ]);
 
   const C = (slug: string, label: string) => <CategoryMention slug={slug} label={label} availableSlugs={availableSlugs} />;
-  const linkCls = "font-semibold text-orange-700 hover:text-orange-800 hover:underline transition-colors";
+  const linkCls = "font-semibold text-brand-700 hover:text-brand-800 hover:underline transition-colors";
   const h3Cls = "text-[15px] sm:text-base font-semibold tracking-tight text-gray-900 mb-2";
   void brandSlugs;
 
@@ -95,7 +95,7 @@ export default async function SeoContentBlock({
         <h2 className="text-lg sm:text-xl font-bold tracking-tight text-gray-900 mb-1">
           Optima Connect – One Platform for All Industrial Solutions
         </h2>
-        <p className="text-sm sm:text-base font-medium text-orange-700 mb-3">
+        <p className="text-sm sm:text-base font-medium text-brand-700 mb-3">
           Test instruments, tools and electrical supplies, with honest prices and expert help in choosing.
         </p>
         <p className="mb-3">

@@ -369,9 +369,9 @@ export default function BuyerAccessGate() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-              Mobile Number <span className="text-[#F6550C]">*</span>
+              Mobile Number <span className="text-[#F85606]">*</span>
             </label>
-            <div className="flex rounded-lg border border-gray-300 focus-within:border-[#F6550C] focus-within:ring-1 focus-within:ring-[#F6550C] overflow-hidden bg-white">
+            <div className="flex rounded-lg border border-gray-300 focus-within:border-[#F85606] focus-within:ring-1 focus-within:ring-[#F85606] overflow-hidden bg-white">
               <span className="bg-gray-50 px-3.5 py-2.5 text-gray-700 font-medium text-sm flex items-center border-r border-gray-300 select-none">
                 +91
               </span>
@@ -406,14 +406,14 @@ export default function BuyerAccessGate() {
               placeholder="Enter your name"
               value={buyerName}
               onChange={(e) => setBuyerName(e.target.value)}
-              className="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#F6550C] focus:ring-1 focus:ring-[#F6550C]"
+              className="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#F85606] focus:ring-1 focus:ring-[#F85606]"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting || phone.length !== 10}
-            className="w-full py-3 px-4 bg-[#F6550C] hover:bg-[#e04805] text-white font-semibold rounded-lg text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2 shadow-sm"
+            className="w-full py-3 px-4 bg-[#F85606] hover:bg-[#e04805] text-white font-semibold rounded-lg text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2 shadow-sm"
           >
             {submitting ? "Continuing..." : "Continue"}
           </button>
@@ -423,7 +423,7 @@ export default function BuyerAccessGate() {
             <Link
               href="/terms-of-use"
               target="_blank"
-              className="text-[#F6550C] hover:underline"
+              className="text-[#F85606] hover:underline"
             >
               Terms of Use
             </Link>{" "}
@@ -431,7 +431,7 @@ export default function BuyerAccessGate() {
             <Link
               href="/privacy-policy"
               target="_blank"
-              className="text-[#F6550C] hover:underline"
+              className="text-[#F85606] hover:underline"
             >
               Privacy Policy
             </Link>

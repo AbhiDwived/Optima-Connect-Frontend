@@ -68,14 +68,14 @@ export default function BulkOrderPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="mb-6 text-xs sm:text-sm text-gray-500 flex items-center gap-1.5">
-          <Link href="/" className="hover:text-orange-600 transition-colors">Home</Link>
+          <Link href="/" className="hover:text-brand-600 transition-colors">Home</Link>
           <span className="text-gray-400">/</span>
           <span className="text-gray-900 font-medium">Bulk Order &amp; B2B RFQ</span>
         </nav>
 
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wider mb-3">
+          <span className="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-3">
             Optima Connect B2B Procurement Hub
           </span>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
@@ -89,12 +89,12 @@ export default function BulkOrderPage() {
         {/* 4-Step Process Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
           <div className="bg-white p-5 rounded-xl border border-gray-200/80 shadow-xs">
-            <div className="w-9 h-9 rounded-lg bg-orange-500/10 text-orange-600 font-bold flex items-center justify-center mb-3">1</div>
+            <div className="w-9 h-9 rounded-lg bg-brand-500/10 text-brand-600 font-bold flex items-center justify-center mb-3">1</div>
             <h2 className="text-base font-bold text-gray-900 mb-1">Submit Requirement</h2>
             <p className="text-xs text-gray-600 leading-relaxed">Fill out the quick RFQ form below or send your Bill of Quantities (BoQ) via WhatsApp.</p>
           </div>
           <div className="bg-white p-5 rounded-xl border border-gray-200/80 shadow-xs">
-            <div className="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-600 font-bold flex items-center justify-center mb-3">2</div>
+            <div className="w-9 h-9 rounded-lg bg-navy-500/10 text-navy-600 font-bold flex items-center justify-center mb-3">2</div>
             <h2 className="text-base font-bold text-gray-900 mb-1">Verified Quotes</h2>
             <p className="text-xs text-gray-600 leading-relaxed">Receive volume-tiered wholesale quotes directly from authorized brand distributors.</p>
           </div>
@@ -104,18 +104,18 @@ export default function BulkOrderPage() {
             <p className="text-xs text-gray-600 leading-relaxed">Get compliant 18% or 28% GST tax invoices with HSN codes to claim full Input Tax Credit (ITC).</p>
           </div>
           <div className="bg-white p-5 rounded-xl border border-gray-200/80 shadow-xs">
-            <div className="w-9 h-9 rounded-lg bg-purple-500/10 text-purple-600 font-bold flex items-center justify-center mb-3">4</div>
+            <div className="w-9 h-9 rounded-lg bg-navy-500/10 text-navy-600 font-bold flex items-center justify-center mb-3">4</div>
             <h2 className="text-base font-bold text-gray-900 mb-1">Doorstep Dispatch</h2>
             <p className="text-xs text-gray-600 leading-relaxed">Inspected, insured bulk cargo dispatch delivering directly to your site or warehouse.</p>
           </div>
         </div>
 
         {/* WhatsApp Fast-Track Banner */}
-        <div className="mb-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
+        <div className="mb-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-900 via-navy-900 to-gray-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">Fastest Response (Under 15 Mins)</span>
             <h2 className="text-lg sm:text-xl font-bold text-white mt-1">Need an Immediate Bulk Quote or Have a BoQ?</h2>
-            <p className="text-xs sm:text-sm text-slate-300 mt-0.5">Chat directly with our B2B procurement specialists on WhatsApp (+91 9818230418).</p>
+            <p className="text-xs sm:text-sm text-gray-300 mt-0.5">Chat directly with our B2B procurement specialists on WhatsApp (+91 9818230418).</p>
           </div>
           <a
             href={`https://wa.me/919818230418?text=${whatsappMsg}`}
@@ -143,37 +143,37 @@ export default function BulkOrderPage() {
               <h3 className="text-base font-bold text-gray-900 mb-3">Popular B2B Wholesale Categories</h3>
               <ul className="divide-y divide-gray-100 text-xs sm:text-sm">
                 <li>
-                  <Link href="/category/drill-machines" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-orange-600 transition-colors font-medium">
+                  <Link href="/category/drill-machines" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-brand-600 transition-colors font-medium">
                     <span>Power Tools &amp; Drill Machines</span>
                     <span className="text-gray-400">→</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/category/clamp-meter" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-orange-600 transition-colors font-medium">
+                  <Link href="/category/clamp-meter" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-brand-600 transition-colors font-medium">
                     <span>Digital Clamp Meters &amp; True RMS</span>
                     <span className="text-gray-400">→</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/category/thermal-imager" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-orange-600 transition-colors font-medium">
+                  <Link href="/category/thermal-imager" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-brand-600 transition-colors font-medium">
                     <span>Thermal Imagers &amp; Cameras</span>
                     <span className="text-gray-400">→</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/category/soldering-station" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-orange-600 transition-colors font-medium">
+                  <Link href="/category/soldering-station" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-brand-600 transition-colors font-medium">
                     <span>Soldering Stations &amp; SMD Rework</span>
                     <span className="text-gray-400">→</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/category/wire-connectors" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-orange-600 transition-colors font-medium">
+                  <Link href="/category/wire-connectors" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-brand-600 transition-colors font-medium">
                     <span>Wire Joint Connectors &amp; Terminals</span>
                     <span className="text-gray-400">→</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/category/bosch-spare-parts" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-orange-600 transition-colors font-medium">
+                  <Link href="/category/bosch-spare-parts" className="py-2.5 flex items-center justify-between text-gray-700 hover:text-brand-600 transition-colors font-medium">
                     <span>Bosch Power Tool Spare Parts</span>
                     <span className="text-gray-400">→</span>
                   </Link>
@@ -181,8 +181,8 @@ export default function BulkOrderPage() {
               </ul>
             </div>
 
-            <div className="bg-orange-50/60 p-5 rounded-2xl border border-orange-200/70 text-xs text-gray-700">
-              <h4 className="font-bold text-orange-950 mb-1 text-sm">Corporate &amp; Institutional Procurement</h4>
+            <div className="bg-brand-50/60 p-5 rounded-2xl border border-brand-200/70 text-xs text-gray-700">
+              <h4 className="font-bold text-brand-950 mb-1 text-sm">Corporate &amp; Institutional Procurement</h4>
               <p className="leading-relaxed">
                 We support formal vendor onboarding, purchase orders (PO), vendor code generation, and enterprise credit terms for qualified educational labs, defense contractors, and large OEMs.
               </p>

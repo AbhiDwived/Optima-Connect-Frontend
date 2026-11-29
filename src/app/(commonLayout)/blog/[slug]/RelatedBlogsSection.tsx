@@ -53,19 +53,19 @@ export default async function RelatedBlogsSection({ currentSlug }: RelatedBlogsS
   if (relatedBlogs.length === 0) return null;
 
   return (
-    <section className="my-16 pt-10 border-t border-slate-200">
-      <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200">
+    <section className="my-16 pt-10 border-t border-gray-200">
+      <div className="flex items-center justify-between mb-8 pb-4 border-b border-gray-200">
         <div>
           <h3 className="text-xl sm:text-2xl font-bold text-[#0A3D62]">
             Related Buying Guides & Articles
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
             Stay updated with our latest industrial equipment reviews and maintenance tips
           </p>
         </div>
         <Link
           href="/blog"
-          className="text-xs sm:text-sm font-semibold text-accent-orange-dark hover:text-orange-800 flex items-center gap-1 transition"
+          className="text-xs sm:text-sm font-semibold text-accent-orange-dark hover:text-brand-800 flex items-center gap-1 transition"
         >
           View All <ArrowRight className="w-4 h-4" />
         </Link>
@@ -76,9 +76,9 @@ export default async function RelatedBlogsSection({ currentSlug }: RelatedBlogsS
           <Link
             key={b._id}
             href={`/blog/${b.slug}`}
-            className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition group flex flex-col"
+            className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-200 transition group flex flex-col"
           >
-            <div className="relative w-full h-48 bg-slate-900 overflow-hidden">
+            <div className="relative w-full h-48 bg-gray-900 overflow-hidden">
               {b.featuredImage ? (
                 <Image
                   src={getOptimizedImageUrl(b.featuredImage, "600")}
@@ -89,7 +89,7 @@ export default async function RelatedBlogsSection({ currentSlug }: RelatedBlogsS
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-slate-600">
+                <div className="w-full h-full flex items-center justify-center text-gray-600">
                   <BookText className="w-8 h-8" />
                 </div>
               )}
@@ -100,17 +100,17 @@ export default async function RelatedBlogsSection({ currentSlug }: RelatedBlogsS
               )}
             </div>
             <div className="p-5 flex flex-col flex-1">
-              <h4 className="font-bold text-slate-900 group-hover:text-[#0A3D62] transition-colors line-clamp-2 text-base mb-2">
+              <h4 className="font-bold text-gray-900 group-hover:text-[#0A3D62] transition-colors line-clamp-2 text-base mb-2">
                 {b.title}
               </h4>
               {b.excerpt && (
-                <p className="text-xs text-slate-500 line-clamp-3 mb-4 flex-1">
+                <p className="text-xs text-gray-500 line-clamp-3 mb-4 flex-1">
                   {b.excerpt}
                 </p>
               )}
-              <div className="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100 mt-auto">
+              <div className="flex items-center justify-between text-xs text-gray-400 pt-3 border-t border-gray-100 mt-auto">
                 <span className="flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#ff6600]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#f85606]" />
                   {formatDate(b.publishedAt || b.createdAt)}
                 </span>
                 <span className="text-accent-orange-dark font-semibold group-hover:translate-x-1 transition-transform flex items-center gap-1">

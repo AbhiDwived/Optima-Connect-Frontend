@@ -59,7 +59,7 @@ const ContactUs = () => {
           aria-label="Breadcrumb"
           className="text-xs sm:text-sm text-gray-500 mb-6 flex items-center gap-1.5"
         >
-          <Link href="/" className="hover:text-orange-600 transition-colors">
+          <Link href="/" className="hover:text-brand-600 transition-colors">
             Home
           </Link>
           <span className="text-gray-400">/</span>
@@ -71,10 +71,10 @@ const ContactUs = () => {
         </h1>
 
         {/* Anti-Fraud / Official Communication Advisory */}
-        <div className="mb-6 rounded-xl bg-blue-50 border border-blue-200 p-4 text-xs sm:text-sm text-blue-900 flex items-start gap-3 shadow-sm">
+        <div className="mb-6 rounded-xl bg-navy-50 border border-navy-200 p-4 text-xs sm:text-sm text-navy-900 flex items-start gap-3 shadow-sm">
           <span className="text-lg shrink-0">🛡️</span>
           <div>
-            <span className="font-semibold">Safe Procurement Warning:</span> Official Optima Connect payment links, quotes, and proforma invoices are shared only from official <span className="font-semibold text-blue-950">@optimaconnect.in</span> email IDs or via our verified phone/WhatsApp <span className="font-semibold text-blue-950">+91 9818230418</span>. We never ask for UPI PINs, passwords, or personal bank account transfers.
+            <span className="font-semibold">Safe Procurement Warning:</span> Official Optima Connect payment links, quotes, and proforma invoices are shared only from official <span className="font-semibold text-navy-950">@optimaconnect.in</span> email IDs or via our verified phone/WhatsApp <span className="font-semibold text-navy-950">+91 9818230418</span>. We never ask for UPI PINs, passwords, or personal bank account transfers.
           </div>
         </div>
 
@@ -88,7 +88,7 @@ const ContactUs = () => {
                 >
                   Name
                 </label>
-                <div className="flex items-center border border-gray-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-orange-500 focus-within:border-orange-500">
+                <div className="flex items-center border border-gray-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500">
                   <div className="px-3 text-gray-500">
                     <User className="w-5 h-5" />
                   </div>
@@ -113,7 +113,7 @@ const ContactUs = () => {
                   >
                     Email
                   </label>
-                  <div className="flex items-center border border-gray-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-orange-500 focus-within:border-orange-500">
+                  <div className="flex items-center border border-gray-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500">
                     <div className="px-3 text-gray-500">
                       <Mail className="w-5 h-5" />
                     </div>
@@ -137,7 +137,7 @@ const ContactUs = () => {
                   >
                     Phone / WhatsApp Number
                   </label>
-                  <div className="flex items-center border border-gray-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-orange-500 focus-within:border-orange-500">
+                  <div className="flex items-center border border-gray-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500">
                     <div className="px-3 text-gray-500">
                       <Phone className="w-5 h-5" />
                     </div>
@@ -162,7 +162,7 @@ const ContactUs = () => {
                 >
                   Message
                 </label>
-                <div className="flex items-start border border-gray-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-orange-500 focus-within:border-orange-500">
+                <div className="flex items-start border border-gray-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500">
                   <div className="px-3 pt-3 text-gray-500">
                     <MessageCircle className="w-5 h-5" />
                   </div>
@@ -187,7 +187,7 @@ const ContactUs = () => {
 
               <button
                 type="submit"
-                className="w-full mt-4 py-3 bg-orange-500 text-white font-semibold rounded-md hover:bg-orange-600 transition"
+                className="w-full mt-4 py-3 bg-brand-500 text-white font-semibold rounded-md hover:bg-brand-600 transition"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Submitting..." : "Send Message"}

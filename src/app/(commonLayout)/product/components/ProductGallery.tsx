@@ -37,7 +37,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
       <div className="flex flex-row gap-2.5 sm:gap-4 items-start w-full">
         {/* Main Product Image (Left) */}
         <div className="flex-1 min-w-0">
-          <div className="relative w-full h-72 sm:h-96 md:h-[460px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs group flex items-center justify-center p-2">
+          <div className="relative w-full h-72 sm:h-96 md:h-[460px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs group flex items-center justify-center p-2">
             <Image
               src={selectedImage && !failed.has(selectedImage) ? getOptimizedImageUrl(selectedImage, "600") : "/placeholder-product.svg"}
               alt={mainAltText}
@@ -70,7 +70,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
             />
             <button
               onClick={() => setShowImageModal(true)}
-              className="absolute top-3 right-3 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 bg-white/90 hover:bg-white rounded-full shadow-xs border border-slate-200 text-slate-700 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+              className="absolute top-3 right-3 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 bg-white/90 hover:bg-white rounded-full shadow-xs border border-gray-200 text-gray-700 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
               aria-label="Zoom product image"
             >
               <HiMagnifyingGlassPlus className="w-5 h-5" />
@@ -80,7 +80,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
 
         {/* Extra Images Column (Right) */}
         {allImages.length > 1 && (
-          <div className="flex flex-col gap-2 sm:gap-2.5 overflow-y-auto max-h-72 sm:max-h-96 md:max-h-[460px] w-14 sm:w-20 shrink-0 pb-1 touch-pan-y overscroll-contain [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-200 hover:[&::-webkit-scrollbar-thumb]:bg-slate-300">
+          <div className="flex flex-col gap-2 sm:gap-2.5 overflow-y-auto max-h-72 sm:max-h-96 md:max-h-[460px] w-14 sm:w-20 shrink-0 pb-1 touch-pan-y overscroll-contain [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-gray-200 hover:[&::-webkit-scrollbar-thumb]:bg-gray-300">
             {allImages.map((image, index) => {
               const thumbAlt = getProductAltText({ name: productName, brand, category }, { context: 'thumbnail', index });
               const thumbTitle = getProductImageTitle({ name: productName, brand, category }, { context: 'thumbnail', index });
@@ -92,8 +92,8 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
                   onMouseEnter={() => onSelectImage(image)}
                   className={`relative w-14 h-14 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 transition-all duration-200 shrink-0 cursor-pointer bg-white p-1 flex items-center justify-center ${
                     selectedImage === image
-                      ? "border-orange-600 ring-2 ring-orange-500/30 shadow-xs"
-                      : "border-slate-200 hover:border-slate-400 opacity-80 hover:opacity-100"
+                      ? "border-brand-600 ring-2 ring-brand-500/30 shadow-xs"
+                      : "border-gray-200 hover:border-gray-400 opacity-80 hover:opacity-100"
                   }`}
                   aria-label={`View product image ${index + 1}`}
                 >

@@ -494,11 +494,11 @@ export default async function BrandProductsPage({
           aria-label="Breadcrumb"
           className="px-4 py-1 text-xs text-gray-500 flex flex-wrap items-center gap-1"
         >
-          <Link href="/" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-orange-600 transition-colors">
+          <Link href="/" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-brand-600 transition-colors">
             Home
           </Link>
           <span className="text-gray-400 py-2.5 inline-flex items-center">/</span>
-          <Link href="/brand" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-orange-600 transition-colors">
+          <Link href="/brand" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-brand-600 transition-colors">
             Brands
           </Link>
           <span className="text-gray-400 py-2.5 inline-flex items-center">/</span>
@@ -582,7 +582,7 @@ export default async function BrandProductsPage({
                         key={catName}
                         href={`/category/${slugify(catName)}`}
                         prefetch={false}
-                        className="shrink-0 whitespace-nowrap inline-flex items-center px-3 py-1.5 sm:px-3.5 sm:py-2.5 sm:min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
+                        className="shrink-0 whitespace-nowrap inline-flex items-center px-3 py-1.5 sm:px-3.5 sm:py-2.5 sm:min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-brand-100 hover:text-brand-700 transition-colors border border-gray-200"
                       >
                         {catName}
                       </Link>
@@ -606,7 +606,7 @@ export default async function BrandProductsPage({
                           <Link
                             href={buildBrandUrl(slug, page - 1)}
                             prefetch={false}
-                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium"
                           >
                             Previous
                           </Link>
@@ -630,7 +630,7 @@ export default async function BrandProductsPage({
                             <span
                               key={p}
                               aria-current="page"
-                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg bg-orange-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
+                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg bg-brand-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
                             >
                               {p}
                             </span>
@@ -639,7 +639,7 @@ export default async function BrandProductsPage({
                               key={p}
                               href={buildBrandUrl(slug, p)}
                               prefetch={false}
-                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium"
                             >
                               {p}
                             </Link>
@@ -650,7 +650,7 @@ export default async function BrandProductsPage({
                           <Link
                             href={buildBrandUrl(slug, page + 1)}
                             prefetch={false}
-                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium"
                           >
                             Next
                           </Link>

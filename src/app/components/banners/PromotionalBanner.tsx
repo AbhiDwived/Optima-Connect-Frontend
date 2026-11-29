@@ -58,7 +58,7 @@ const PromotionalBanner: React.FC = () => {
   if (banner.startDate && new Date(banner.startDate).getTime() > new Date().getTime()) return null;
 
   return (
-    <div className="relative bg-gradient-to-r from-orange-500 to-red-600 rounded-lg overflow-hidden mb-6 min-h-[300px]">
+    <div className="relative bg-gradient-to-r from-brand-500 to-red-600 rounded-lg overflow-hidden mb-6 min-h-[300px]">
       <BannerImageOptimized
         src={banner.imageUrl}
         alt={banner.title}

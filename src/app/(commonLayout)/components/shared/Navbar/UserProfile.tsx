@@ -123,7 +123,7 @@ const UserProfile = () => {
       <button
         onClick={handleToggle}
         tabIndex={0}
-        className="flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-full border-2 border-white bg-[#ff6600] overflow-hidden hover:bg-[#e55a00] transition shrink-0 cursor-pointer"
+        className="flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-full border-2 border-white bg-[#f85606] overflow-hidden hover:bg-[#c24500] transition shrink-0 cursor-pointer"
         aria-label="User menu"
       >
         {mounted && user?.photo ? (
@@ -158,7 +158,7 @@ const UserProfile = () => {
                   onClick={handleLinkClick}
                   className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
                 >
-                  <UserCheck className="w-5 h-5 text-[#EA580C]" />
+                  <UserCheck className="w-5 h-5 text-[#C24500]" />
                   Profile
                 </Link>
               </li>
@@ -172,7 +172,7 @@ const UserProfile = () => {
                       onClick={handleLinkClick}
                       className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
                     >
-                      <LayoutDashboardIcon className="w-5 h-5 text-[#EA580C]" />
+                      <LayoutDashboardIcon className="w-5 h-5 text-[#C24500]" />
                       Dashboard
                     </Link>
                   </li>
@@ -189,7 +189,7 @@ const UserProfile = () => {
                       onClick={handleLinkClick}
                       className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
                     >
-                      <ShoppingBasket className="w-5 h-5 text-[#EA580C]" />
+                      <ShoppingBasket className="w-5 h-5 text-[#C24500]" />
                       Product
                     </Link>
                   </li>
@@ -201,7 +201,7 @@ const UserProfile = () => {
                   onClick={handleLogout}
                   className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
                 >
-                  <LogOut className="w-5 h-5 text-[#EA580C]" />
+                  <LogOut className="w-5 h-5 text-[#C24500]" />
                   Logout
                 </button>
               </li>
@@ -215,7 +215,7 @@ const UserProfile = () => {
                   onClick={handleLinkClick}
                   className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
                 >
-                  <LogIn className="w-5 h-5 text-[#EA580C]" />
+                  <LogIn className="w-5 h-5 text-[#C24500]" />
                   Login
                 </Link>
               </li>
@@ -226,7 +226,7 @@ const UserProfile = () => {
                   onClick={handleLinkClick}
                   className="hover:bg-gray-100 p-2 rounded-lg flex items-center gap-2"
                 >
-                  <UserPlus className="w-5 h-5 text-[#EA580C]" />
+                  <UserPlus className="w-5 h-5 text-[#C24500]" />
                   Register
                 </Link>
               </li>

@@ -7,12 +7,12 @@ import { getOptimizedImageUrl } from "@/lib/utils/imageUrlHelper";
 const BlogDetails = ({ blog }: any) => {
   return (
     <div className="w-2/3 rounded-xl bg-white shadow-xl mx-auto">
-      <p className="flex items-center justify-center mx-auto text-accent-orange-dark bg-cyan-100 w-44 px-2 py-1 rounded-full">
+      <p className="flex items-center justify-center mx-auto text-accent-orange-dark bg-navy-100 w-44 px-2 py-1 rounded-full">
         <FaCalendar className="mr-2" />
         {blog.publish_date}
       </p>
       <h2 className="text-center text-4xl my-5">{blog.title}</h2>
-      <div className="flex items-center justify-center bg-slate-100 mb-5 py-5 rounded-lg text-2xl">
+      <div className="flex items-center justify-center bg-gray-100 mb-5 py-5 rounded-lg text-2xl">
         <div className="w-8 mr-1 rounded-full overflow-hidden">
           <Image
             src="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"

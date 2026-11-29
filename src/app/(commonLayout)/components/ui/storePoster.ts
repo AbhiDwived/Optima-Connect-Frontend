@@ -103,8 +103,8 @@ export async function downloadStorePoster({
 
   const bandHeight = 260;
   const gradient = ctx.createLinearGradient(0, 0, width, bandHeight);
-  gradient.addColorStop(0, "#f97316");
-  gradient.addColorStop(1, "#ea580c");
+  gradient.addColorStop(0, "#f85606");
+  gradient.addColorStop(1, "#c24500");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, width, bandHeight);
 
@@ -133,7 +133,7 @@ export async function downloadStorePoster({
     );
   }
   ctx.restore();
-  ctx.strokeStyle = "#f97316";
+  ctx.strokeStyle = "#f85606";
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.arc(logoCenterX, logoCenterY, logoRadius, 0, Math.PI * 2);
@@ -198,7 +198,7 @@ export async function downloadStorePoster({
   ctx.stroke();
 
   footerY += 40;
-  ctx.fillStyle = "#f97316";
+  ctx.fillStyle = "#f85606";
   ctx.font = "18px sans-serif";
   wrapCanvasText(ctx, currentUrl, width / 2, footerY, width - 160, 24);
 

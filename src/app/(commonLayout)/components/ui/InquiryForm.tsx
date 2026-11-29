@@ -130,7 +130,7 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
 
   const modalJSX = (
     <div
-      className="fixed inset-0 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs animate-fadeIn"
+      className="fixed inset-0 flex items-center justify-center p-4 bg-gray-900/70 backdrop-blur-xs animate-fadeIn"
       onClick={onClose}
       style={{
         position: 'fixed',
@@ -150,7 +150,7 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
       >
         <div className="flex justify-between items-start mb-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 mb-1.5">
               <span>🏢 B2B Wholesale & RFQ</span>
             </div>
             <h2 className="text-lg font-bold text-gray-900">Get Best Quote</h2>
@@ -180,7 +180,7 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none"
+                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
               />
               <input
                 type="tel"
@@ -188,7 +188,7 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
                 required
                 value={formData.phone}
                 onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none"
+                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
               />
             </div>
 
@@ -199,7 +199,7 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
-                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none"
+                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
               />
               <input
                 type="number"
@@ -208,7 +208,7 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
                 min="1"
                 value={formData.quantity}
                 onChange={(e) => setFormData({...formData, quantity: e.target.value})}
-                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none"
+                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
               />
             </div>
 
@@ -218,14 +218,14 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
                 placeholder="Company / Business Name (Optional)"
                 value={formData.companyName}
                 onChange={(e) => setFormData({...formData, companyName: e.target.value})}
-                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none"
+                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
               />
               <input
                 type="text"
                 placeholder="GSTIN for Invoice (Optional)"
                 value={formData.gstin}
                 onChange={(e) => setFormData({...formData, gstin: e.target.value.toUpperCase()})}
-                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none uppercase"
+                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none uppercase"
               />
             </div>
 
@@ -234,7 +234,7 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
               rows={2}
               value={formData.message}
               onChange={(e) => setFormData({...formData, message: e.target.value})}
-              className="w-full p-2.5 border border-gray-300 rounded-lg text-sm resize-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none"
+              className="w-full p-2.5 border border-gray-300 rounded-lg text-sm resize-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
             />
           </div>
           
@@ -250,7 +250,7 @@ const InquiryForm = ({ isOpen, onClose, product }: InquiryFormProps) => {
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 py-2.5 px-4 bg-orange-600 text-white rounded-lg text-sm font-medium hover:bg-orange-700 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              className="flex-1 py-2.5 px-4 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
               {submitting ? 'Sending...' : 'Send Inquiry'}
             </button>

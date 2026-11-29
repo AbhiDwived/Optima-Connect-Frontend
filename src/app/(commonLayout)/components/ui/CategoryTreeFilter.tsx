@@ -63,11 +63,11 @@ export default function CategoryTreeFilter({
   const open = tree.find((m) => m.slug === openSlug) || null;
 
   const row = (active: boolean) =>
-    `flex items-center gap-2 rounded-lg px-1.5 py-1 min-w-0 transition-colors ${active ? "bg-orange-50" : "hover:bg-gray-50"}`;
+    `flex items-center gap-2 rounded-lg px-1.5 py-1 min-w-0 transition-colors ${active ? "bg-brand-50" : "hover:bg-gray-50"}`;
   const dot = (active: boolean) =>
-    `shrink-0 w-3.5 h-3.5 rounded-full border ${active ? "border-orange-600 bg-orange-600 ring-2 ring-inset ring-white" : "border-gray-400 bg-white"}`;
+    `shrink-0 w-3.5 h-3.5 rounded-full border ${active ? "border-brand-600 bg-brand-600 ring-2 ring-inset ring-white" : "border-gray-400 bg-white"}`;
   const text = (active: boolean) =>
-    `text-sm truncate min-w-0 flex-1 ${active ? "text-orange-700 font-semibold" : "text-gray-700"}`;
+    `text-sm truncate min-w-0 flex-1 ${active ? "text-brand-700 font-semibold" : "text-gray-700"}`;
 
   return (
     <div className="flex flex-col shrink-0 rounded-xl border border-gray-100 p-2">
@@ -103,7 +103,7 @@ export default function CategoryTreeFilter({
           <button
             type="button"
             onClick={() => setOpenSlug(null)}
-            className="flex items-center gap-1 px-1.5 py-1 text-xs font-semibold text-accent-orange-dark hover:text-orange-800"
+            className="flex items-center gap-1 px-1.5 py-1 text-xs font-semibold text-accent-orange-dark hover:text-brand-800"
           >
             <ChevronLeft className="w-3.5 h-3.5" /> All Categories
           </button>

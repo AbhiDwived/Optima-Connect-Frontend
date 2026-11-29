@@ -21,7 +21,7 @@ const AddressesPage = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#F6550C] mx-auto mb-2"></div>
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#F85606] mx-auto mb-2"></div>
           <p className="text-gray-600">Loading...</p>
         </div>
       </div>
@@ -33,7 +33,7 @@ const AddressesPage = () => {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-800 mb-4">Please Login</h1>
-          <Link href="/login" className="text-blue-600 hover:underline">
+          <Link href="/login" className="text-navy-600 hover:underline">
             Go to Login
           </Link>
         </div>
@@ -47,7 +47,7 @@ const AddressesPage = () => {
         <div className="lg:hidden mb-4">
           <div className="bg-white rounded-lg shadow-sm p-4 flex items-center justify-between border border-gray-200">
             <div className="flex items-center">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#F6550C] to-[#EA580C] rounded-full flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-[#F85606] to-[#C24500] rounded-full flex items-center justify-center mr-3">
                 <User className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -58,7 +58,7 @@ const AddressesPage = () => {
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              className="p-2 hover:bg-[#F6550C]/10 rounded-md text-[#0A3D62]"
+              className="p-2 hover:bg-[#F85606]/10 rounded-md text-[#0A3D62]"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

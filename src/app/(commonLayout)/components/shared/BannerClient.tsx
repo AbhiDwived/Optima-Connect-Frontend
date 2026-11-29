@@ -48,7 +48,7 @@ const BannerContent = () => {
       <div className="flex flex-wrap justify-center gap-4 mb-6 sm:mb-8">
         <a
           href="/products"
-          className="inline-block px-8 sm:px-10 py-4 bg-gradient-to-r from-[#F85606] to-[#E14003] text-white rounded-full text-sm sm:text-xl font-semibold transition-transform transform hover:scale-105 hover:shadow-lg"
+          className="inline-block px-8 sm:px-10 py-4 bg-gradient-to-r from-[#F85606] to-[#C24500] text-white rounded-full text-sm sm:text-xl font-semibold transition-transform transform hover:scale-105 hover:shadow-lg"
         >
           <ShinyText
             text="Get Quote"

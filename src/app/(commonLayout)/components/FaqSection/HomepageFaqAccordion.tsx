@@ -57,7 +57,7 @@ export default function HomepageFaqAccordion({ faqs }: { faqs: HomepageFaqEntry[
                     key={segIndex}
                     href={segment.href}
                     style={{ textDecoration: "underline" }}
-                    className="font-bold text-[#003B73] underline underline-offset-4 decoration-[#003B73] hover:text-[#002040] transition-colors"
+                    className="font-bold text-[#0A3D62] underline underline-offset-4 decoration-[#0A3D62] hover:text-[#002040] transition-colors"
                   >
                     {segment.text}
                   </Link>

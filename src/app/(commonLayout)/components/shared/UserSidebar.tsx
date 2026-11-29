@@ -32,8 +32,8 @@ const UserSidebar = ({ isOpen, setIsOpen, selectedSection, setSelectedSection }:
   ];
 
   const linkStyle = (href: string) =>
-    `flex items-center px-3 py-2 text-sm text-[#0A3D62] hover:bg-[#F6550C]/10 rounded-md transition-colors ${
-      pathname === href ? "bg-[#F6550C]/10 text-[#F6550C]" : ""
+    `flex items-center px-3 py-2 text-sm text-[#0A3D62] hover:bg-[#F85606]/10 rounded-md transition-colors ${
+      pathname === href ? "bg-[#F85606]/10 text-[#F85606]" : ""
     }`;
 
   return (
@@ -53,7 +53,7 @@ const UserSidebar = ({ isOpen, setIsOpen, selectedSection, setSelectedSection }:
         
         <div className="mb-6 hidden lg:block">
           <div className="flex items-center mb-2">
-            <div className="w-12 h-12 bg-gradient-to-br from-[#F6550C] to-[#EA580C] rounded-full flex items-center justify-center mr-3">
+            <div className="w-12 h-12 bg-gradient-to-br from-[#F85606] to-[#C24500] rounded-full flex items-center justify-center mr-3">
               <User className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -67,7 +67,7 @@ const UserSidebar = ({ isOpen, setIsOpen, selectedSection, setSelectedSection }:
           <button
             onClick={() => setIsOpen(false)}
             aria-label="Close menu"
-            className="p-2 hover:bg-[#F6550C]/10 rounded-md text-[#0A3D62]"
+            className="p-2 hover:bg-[#F85606]/10 rounded-md text-[#0A3D62]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -93,7 +93,7 @@ const UserSidebar = ({ isOpen, setIsOpen, selectedSection, setSelectedSection }:
                     className={linkStyle(item.href)}
                     onClick={() => setIsOpen(false)}
                   >
-                    <item.icon className="w-4 h-4 mr-3 text-[#F6550C]" />
+                    <item.icon className="w-4 h-4 mr-3 text-[#F85606]" />
                     {item.label}
                   </Link>
                 ) : (
@@ -108,11 +108,11 @@ const UserSidebar = ({ isOpen, setIsOpen, selectedSection, setSelectedSection }:
                     }}
                     className={`w-full flex items-center px-3 py-2 text-sm rounded-md transition-colors ${
                       selectedSection === item.id
-                        ? "bg-[#F6550C]/10 text-[#F6550C] border-r-2 border-[#F6550C]"
-                        : "text-[#0A3D62] hover:bg-[#F6550C]/10"
+                        ? "bg-[#F85606]/10 text-[#F85606] border-r-2 border-[#F85606]"
+                        : "text-[#0A3D62] hover:bg-[#F85606]/10"
                     }`}
                   >
-                    <item.icon className="w-4 h-4 mr-3 text-[#F6550C]" />
+                    <item.icon className="w-4 h-4 mr-3 text-[#F85606]" />
                     {item.label}
                   </button>
                 )}

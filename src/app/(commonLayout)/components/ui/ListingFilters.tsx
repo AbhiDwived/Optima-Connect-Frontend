@@ -164,7 +164,7 @@ export default function ListingFilters({
 
   const visibleBrands = showAllBrands ? brandList : brandList.slice(0, 15);
   const row = (active: boolean) =>
-    `flex items-center gap-2 cursor-pointer rounded-lg px-1.5 py-1 min-w-0 transition-colors ${active ? "bg-orange-50" : "hover:bg-gray-50"}`;
+    `flex items-center gap-2 cursor-pointer rounded-lg px-1.5 py-1 min-w-0 transition-colors ${active ? "bg-brand-50" : "hover:bg-gray-50"}`;
 
   return (
     <div className="flex flex-col gap-2.5">
@@ -176,7 +176,7 @@ export default function ListingFilters({
             <Filter size={16} className="text-accent-orange-dark" /> Filters
           </h2>
         )}
-        <button onClick={clearAll} className="text-xs font-semibold text-accent-orange-dark hover:text-orange-800 transition-colors">
+        <button onClick={clearAll} className="text-xs font-semibold text-accent-orange-dark hover:text-brand-800 transition-colors">
           Clear All
         </button>
       </div>
@@ -196,7 +196,7 @@ export default function ListingFilters({
           <div className="flex justify-between items-center shrink-0 mb-1 px-1">
             <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">Brand</p>
             {(value.brands || []).length > 0 && (
-              <button onClick={() => go({ brands: [] })} className="text-xs font-semibold text-accent-orange-dark hover:text-orange-800 transition-colors">
+              <button onClick={() => go({ brands: [] })} className="text-xs font-semibold text-accent-orange-dark hover:text-brand-800 transition-colors">
                 Clear
               </button>
             )}
@@ -207,7 +207,7 @@ export default function ListingFilters({
               const active = selectedBrandKeys.has(brandKey(brand.name));
               return (
                 <label key={brand.slug || brand.name} className={row(active)}>
-                  <input type="checkbox" checked={active} onChange={() => toggleBrand(brand)} className="shrink-0 accent-orange-600" />
+                  <input type="checkbox" checked={active} onChange={() => toggleBrand(brand)} className="shrink-0 accent-brand-600" />
                   {brand.logo?.startsWith("http") && (
                     <Image
                       src={getOptimizedImageUrl(brand.logo, "400")}
@@ -217,7 +217,7 @@ export default function ListingFilters({
                       className="w-5 h-5 rounded-full object-cover shrink-0 border border-gray-100"
                     />
                   )}
-                  <span className={`text-sm truncate min-w-0 flex-1 ${active ? "text-orange-700 font-semibold" : "text-gray-700"}`}>
+                  <span className={`text-sm truncate min-w-0 flex-1 ${active ? "text-brand-700 font-semibold" : "text-gray-700"}`}>
                     {brand.name}
                   </span>
                   {brand.count ? <span className="text-xs text-gray-400 shrink-0">{brand.count}</span> : null}
@@ -252,7 +252,7 @@ export default function ListingFilters({
             placeholder="Min"
             value={minInput}
             onChange={(e) => setMinInput(e.target.value)}
-            className="w-1/2 px-2 py-1 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+            className="w-1/2 px-2 py-1 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
           />
           <span className="text-gray-300 text-sm shrink-0">–</span>
           <input
@@ -261,7 +261,7 @@ export default function ListingFilters({
             placeholder="Max"
             value={maxInput}
             onChange={(e) => setMaxInput(e.target.value)}
-            className="w-1/2 px-2 py-1 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+            className="w-1/2 px-2 py-1 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
           />
         </div>
         <button
@@ -279,8 +279,8 @@ export default function ListingFilters({
           { label: "New Arrivals", checked: !!value.newArrival, key: "newArrival" as const },
         ].map(({ label, checked, key }) => (
           <label key={label} className={row(checked)}>
-            <input type="checkbox" checked={checked} onChange={() => go({ [key]: !checked })} className="shrink-0 accent-orange-600" />
-            <span className={`text-sm ${checked ? "text-orange-700 font-semibold" : "text-gray-700"}`}>{label}</span>
+            <input type="checkbox" checked={checked} onChange={() => go({ [key]: !checked })} className="shrink-0 accent-brand-600" />
+            <span className={`text-sm ${checked ? "text-brand-700 font-semibold" : "text-gray-700"}`}>{label}</span>
           </label>
         ))}
       </div>

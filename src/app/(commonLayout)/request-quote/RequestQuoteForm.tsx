@@ -169,7 +169,7 @@ const RequestQuoteForm = () => {
         )}
 
         <div className="pt-2 border-t border-emerald-100 flex items-center justify-center gap-4 text-xs">
-          <a href="/my-inquiries" className="text-orange-600 hover:underline font-medium">
+          <a href="/my-inquiries" className="text-brand-600 hover:underline font-medium">
             View My Inquiries
           </a>
           <span className="text-gray-300">|</span>
@@ -239,7 +239,7 @@ const RequestQuoteForm = () => {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full py-3 px-4 bg-orange-600 text-white font-semibold rounded-lg hover:bg-orange-700 transition disabled:opacity-50"
+        className="w-full py-3 px-4 bg-brand-600 text-white font-semibold rounded-lg hover:bg-brand-700 transition disabled:opacity-50"
       >
         {status === "submitting" ? "Submitting..." : "Submit Request"}
       </button>

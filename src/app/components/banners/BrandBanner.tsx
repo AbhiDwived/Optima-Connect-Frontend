@@ -82,7 +82,7 @@ const BrandBanner: React.FC<BrandBannerProps> = ({
   const optimizedSrc = getOptimizedImageUrl(banner.imageUrl, "1600");
 
   const bannerContent = (
-    <div className="group relative w-full aspect-[4/1] min-h-[130px] sm:min-h-[170px] md:min-h-[220px] lg:min-h-[260px] max-h-[340px] rounded-xl overflow-hidden shadow-xs border border-gray-200/80 bg-slate-900 transition-shadow hover:shadow-md">
+    <div className="group relative w-full aspect-[4/1] min-h-[130px] sm:min-h-[170px] md:min-h-[220px] lg:min-h-[260px] max-h-[340px] rounded-xl overflow-hidden shadow-xs border border-gray-200/80 bg-gray-900 transition-shadow hover:shadow-md">
       <Image
         src={optimizedSrc}
         alt={banner.title || "Brand Banner"}
@@ -115,7 +115,7 @@ const BrandBanner: React.FC<BrandBannerProps> = ({
           )}
           {hasButtonText && hasButtonLink && (
             <div>
-              <span className="inline-block bg-white text-gray-900 text-xs sm:text-sm font-semibold px-4 sm:px-5 py-1.5 sm:py-2 rounded-lg shadow-sm group-hover:bg-orange-500 group-hover:text-white transition-colors duration-200">
+              <span className="inline-block bg-white text-gray-900 text-xs sm:text-sm font-semibold px-4 sm:px-5 py-1.5 sm:py-2 rounded-lg shadow-sm group-hover:bg-brand-500 group-hover:text-white transition-colors duration-200">
                 {banner.buttonText}
               </span>
             </div>

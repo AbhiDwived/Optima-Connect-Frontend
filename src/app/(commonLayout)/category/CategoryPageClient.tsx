@@ -203,7 +203,7 @@ export default function CategoryPageClient({
         aria-label="Breadcrumb"
         className="text-xs sm:text-sm text-gray-500 mb-3 sm:mb-4 flex items-center gap-1.5"
       >
-        <Link href="/" className="hover:text-orange-600 transition-colors">
+        <Link href="/" className="hover:text-brand-600 transition-colors">
           Home
         </Link>
         <span className="text-gray-400 select-none" aria-hidden="true">/</span>
@@ -250,12 +250,12 @@ export default function CategoryPageClient({
             {tree.map((main) => (
               <div key={main._id} className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base sm:text-lg font-bold text-[#0B3366]">
-                    <Link href={`/category/${main.slug}`} className="hover:text-orange-700">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0A3D62]">
+                    <Link href={`/category/${main.slug}`} className="hover:text-brand-700">
                       {main.name}
                     </Link>
                   </h3>
-                  <Link href={`/category/${main.slug}`} className="text-xs sm:text-sm font-semibold text-orange-700 hover:underline">
+                  <Link href={`/category/${main.slug}`} className="text-xs sm:text-sm font-semibold text-brand-700 hover:underline">
                     View all {main.productCount ? `(${main.productCount})` : ""} →
                   </Link>
                 </div>
@@ -264,7 +264,7 @@ export default function CategoryPageClient({
                     <Link
                       key={sub._id}
                       href={`/category/${sub.slug}`}
-                      className="group border rounded-lg bg-white shadow-xs hover:shadow-md transition flex flex-col items-center text-center p-2 sm:p-3 hover:border-orange-600"
+                      className="group border rounded-lg bg-white shadow-xs hover:shadow-md transition flex flex-col items-center text-center p-2 sm:p-3 hover:border-brand-600"
                     >
                       <div className="w-14 h-14 sm:w-20 sm:h-20 relative rounded-md overflow-hidden bg-gray-50">
                         <CategoryImage
@@ -276,7 +276,7 @@ export default function CategoryPageClient({
                           className="object-contain p-1 group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
-                      <span className="mt-1.5 text-xs sm:text-sm font-medium text-gray-800 group-hover:text-orange-700 transition truncate w-full block">
+                      <span className="mt-1.5 text-xs sm:text-sm font-medium text-gray-800 group-hover:text-brand-700 transition truncate w-full block">
                         {sub.name}
                       </span>
                     </Link>
@@ -306,7 +306,7 @@ export default function CategoryPageClient({
                   <Link
                     key={category._id}
                     href={`/category/${category.slug}`}
-                    className="group border rounded-lg bg-white shadow-xs sm:shadow-sm hover:shadow-md transition flex flex-col items-center text-center p-2 sm:p-3 hover:border-orange-600"
+                    className="group border rounded-lg bg-white shadow-xs sm:shadow-sm hover:shadow-md transition flex flex-col items-center text-center p-2 sm:p-3 hover:border-brand-600"
                   >
                     <div className="w-16 h-16 sm:w-24 sm:h-24 relative rounded-md overflow-hidden bg-gray-50">
                       <CategoryImage
@@ -320,7 +320,7 @@ export default function CategoryPageClient({
                         className="object-contain p-1 group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
-                    <span className="mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium text-gray-800 group-hover:text-orange-700 transition truncate w-full block">
+                    <span className="mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium text-gray-800 group-hover:text-brand-700 transition truncate w-full block">
                       {category.name}
                     </span>
                   </Link>
@@ -335,7 +335,7 @@ export default function CategoryPageClient({
                   {currentPage > 1 ? (
                     <Link
                       href={categoryPageUrl(currentPage - 1)}
-                      className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
+                      className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
                     >
                       Previous
                     </Link>
@@ -358,7 +358,7 @@ export default function CategoryPageClient({
                       <span
                         key={p}
                         aria-current="page"
-                        className="min-w-[36px] sm:min-w-[40px] min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-orange-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
+                        className="min-w-[36px] sm:min-w-[40px] min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-brand-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
                       >
                         {p}
                       </span>
@@ -366,7 +366,7 @@ export default function CategoryPageClient({
                       <Link
                         key={p}
                         href={categoryPageUrl(p as number)}
-                        className="min-w-[36px] sm:min-w-[40px] min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
+                        className="min-w-[36px] sm:min-w-[40px] min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
                       >
                         {p}
                       </Link>
@@ -376,7 +376,7 @@ export default function CategoryPageClient({
                   {currentPage < totalPages ? (
                     <Link
                       href={categoryPageUrl(currentPage + 1)}
-                      className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
+                      className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
                     >
                       Next
                     </Link>
@@ -416,12 +416,12 @@ export default function CategoryPageClient({
                   <h2 className="text-lg font-bold text-gray-900">{bottomTitle}</h2>
                   <p className="text-xs text-gray-500">Updated for Procurement Teams</p>
                 </div>
-                <span className="bg-orange-100 text-orange-800 text-xs font-semibold px-2.5 py-1 rounded-full">
+                <span className="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-1 rounded-full">
                   Verified Content
                 </span>
               </div>
               <div className="space-y-6 category-page-content">
-                <div className="space-y-3 border-l-2 border-orange-600 pl-4 w-full">
+                <div className="space-y-3 border-l-2 border-brand-600 pl-4 w-full">
                   <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">
                     What is this directory?
                   </h3>
@@ -439,7 +439,7 @@ export default function CategoryPageClient({
                     what they need without encountering dead listings.
                   </p>
                 </div>
-                <div className="space-y-3 border-l-2 border-orange-600 pl-4 w-full">
+                <div className="space-y-3 border-l-2 border-brand-600 pl-4 w-full">
                   <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">
                     Who is it for &amp; Use Cases?
                   </h3>
@@ -539,7 +539,7 @@ export default function CategoryPageClient({
                 key={(faq as any).id || index}
                 className="group border-b border-gray-100 py-2.5 sm:py-3 w-full cursor-pointer hover:bg-gray-50/30 px-2 sm:px-3 rounded-lg transition duration-200"
               >
-                <summary className="flex justify-between items-center text-sm sm:text-base font-bold text-gray-900 list-none [&::-webkit-details-marker]:hidden group-hover:text-orange-700 transition duration-200">
+                <summary className="flex justify-between items-center text-sm sm:text-base font-bold text-gray-900 list-none [&::-webkit-details-marker]:hidden group-hover:text-brand-700 transition duration-200">
                   <h3 className="text-sm sm:text-base font-bold text-gray-900 inline m-0 p-0">{faq.question}</h3>
                   <svg
                     className="w-4 h-4 text-gray-400 transition-transform duration-300 group-open:rotate-180 flex-shrink-0 ml-4"

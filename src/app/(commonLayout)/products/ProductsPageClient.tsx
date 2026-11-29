@@ -299,9 +299,9 @@ export default function ProductsPageClient({
         aria-label="Breadcrumb"
         className="text-xs sm:text-sm text-gray-500 mb-1.5 sm:mb-2 flex items-center gap-1.5"
       >
-        <Link href="/" prefetch={false} className="hover:text-orange-600 transition-colors">Home</Link>
+        <Link href="/" prefetch={false} className="hover:text-brand-600 transition-colors">Home</Link>
         <span className="text-gray-400 select-none" aria-hidden="true">/</span>
-        <Link href="/products" prefetch={false} className="hover:text-orange-600 transition-colors">Products</Link>
+        <Link href="/products" prefetch={false} className="hover:text-brand-600 transition-colors">Products</Link>
         {categoryName && (
           <>
             <span className="text-gray-400 select-none" aria-hidden="true">/</span>
@@ -425,7 +425,7 @@ export default function ProductsPageClient({
                 <button
                   key={chip.label}
                   onClick={chip.onRemove}
-                  className="flex items-center gap-1 bg-orange-50 border border-orange-200 text-orange-700 text-xs font-medium px-2.5 py-1 rounded-full hover:bg-orange-100 transition-colors"
+                  className="flex items-center gap-1 bg-brand-50 border border-brand-200 text-brand-700 text-xs font-medium px-2.5 py-1 rounded-full hover:bg-brand-100 transition-colors"
                 >
                   {chip.label}
                   <X size={12} />
@@ -433,7 +433,7 @@ export default function ProductsPageClient({
               ))}
               <button
                 onClick={resetFilters}
-                className="text-xs text-gray-500 hover:text-orange-600 underline ml-1"
+                className="text-xs text-gray-500 hover:text-brand-600 underline ml-1"
               >
                 Clear all
               </button>
@@ -484,7 +484,7 @@ export default function ProductsPageClient({
                           <Link
                             href={listingHref(filterValue, currentPage - 1)}
                             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                            className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-[#F6550C] hover:text-white hover:border-[#F6550C] transition-all duration-300 shadow-sm"
+                            className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-[#F85606] hover:text-white hover:border-[#F85606] transition-all duration-300 shadow-sm"
                             aria-label="Previous page"
                           >
                             <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" /></svg>
@@ -500,13 +500,13 @@ export default function ProductsPageClient({
                             p === "…" ? (
                               <span key={`e${i}`} className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-gray-300 font-bold">…</span>
                             ) : p === currentPage ? (
-                              <span key={p} aria-current="page" className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-sm font-bold bg-[#F6550C] text-white shadow-[#F6550C]/30 shadow-lg scale-105">{p}</span>
+                              <span key={p} aria-current="page" className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-sm font-bold bg-[#F85606] text-white shadow-[#F85606]/30 shadow-lg scale-105">{p}</span>
                             ) : (
                               <Link
                                 key={p}
                                 href={listingHref(filterValue, p)}
                                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                                className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-sm font-bold text-gray-500 hover:bg-gray-50 hover:text-[#F6550C] transition-all duration-300"
+                                className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-sm font-bold text-gray-500 hover:bg-gray-50 hover:text-[#F85606] transition-all duration-300"
                               >{p}</Link>
                             )
                           )}
@@ -516,7 +516,7 @@ export default function ProductsPageClient({
                           <Link
                             href={listingHref(filterValue, currentPage + 1)}
                             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                            className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-[#F6550C] hover:text-white hover:border-[#F6550C] transition-all duration-300 shadow-sm"
+                            className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-[#F85606] hover:text-white hover:border-[#F85606] transition-all duration-300 shadow-sm"
                             aria-label="Next page"
                           >
                             <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" /></svg>

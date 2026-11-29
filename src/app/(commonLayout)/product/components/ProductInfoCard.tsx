@@ -75,7 +75,7 @@ export const ProductInfoCard: React.FC<ProductInfoCardProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowFullDescription((prev) => !prev)}
-                  className="mt-2 text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline focus:outline-none inline-flex items-center min-h-[44px] py-2 gap-1 cursor-pointer"
+                  className="mt-2 text-sm font-medium text-navy-600 hover:text-navy-800 hover:underline focus:outline-none inline-flex items-center min-h-[44px] py-2 gap-1 cursor-pointer"
                 >
                   {showFullDescription ? "See less ▲" : "See more ▼"}
                 </button>
@@ -129,26 +129,26 @@ export const ProductInfoCard: React.FC<ProductInfoCardProps> = ({
 
       {type !== "affiliate" &&
         (freeShipping || (weight && weight !== 0) || dimensions || returnPolicy || packingStandard) && (
-          <div className="bg-blue-50/70 p-4 border border-blue-200/80 rounded-xl">
-            <h2 className="text-base font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+          <div className="bg-navy-50/70 p-4 border border-navy-200/80 rounded-xl">
+            <h2 className="text-base font-bold text-gray-800 mb-3 flex items-center gap-1.5">
               <span>📦</span> Shipping & Packaging
             </h2>
             <div className="space-y-2 text-sm">
               {Boolean(weight) && weight !== 0 && (
-                <div className="flex gap-2 text-slate-700">
-                  <span className="font-medium text-slate-900">Weight:</span>
+                <div className="flex gap-2 text-gray-700">
+                  <span className="font-medium text-gray-900">Weight:</span>
                   <span>{typeof weight === "number" ? `${weight} grams` : weight}</span>
                 </div>
               )}
               {dimensions && (
-                <div className="flex gap-2 text-slate-700">
-                  <span className="font-medium text-slate-900">Dimensions:</span>
+                <div className="flex gap-2 text-gray-700">
+                  <span className="font-medium text-gray-900">Dimensions:</span>
                   <span>{dimensions}</span>
                 </div>
               )}
               {returnPolicy && (
-                <div className="flex gap-2 text-slate-700">
-                  <span className="font-medium text-slate-900">Return Policy:</span>
+                <div className="flex gap-2 text-gray-700">
+                  <span className="font-medium text-gray-900">Return Policy:</span>
                   <span>
                     {String(returnPolicy).trim() === "7"
                       ? "7 Days Return / Replacement"
@@ -159,8 +159,8 @@ export const ProductInfoCard: React.FC<ProductInfoCardProps> = ({
                 </div>
               )}
               {packingStandard && (
-                <div className="flex gap-2 text-slate-700">
-                  <span className="font-medium text-slate-900">Packing Standard:</span>
+                <div className="flex gap-2 text-gray-700">
+                  <span className="font-medium text-gray-900">Packing Standard:</span>
                   <span>{packingStandard}</span>
                 </div>
               )}

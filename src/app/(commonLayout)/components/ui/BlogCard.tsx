@@ -19,7 +19,7 @@ const BlogCard = ({ blog }: any) => {
         />
       </figure>
       <div className="p-6">
-        <p className="flex items-center justify-center text-accent-orange-dark bg-cyan-100 w-44 rounded-full py-1">
+        <p className="flex items-center justify-center text-accent-orange-dark bg-navy-100 w-44 rounded-full py-1">
           <FaCalendar className="mr-2" />
           {blog.publish_date}
         </p>

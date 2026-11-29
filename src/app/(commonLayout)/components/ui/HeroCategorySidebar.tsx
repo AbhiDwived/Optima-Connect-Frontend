@@ -47,7 +47,7 @@ export default function HeroCategorySidebar({
   tree?: CategoryTreeNode[];
 }) {
   const header = (
-    <div className="flex items-center gap-2 px-4 py-2.5 bg-[#0B3366] text-white rounded-t-xl">
+    <div className="flex items-center gap-2 px-4 py-2.5 bg-[#0A3D62] text-white rounded-t-xl">
       <LayoutGrid className="w-4 h-4" />
       <span className="text-sm font-bold tracking-wide uppercase">Categories</span>
     </div>
@@ -80,7 +80,7 @@ export default function HeroCategorySidebar({
             <Link
               href={`/category/${c.slug}`}
               prefetch={false}
-              className="group flex items-center gap-3 px-3 py-1.5 text-sm text-gray-800 hover:bg-orange-50 hover:text-[#C24500] transition-colors"
+              className="group flex items-center gap-3 px-3 py-1.5 text-sm text-gray-800 hover:bg-brand-50 hover:text-[#C24500] transition-colors"
             >
               <Thumb src={c.image} name={c.name} />
               <span className="flex-1 truncate font-medium">{c.name}</span>

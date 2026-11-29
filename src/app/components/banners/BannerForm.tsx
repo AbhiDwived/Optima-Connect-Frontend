@@ -68,9 +68,9 @@ const BannerForm: React.FC<BannerFormProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="bg-blue-50 p-3 rounded-lg">
-        <p className="text-sm text-blue-800 font-medium">{requirements.description}</p>
-        <p className="text-xs text-blue-600 mt-1">Recommended size: {requirements.imageSize}</p>
+      <div className="bg-navy-50 p-3 rounded-lg">
+        <p className="text-sm text-navy-800 font-medium">{requirements.description}</p>
+        <p className="text-xs text-navy-600 mt-1">Recommended size: {requirements.imageSize}</p>
       </div>
 
       {isFieldVisible('title') && (

@@ -24,7 +24,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #f97316, #dc2626, #7c3aed, #10b981);
+  background: linear-gradient(90deg, #f85606, #dc2626, #0a3d62, #10b981);
   background-size: 200% 100%;
   animation: modalBorderFlow 3s linear infinite;
 }

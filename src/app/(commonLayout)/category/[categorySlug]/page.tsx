@@ -476,11 +476,11 @@ const CategoryProductsPage = async ({
           aria-label="Breadcrumb"
           className="px-4 py-1 text-xs text-gray-500 flex flex-wrap items-center gap-1"
         >
-          <Link href="/" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-orange-600 transition-colors">
+          <Link href="/" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-brand-600 transition-colors">
             Home
           </Link>
           <span className="text-gray-400 py-2.5 inline-flex items-center">/</span>
-          <Link href="/category" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-orange-600 transition-colors">
+          <Link href="/category" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-brand-600 transition-colors">
             Categories
           </Link>
           <span className="text-gray-400 py-2.5 inline-flex items-center">/</span>
@@ -569,7 +569,7 @@ const CategoryProductsPage = async ({
                         key={sub._id}
                         href={`/category/${sub.slug}`}
                         prefetch={false}
-                        className="shrink-0 whitespace-nowrap inline-flex items-center px-3 py-1.5 sm:px-3.5 sm:py-2.5 sm:min-h-[44px] rounded-full text-xs font-medium bg-orange-50 text-orange-800 hover:bg-orange-100 transition-colors border border-orange-200"
+                        className="shrink-0 whitespace-nowrap inline-flex items-center px-3 py-1.5 sm:px-3.5 sm:py-2.5 sm:min-h-[44px] rounded-full text-xs font-medium bg-brand-50 text-brand-800 hover:bg-brand-100 transition-colors border border-brand-200"
                       >
                         {sub.name}
                       </Link>
@@ -580,7 +580,7 @@ const CategoryProductsPage = async ({
                 {(category as any)?.parent?.slug && (
                   <div className="lg:hidden mb-3 text-sm text-gray-600">
                     Part of{" "}
-                    <Link href={`/category/${(category as any).parent.slug}`} prefetch={false} className="font-semibold text-orange-700 hover:underline">
+                    <Link href={`/category/${(category as any).parent.slug}`} prefetch={false} className="font-semibold text-brand-700 hover:underline">
                       {(category as any).parent.name}
                     </Link>
                   </div>
@@ -596,7 +596,7 @@ const CategoryProductsPage = async ({
                         key={brandName}
                         href={`/brand/${slugify(brandName)}`}
                         prefetch={false}
-                        className="shrink-0 whitespace-nowrap inline-flex items-center px-3 py-1.5 sm:px-3.5 sm:py-2.5 sm:min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-orange-100 hover:text-orange-700 transition-colors border border-gray-200"
+                        className="shrink-0 whitespace-nowrap inline-flex items-center px-3 py-1.5 sm:px-3.5 sm:py-2.5 sm:min-h-[44px] rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-brand-100 hover:text-brand-700 transition-colors border border-gray-200"
                       >
                         {brandName}
                       </Link>
@@ -620,7 +620,7 @@ const CategoryProductsPage = async ({
                           <Link
                             href={categoryUrl(category.slug, page - 1)}
                             prefetch={false}
-                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium"
                           >
                             Previous
                           </Link>
@@ -644,7 +644,7 @@ const CategoryProductsPage = async ({
                             <span
                               key={p}
                               aria-current="page"
-                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg bg-orange-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
+                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg bg-brand-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
                             >
                               {p}
                             </span>
@@ -653,7 +653,7 @@ const CategoryProductsPage = async ({
                               key={p}
                               href={categoryUrl(category.slug, p)}
                               prefetch={false}
-                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                              className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium"
                             >
                               {p}
                             </Link>
@@ -664,7 +664,7 @@ const CategoryProductsPage = async ({
                           <Link
                             href={categoryUrl(category.slug, page + 1)}
                             prefetch={false}
-                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium"
+                            className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium"
                           >
                             Next
                           </Link>

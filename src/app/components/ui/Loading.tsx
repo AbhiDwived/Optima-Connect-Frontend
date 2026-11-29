@@ -14,7 +14,7 @@ export default function Loading() {
           height: 48px;
           border-radius: 50%;
           display: inline-block;
-          border-top: 4px solid #ea580c;
+          border-top: 4px solid #c24500;
           border-right: 4px solid transparent;
           animation: rotation 1s linear infinite;
           position: relative;
@@ -28,7 +28,7 @@ export default function Loading() {
           width: 48px;
           height: 48px;
           border-radius: 50%;
-          border-bottom: 4px solid #ea580c;
+          border-bottom: 4px solid #c24500;
           border-left: 4px solid transparent;
         }
 

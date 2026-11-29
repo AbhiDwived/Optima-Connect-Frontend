@@ -448,9 +448,9 @@ const ProductPage = async ({ params }: { params: Promise<tParams> }) => {
 
         <div className="w-full px-4 sm:px-6 lg:px-12 pt-4">
           <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-gray-500 flex flex-wrap items-center gap-1">
-            <Link href="/" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-orange-600 transition-colors">Home</Link>
+            <Link href="/" prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-brand-600 transition-colors">Home</Link>
             <span className="py-2.5 inline-flex items-center">/</span>
-            <Link href={`/category/${slugify(product.data.category || 'industrial')}`} prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-orange-600 transition-colors">
+            <Link href={`/category/${slugify(product.data.category || 'industrial')}`} prefetch={false} className="py-2.5 px-1 min-h-[44px] inline-flex items-center hover:text-brand-600 transition-colors">
               {product.data.category || "Category"}
             </Link>
             <span className="py-2.5 inline-flex items-center">/</span>

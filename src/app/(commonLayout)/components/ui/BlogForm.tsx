@@ -72,7 +72,7 @@ const CreateBlogForm = () => {
   };
 
   const inputClass =
-    "w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none";
+    "w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-navy-500 focus:outline-none";
   const labelClass = "block text-sm font-medium text-gray-700 mb-1";
 
   return (
@@ -127,7 +127,7 @@ const CreateBlogForm = () => {
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <label className="flex-1 cursor-pointer">
-                    <div className="w-full p-3 border-2 border-dashed border-gray-300 rounded-md hover:border-blue-500 transition-colors flex items-center justify-center gap-2 bg-gray-50">
+                    <div className="w-full p-3 border-2 border-dashed border-gray-300 rounded-md hover:border-navy-500 transition-colors flex items-center justify-center gap-2 bg-gray-50">
                       <Upload className="w-5 h-5 text-gray-400" />
                       <span className="text-sm text-gray-600">
                         {selectedFile ? selectedFile.name : "Choose blog image"}

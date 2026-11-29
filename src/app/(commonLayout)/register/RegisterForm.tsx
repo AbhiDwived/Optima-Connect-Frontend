@@ -68,7 +68,7 @@ const RegisterForm = () => {
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
-        <h1 className="text-2xl font-semibold text-center text-[#EA580C]">
+        <h1 className="text-2xl font-semibold text-center text-[#C24500]">
           Sign Up
         </h1>
 
@@ -83,14 +83,14 @@ const RegisterForm = () => {
               Name <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 text-[#EA580C] w-5 h-5" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 text-[#C24500] w-5 h-5" />
               <input
                 type="text"
                 id="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#C24500]"
               />
             </div>
           </div>
@@ -103,14 +103,14 @@ const RegisterForm = () => {
               Email <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-[#EA580C] w-5 h-5" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-[#C24500] w-5 h-5" />
               <input
                 type="email"
                 id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#C24500]"
               />
             </div>
           </div>
@@ -123,14 +123,14 @@ const RegisterForm = () => {
               Password <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-[#EA580C] w-5 h-5" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-[#C24500] w-5 h-5" />
               <input
                 type="password"
                 id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#C24500]"
               />
             </div>
           </div>
@@ -143,14 +143,14 @@ const RegisterForm = () => {
               Phone <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-[#EA580C] w-5 h-5" />
+              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-[#C24500] w-5 h-5" />
               <input
                 type="text"
                 id="phone"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
-                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#C24500]"
               />
             </div>
           </div>
@@ -163,20 +163,20 @@ const RegisterForm = () => {
               Address (Optional)
             </label>
             <div className="relative">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-[#EA580C] w-5 h-5" />
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-[#C24500] w-5 h-5" />
               <input
                 type="text"
                 id="address"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#C24500]"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className={`w-full py-2 bg-[#EA580C] text-white rounded-md ${
+            className={`w-full py-2 bg-[#C24500] text-white rounded-md ${
               loading ? "opacity-50 cursor-not-allowed" : ""
             }`}
             disabled={loading}

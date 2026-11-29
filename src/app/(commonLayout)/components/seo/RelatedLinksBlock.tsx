@@ -69,7 +69,7 @@ export default async function RelatedLinksBlock({ slug, type, dbCategorySlugs, d
             key={item.href}
             href={item.href}
             prefetch={false}
-            className="group p-2 sm:p-2.5 min-h-[48px] rounded-xl border border-gray-200 hover:border-orange-500 hover:shadow-xs hover:bg-orange-50/20 text-gray-800 transition-all flex items-center gap-2.5 sm:gap-3 bg-white"
+            className="group p-2 sm:p-2.5 min-h-[48px] rounded-xl border border-gray-200 hover:border-brand-500 hover:shadow-xs hover:bg-brand-50/20 text-gray-800 transition-all flex items-center gap-2.5 sm:gap-3 bg-white"
           >
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center p-1 shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
               <CategoryImage
@@ -81,7 +81,7 @@ export default async function RelatedLinksBlock({ slug, type, dbCategorySlugs, d
               />
             </div>
             <div className="min-w-0 flex-1">
-              <span className="font-semibold block text-gray-900 text-xs sm:text-sm truncate group-hover:text-orange-600 transition-colors">
+              <span className="font-semibold block text-gray-900 text-xs sm:text-sm truncate group-hover:text-brand-600 transition-colors">
                 {item.name}
               </span>
               <span className="text-[11px] text-gray-500 block truncate">

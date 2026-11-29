@@ -201,9 +201,9 @@ const NotificationBell = ({ className = "", onNotificationRead }: NotificationBe
   const getNotificationIcon = (type: string) => {
     switch (type) {
       case "commission_update":
-        return <TriangleAlert className="w-4 h-4 text-orange-500" />;
+        return <TriangleAlert className="w-4 h-4 text-brand-500" />;
       case "order_update":
-        return <Info className="w-4 h-4 text-blue-500" />;
+        return <Info className="w-4 h-4 text-navy-500" />;
       case "withdrawal_update":
         return <Check className="w-4 h-4 text-green-500" />;
       default:
@@ -248,7 +248,7 @@ const NotificationBell = ({ className = "", onNotificationRead }: NotificationBe
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllAsRead}
-                    className="text-sm text-blue-600 hover:text-blue-800 font-medium"
+                    className="text-sm text-navy-600 hover:text-navy-800 font-medium"
                   >
                     Mark all read
                   </button>
@@ -274,7 +274,7 @@ const NotificationBell = ({ className = "", onNotificationRead }: NotificationBe
               notifications.map((notification) => (
                 <div
                   key={notification._id}
-                  className={`p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors ${!notification.isRead ? "bg-blue-50" : ""
+                  className={`p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors ${!notification.isRead ? "bg-navy-50" : ""
                     }`}
                 >
                   <div className="flex items-start gap-3">
@@ -318,7 +318,7 @@ const NotificationBell = ({ className = "", onNotificationRead }: NotificationBe
                         {!notification.isRead && (
                           <button
                             onClick={() => markAsRead(notification._id)}
-                            className="text-xs text-blue-600 hover:text-blue-800 font-medium"
+                            className="text-xs text-navy-600 hover:text-navy-800 font-medium"
                           >
                             Mark as read
                           </button>
@@ -335,7 +335,7 @@ const NotificationBell = ({ className = "", onNotificationRead }: NotificationBe
             <div className="p-3 border-t border-gray-200 text-center">
               <a
                 href={'/dashboard/user/notifications'}
-                className="text-sm text-blue-600 hover:text-blue-800 font-medium min-h-[44px] inline-flex items-center justify-center"
+                className="text-sm text-navy-600 hover:text-navy-800 font-medium min-h-[44px] inline-flex items-center justify-center"
                 onClick={() => setIsOpen(false)}
               >
                 View all notifications

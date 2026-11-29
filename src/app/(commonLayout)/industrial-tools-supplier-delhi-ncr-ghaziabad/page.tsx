@@ -118,14 +118,14 @@ export default function LocalDelhiNcrSupplierPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="mb-6 text-xs sm:text-sm text-gray-500 flex items-center gap-1.5">
-          <Link href="/" className="hover:text-orange-600 transition-colors">Home</Link>
+          <Link href="/" className="hover:text-brand-600 transition-colors">Home</Link>
           <span className="text-gray-400">/</span>
           <span className="text-gray-900 font-medium">Delhi NCR &amp; Ghaziabad Supplier</span>
         </nav>
 
         {/* Hero Banner */}
         <div className="bg-white p-6 sm:p-10 rounded-2xl border border-gray-200 shadow-sm mb-10">
-          <span className="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wider mb-3">
+          <span className="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-3">
             Regional Logistics &amp; Fulfillment Hub
           </span>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
@@ -146,7 +146,7 @@ export default function LocalDelhiNcrSupplierPage() {
             </a>
             <a
               href="tel:+919818230418"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
             >
               <span>📞 Call +91 9818230418</span>
             </a>
@@ -178,7 +178,7 @@ export default function LocalDelhiNcrSupplierPage() {
               "Alwar & Bhiwadi Border",
             ].map((hub) => (
               <div key={hub} className="bg-white p-3 rounded-xl border border-gray-200/80 flex items-center gap-2">
-                <span className="text-orange-600 font-bold">📍</span>
+                <span className="text-brand-600 font-bold">📍</span>
                 <span className="text-gray-800 font-medium">{hub}</span>
               </div>
             ))}
@@ -196,7 +196,7 @@ export default function LocalDelhiNcrSupplierPage() {
             </div>
             <Link
               href="/category"
-              className="text-xs sm:text-sm font-semibold text-orange-600 hover:text-orange-700 hover:underline"
+              className="text-xs sm:text-sm font-semibold text-brand-600 hover:text-brand-700 hover:underline"
             >
               Browse All 80+ Categories &rarr;
             </Link>
@@ -218,10 +218,10 @@ export default function LocalDelhiNcrSupplierPage() {
               <Link
                 key={cat.slug}
                 href={`/category/${cat.slug}`}
-                className="p-3 rounded-xl border border-gray-200/90 hover:border-orange-500 hover:bg-orange-50/40 transition-all flex flex-col justify-between group"
+                className="p-3 rounded-xl border border-gray-200/90 hover:border-brand-500 hover:bg-brand-50/40 transition-all flex flex-col justify-between group"
               >
                 <div className="text-xl mb-1.5">{cat.icon}</div>
-                <span className="font-semibold text-gray-900 group-hover:text-orange-700 leading-snug">
+                <span className="font-semibold text-gray-900 group-hover:text-brand-700 leading-snug">
                   {cat.name}
                 </span>
                 <span className="text-[11px] text-gray-500 mt-2 font-medium">In Stock &rarr;</span>
@@ -233,14 +233,14 @@ export default function LocalDelhiNcrSupplierPage() {
         {/* Local Advantages */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
           <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-600 font-bold flex items-center justify-center text-lg mb-3">⚡</div>
+            <div className="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-600 font-bold flex items-center justify-center text-lg mb-3">⚡</div>
             <h3 className="text-base font-bold text-gray-900 mb-1">Fast Local Dispatch</h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               Centrally based in Ghaziabad with same-day order preparation and 24 to 48-hour delivery across NCR industrial clusters.
             </p>
           </div>
           <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 font-bold flex items-center justify-center text-lg mb-3">📄</div>
+            <div className="w-10 h-10 rounded-xl bg-navy-500/10 text-navy-600 font-bold flex items-center justify-center text-lg mb-3">📄</div>
             <h3 className="text-base font-bold text-gray-900 mb-1">GST Tax Invoices</h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               Every purchase is backed by verified GSTIN documentation with full HSN code categorization for immediate Input Tax Credit (ITC).

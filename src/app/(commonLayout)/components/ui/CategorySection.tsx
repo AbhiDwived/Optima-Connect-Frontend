@@ -140,7 +140,7 @@ export default function CategorySection({ categories }: Props) {
             tabIndex={index >= categories.length ? -1 : undefined}
             className="flex-shrink-0 w-[28%] sm:w-1/6 md:w-[12.5%] lg:w-[9.09%] xl:w-[8.333333%] min-w-[96px] sm:min-w-[110px] px-1 py-0.5 group flex flex-col items-center text-center"
           >
-            <div className="w-full h-full p-1.5 sm:p-2 border border-gray-200 rounded-xl bg-white shadow-xs hover:shadow-md hover:border-orange-300 transition-all flex flex-col items-center justify-between text-center">
+            <div className="w-full h-full p-1.5 sm:p-2 border border-gray-200 rounded-xl bg-white shadow-xs hover:shadow-md hover:border-brand-300 transition-all flex flex-col items-center justify-between text-center">
               <div className="w-full h-14 sm:h-16 md:h-20 relative rounded-lg overflow-hidden bg-white flex items-center justify-center">
                 <CategoryImage
                   src={category.bannerImage || category.image || "/placeholder-category.svg"}

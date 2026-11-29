@@ -490,7 +490,7 @@ const ProfilePageContent = () => {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-800 mb-4">Please Login</h1>
-          <Link href="/login" className="text-blue-600 hover:underline">
+          <Link href="/login" className="text-navy-600 hover:underline">
             Go to Login
           </Link>
         </div>
@@ -504,7 +504,7 @@ const ProfilePageContent = () => {
         <div className="lg:hidden mb-4">
           <div className="bg-white rounded-lg shadow-sm p-4 flex items-center justify-between border border-gray-200">
             <div className="flex items-center">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#F6550C] to-[#EA580C] rounded-full flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-[#F85606] to-[#C24500] rounded-full flex items-center justify-center mr-3">
                 <User className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -515,7 +515,7 @@ const ProfilePageContent = () => {
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              className="p-2 hover:bg-[#F6550C]/10 rounded-md text-[#0A3D62]"
+              className="p-2 hover:bg-[#F85606]/10 rounded-md text-[#0A3D62]"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -554,7 +554,7 @@ const ProfilePageContent = () => {
                         <button
                           onClick={handleSave}
                           disabled={isLoading}
-                          className="text-white bg-[#F6550C] hover:bg-[#EA580C] font-medium text-sm flex items-center px-3 py-1 rounded disabled:opacity-50 transition-colors"
+                          className="text-white bg-[#F85606] hover:bg-[#C24500] font-medium text-sm flex items-center px-3 py-1 rounded disabled:opacity-50 transition-colors"
                         >
                           <Save className="w-4 h-4 mr-1" />
                           {isLoading ? 'Saving...' : 'Save'}
@@ -563,7 +563,7 @@ const ProfilePageContent = () => {
                     ) : (
                       <button
                         onClick={() => setIsEditing(true)}
-                        className="text-accent-orange-dark hover:text-orange-800 font-medium text-sm flex items-center transition-colors"
+                        className="text-accent-orange-dark hover:text-brand-800 font-medium text-sm flex items-center transition-colors"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
@@ -619,7 +619,7 @@ const ProfilePageContent = () => {
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 gap-2">
                       <label className="block text-sm text-gray-600">Email Address</label>
-                      <button className="text-accent-orange-dark hover:text-orange-800 font-medium text-sm flex items-center self-start sm:self-auto transition-colors">
+                      <button className="text-accent-orange-dark hover:text-brand-800 font-medium text-sm flex items-center self-start sm:self-auto transition-colors">
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
                       </button>
@@ -638,7 +638,7 @@ const ProfilePageContent = () => {
                       {phoneChangeStep === 'idle' && (
                         <button
                           onClick={handleStartPhoneChange}
-                          className="text-accent-orange-dark hover:text-orange-800 font-medium text-sm flex items-center self-start sm:self-auto transition-colors"
+                          className="text-accent-orange-dark hover:text-brand-800 font-medium text-sm flex items-center self-start sm:self-auto transition-colors"
                         >
                           <Edit className="w-4 h-4 mr-1" />
                           Change
@@ -669,7 +669,7 @@ const ProfilePageContent = () => {
                           <button
                             onClick={handleSendPhoneOtp}
                             disabled={phoneChangeLoading}
-                            className="px-4 py-2 bg-[#F6550C] text-white rounded-md text-sm font-medium disabled:opacity-50"
+                            className="px-4 py-2 bg-[#F85606] text-white rounded-md text-sm font-medium disabled:opacity-50"
                           >
                             {phoneChangeLoading ? 'Sending...' : 'Send OTP'}
                           </button>
@@ -698,7 +698,7 @@ const ProfilePageContent = () => {
                           <button
                             onClick={handleConfirmPhoneOtp}
                             disabled={phoneChangeLoading}
-                            className="px-4 py-2 bg-[#F6550C] text-white rounded-md text-sm font-medium disabled:opacity-50"
+                            className="px-4 py-2 bg-[#F85606] text-white rounded-md text-sm font-medium disabled:opacity-50"
                           >
                             {phoneChangeLoading ? 'Confirming...' : 'Confirm'}
                           </button>
@@ -749,7 +749,7 @@ const ProfilePageContent = () => {
                     <span className="text-sm text-gray-600">Email: {user.email}</span>
                     <button
                       onClick={() => fetchInquiries()}
-                      className="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center px-3 py-1 border rounded"
+                      className="text-navy-600 hover:text-navy-700 font-medium text-sm flex items-center px-3 py-1 border rounded"
                     >
                       Refresh
                     </button>
@@ -772,7 +772,7 @@ const ProfilePageContent = () => {
                             <p className="text-sm text-gray-600">{inquiry.productCategory}</p>
                           </div>
                           <span className={`px-2 py-1 text-xs rounded-full ${inquiry.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                            inquiry.status === 'contacted' ? 'bg-blue-100 text-blue-800' :
+                            inquiry.status === 'contacted' ? 'bg-navy-100 text-navy-800' :
                               'bg-green-100 text-green-800'
                             }`}>
                             {inquiry.status}
@@ -808,7 +808,7 @@ const ProfilePageContent = () => {
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <h1 className="text-2xl font-semibold text-gray-800">Saved Cards</h1>
-                  <button className="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center px-3 py-1 border rounded">
+                  <button className="text-navy-600 hover:text-navy-700 font-medium text-sm flex items-center px-3 py-1 border rounded">
                     <CreditCard className="w-4 h-4 mr-1" />
                     Add New Card
                   </button>
@@ -822,7 +822,7 @@ const ProfilePageContent = () => {
                       <div key={card.id} className="bg-white border rounded-lg p-4 shadow-sm">
                         <div className="flex justify-between items-center">
                           <div className="flex items-center">
-                            <CreditCard className="w-8 h-8 text-blue-600 mr-3" />
+                            <CreditCard className="w-8 h-8 text-navy-600 mr-3" />
                             <div>
                               <p className="font-semibold">{card.cardNumber}</p>
                               <p className="text-sm text-gray-600">{card.cardType} • Expires {card.expiryDate}</p>
@@ -967,7 +967,7 @@ const ProfilePageContent = () => {
                   <h1 className="text-2xl font-semibold text-gray-800">All Notifications</h1>
                   <button
                     onClick={markAllNotificationsAsRead}
-                    className="text-blue-600 hover:text-blue-700 font-medium text-sm"
+                    className="text-navy-600 hover:text-navy-700 font-medium text-sm"
                   >
                     Mark all as read
                   </button>
@@ -983,7 +983,7 @@ const ProfilePageContent = () => {
                         <div
                           key={notification._id || notification.id}
                           className={`border rounded-lg p-4 shadow-sm cursor-pointer transition-colors ${
-                            isUnread ? 'bg-blue-50 border-blue-200' : 'bg-white border-gray-200'
+                            isUnread ? 'bg-navy-50 border-navy-200' : 'bg-white border-gray-200'
                           }`}
                           onClick={() => isUnread && markNotificationAsRead(notification._id || notification.id)}
                         >
@@ -992,7 +992,7 @@ const ProfilePageContent = () => {
                               <Bell className={`w-5 h-5 mt-1 mr-3 flex-shrink-0 ${
                                 notification.type === 'order' ? 'text-green-600' :
                                 notification.type === 'promotion' ? 'text-accent-orange-dark' :
-                                'text-blue-600'
+                                'text-navy-600'
                               }`} />
                               <div>
                                 {notification.title && (
@@ -1005,7 +1005,7 @@ const ProfilePageContent = () => {
                               </div>
                             </div>
                             {isUnread && (
-                              <div className="w-2.5 h-2.5 bg-blue-600 rounded-full flex-shrink-0 ml-2 mt-1"></div>
+                              <div className="w-2.5 h-2.5 bg-navy-600 rounded-full flex-shrink-0 ml-2 mt-1"></div>
                             )}
                           </div>
                         </div>
@@ -1095,7 +1095,7 @@ const ProfilePageContent = () => {
                               onClick={() => handleAddToCartFromWishlist(item)}
                               disabled={!item.inStock}
                               className={`w-full mt-1 py-1.5 rounded text-xs sm:text-sm font-medium transition-colors ${item.inStock
-                                ? 'bg-[#F85606] text-white hover:bg-orange-700'
+                                ? 'bg-[#F85606] text-white hover:bg-brand-700'
                                 : 'bg-gray-200 text-gray-500 cursor-not-allowed'
                                 }`}
                             >
@@ -1132,7 +1132,7 @@ const ProfilePageContent = () => {
                         <button
                           onClick={handleSave}
                           disabled={isLoading}
-                          className="text-white bg-[#F6550C] hover:bg-[#EA580C] font-medium text-sm flex items-center px-3 py-1 rounded disabled:opacity-50 transition-colors"
+                          className="text-white bg-[#F85606] hover:bg-[#C24500] font-medium text-sm flex items-center px-3 py-1 rounded disabled:opacity-50 transition-colors"
                         >
                           <Save className="w-4 h-4 mr-1" />
                           {isLoading ? 'Saving...' : 'Save'}
@@ -1141,7 +1141,7 @@ const ProfilePageContent = () => {
                     ) : (
                       <button
                         onClick={() => setIsEditing(true)}
-                        className="text-accent-orange-dark hover:text-orange-800 font-medium text-sm flex items-center transition-colors"
+                        className="text-accent-orange-dark hover:text-brand-800 font-medium text-sm flex items-center transition-colors"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
@@ -1211,7 +1211,7 @@ const ProfilePageContent = () => {
                     />
                   </div>
 
-                  <div className="bg-[#F6550C]/5 p-4 rounded-lg border border-[#F6550C]/20">
+                  <div className="bg-[#F85606]/5 p-4 rounded-lg border border-[#F85606]/20">
                     <h3 className="font-semibold text-[#0A3D62] mb-2">Billing Address</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
@@ -1303,7 +1303,7 @@ export default function ProfilePage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
-          <div className="w-8 h-8 border-4 border-[#F6550C] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-4 border-[#F85606] border-t-transparent rounded-full animate-spin"></div>
         </div>
       }
     >

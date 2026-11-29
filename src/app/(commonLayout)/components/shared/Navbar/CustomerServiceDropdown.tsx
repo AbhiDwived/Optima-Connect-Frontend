@@ -43,7 +43,7 @@ export default function CustomerServiceDropdown() {
               key={href}
               href={href}
               prefetch={false}
-              className="block px-3 py-2.5 text-sm text-gray-700 hover:text-[#ff6600] hover:bg-orange-50 rounded-md transition-colors min-h-[44px] flex items-center"
+              className="block px-3 py-2.5 text-sm text-gray-700 hover:text-[#f85606] hover:bg-brand-50 rounded-md transition-colors min-h-[44px] flex items-center"
               role="menuitem"
             >
               {label}

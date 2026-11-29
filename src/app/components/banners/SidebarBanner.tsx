@@ -58,7 +58,7 @@ const SidebarBanner: React.FC<SidebarBannerProps> = ({ position = "right" }) => 
             </p>
             <a
               href={banner.buttonLink}
-              className="block text-center bg-[#F39C12] text-white py-2 px-4 rounded text-sm hover:bg-[#E67E22] transition"
+              className="block text-center bg-[#F39C12] text-white py-2 px-4 rounded text-sm hover:bg-[#F85606] transition"
             >
               {banner.buttonText}
             </a>

@@ -54,7 +54,7 @@ export default async function PopularSearches() {
             <Link
               href={`/category/${group.slug}`}
               prefetch={false}
-              className="block w-full truncate whitespace-nowrap flex items-center text-xs sm:text-sm font-bold text-[#0A3D62] hover:text-orange-600 mb-1 pb-1 border-b border-gray-200"
+              className="block w-full truncate whitespace-nowrap flex items-center text-xs sm:text-sm font-bold text-[#0A3D62] hover:text-brand-600 mb-1 pb-1 border-b border-gray-200"
               title={group.label}
             >
               {group.label}

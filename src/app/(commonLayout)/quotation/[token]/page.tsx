@@ -44,7 +44,7 @@ export default function CustomerQuotationViewPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50">
         <div className="text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-[#F6550C] border-t-transparent"></div>
+          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-[#F85606] border-t-transparent"></div>
           <p className="mt-3 text-xs text-gray-500">Loading your official quotation...</p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function CustomerQuotationViewPage() {
           <div className="mt-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#F6550C] px-4 py-2 text-xs font-semibold text-white shadow hover:bg-[#d94806]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#F85606] px-4 py-2 text-xs font-semibold text-white shadow hover:bg-[#d94806]"
             >
               <ArrowLeft className="h-4 w-4" /> Go to Optima Connect Homepage
             </Link>
@@ -80,10 +80,10 @@ export default function CustomerQuotationViewPage() {
   return (
     <div className="min-h-screen bg-gray-100/90 py-6 px-3 sm:px-6">
       {/* Customer Action Top Banner */}
-      <div className="no-print mx-auto mb-6 max-w-4xl rounded-xl border border-orange-200 bg-gradient-to-r from-orange-50/70 to-amber-50/70 p-4 shadow-xs">
+      <div className="no-print mx-auto mb-6 max-w-4xl rounded-xl border border-brand-200 bg-gradient-to-r from-brand-50/70 to-amber-50/70 p-4 shadow-xs">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F6550C] text-white shadow">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F85606] text-white shadow">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>

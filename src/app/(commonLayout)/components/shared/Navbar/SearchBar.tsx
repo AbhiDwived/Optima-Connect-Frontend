@@ -185,17 +185,17 @@ const SearchBar = () => {
       <div className="absolute top-full left-0 mt-2 w-full min-w-[280px] xl:min-w-[340px] bg-white border border-gray-200 rounded-2xl shadow-2xl z-50 max-h-[85vh] md:max-h-[680px] flex flex-col overflow-hidden animate-in fade-in-50 duration-150">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center gap-2.5 px-4 py-8 text-center text-gray-500">
-            <Loader2 size={24} className="animate-spin text-[#ff6600]" />
+            <Loader2 size={24} className="animate-spin text-[#f85606]" />
             <p className="text-xs font-medium text-gray-600">Searching products...</p>
           </div>
         ) : suggestions.length > 0 ? (
           <div className="flex flex-col h-full overflow-hidden">
             <div className="px-4 py-2.5 bg-gray-50/90 border-b border-gray-100 flex items-center justify-between text-xs text-gray-500 font-semibold shrink-0">
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#ff6600] animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-[#f85606] animate-pulse"></span>
                 Product Suggestions
               </span>
-              <span className="bg-orange-100 text-[#ff6600] px-2 py-0.5 rounded-full text-[11px] font-bold">
+              <span className="bg-brand-100 text-[#f85606] px-2 py-0.5 rounded-full text-[11px] font-bold">
                 {Math.min(suggestions.length, 10)} Results
               </span>
             </div>
@@ -215,7 +215,7 @@ const SearchBar = () => {
                     }}
                     onMouseEnter={() => setSelectedIndex(index)}
                     className={`flex items-center gap-3 px-3.5 py-2 cursor-pointer transition group ${
-                      isSelected ? "bg-orange-50/90" : "hover:bg-orange-50/60"
+                      isSelected ? "bg-brand-50/90" : "hover:bg-brand-50/60"
                     }`}
                   >
                     <div className="relative h-10 w-10 flex-shrink-0 rounded-lg bg-gray-50 border border-gray-200/70 overflow-hidden">
@@ -238,7 +238,7 @@ const SearchBar = () => {
                     <div className="flex flex-col flex-grow min-w-0">
                       <p
                         className={`text-xs font-semibold line-clamp-1 leading-snug transition ${
-                          isSelected ? "text-[#ff6600]" : "text-gray-800 group-hover:text-[#ff6600]"
+                          isSelected ? "text-[#f85606]" : "text-gray-800 group-hover:text-[#f85606]"
                         }`}
                         title={product.name}
                       >
@@ -254,12 +254,12 @@ const SearchBar = () => {
                               <span className="text-gray-400 line-through text-[11px]">
                                 ₹{displayPrice.toLocaleString()}
                               </span>
-                              <span className="text-[#ff6600] font-bold text-xs">
+                              <span className="text-[#f85606] font-bold text-xs">
                                 ₹{product.discountPrice?.toLocaleString()}
                               </span>
                             </>
                           ) : (
-                            <span className="text-[#ff6600] font-bold text-xs">
+                            <span className="text-[#f85606] font-bold text-xs">
                               ₹{displayPrice.toLocaleString()}
                             </span>
                           )}
@@ -277,7 +277,7 @@ const SearchBar = () => {
                 e.preventDefault();
                 handleSearch();
               }}
-              className="p-3 text-center text-xs font-bold text-[#ff6600] bg-orange-50/70 hover:bg-orange-100 cursor-pointer border-t border-gray-200 transition flex items-center justify-center gap-2 shrink-0 shadow-inner"
+              className="p-3 text-center text-xs font-bold text-[#f85606] bg-brand-50/70 hover:bg-brand-100 cursor-pointer border-t border-gray-200 transition flex items-center justify-center gap-2 shrink-0 shadow-inner"
             >
               <Search size={14} />
               <span>View all results for &quot;{searchTerm}&quot;</span>
@@ -320,14 +320,14 @@ const SearchBar = () => {
             setIsOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          className="pl-11 pr-8 py-2.5 h-11 min-h-[44px] w-full rounded-full bg-white border-0 focus:outline-none focus:ring-2 focus:ring-[#ff6600] text-gray-700 placeholder-gray-400 text-sm shadow-sm transition"
+          className="pl-11 pr-8 py-2.5 h-11 min-h-[44px] w-full rounded-full bg-white border-0 focus:outline-none focus:ring-2 focus:ring-[#f85606] text-gray-700 placeholder-gray-400 text-sm shadow-sm transition"
         />
 
         <button
           onClick={handleSearch}
           type="button"
           aria-label="Search"
-          className="absolute left-1.5 top-1/2 -translate-y-1/2 bg-[#ff6600] text-white w-9 h-9 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full hover:bg-[#e55a00] transition shadow"
+          className="absolute left-1.5 top-1/2 -translate-y-1/2 bg-[#f85606] text-white w-9 h-9 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full hover:bg-[#c24500] transition shadow"
         >
           <Search size={14} />
         </button>

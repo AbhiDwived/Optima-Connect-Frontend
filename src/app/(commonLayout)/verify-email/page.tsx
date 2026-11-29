@@ -75,7 +75,7 @@ export default function VerifyEmail() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
-          <div className="w-8 h-8 border-4 border-[#F6550C] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-4 border-[#F85606] border-t-transparent rounded-full animate-spin"></div>
         </div>
       }
     >

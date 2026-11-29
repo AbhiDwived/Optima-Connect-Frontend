@@ -151,7 +151,7 @@ export default function BlogSectionClient({ initialBlogs = [] }: { initialBlogs?
               />
               <button
                 type="submit"
-                className="px-6 bg-accent-orange-dark hover:bg-orange-800 text-white text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-6 bg-accent-orange-dark hover:bg-brand-800 text-white text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Search className="w-4 h-4" /> Search
               </button>
@@ -253,7 +253,7 @@ export default function BlogSectionClient({ initialBlogs = [] }: { initialBlogs?
             )}
 
             {paginatedBlogs.length === 0 ? (
-              <div className="text-center py-16 bg-white rounded-2xl border border-slate-200">
+              <div className="text-center py-16 bg-white rounded-2xl border border-gray-200">
                 <p className="text-gray-500">No posts match your search.</p>
               </div>
             ) : (
@@ -262,9 +262,9 @@ export default function BlogSectionClient({ initialBlogs = [] }: { initialBlogs?
                   <Link
                     key={blog._id}
                     href={`/blog/${blog.slug}`}
-                    className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 hover:border-orange-200 transition-all duration-300 flex flex-col group"
+                    className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 hover:border-brand-200 transition-all duration-300 flex flex-col group"
                   >
-                    <div className="relative w-full h-52 sm:h-56 bg-slate-900 overflow-hidden">
+                    <div className="relative w-full h-52 sm:h-56 bg-gray-900 overflow-hidden">
                       {blogFeaturedImageValid(blog.featuredImage) ? (
                         <Image
                           src={getOptimizedImageUrl(blog.featuredImage, '600')}
@@ -276,7 +276,7 @@ export default function BlogSectionClient({ initialBlogs = [] }: { initialBlogs?
                           className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
-                        <div className="flex items-center justify-center w-full h-full text-slate-400">
+                        <div className="flex items-center justify-center w-full h-full text-gray-400">
                           <BookText className="w-8 h-8" />
                         </div>
                       )}
@@ -287,17 +287,17 @@ export default function BlogSectionClient({ initialBlogs = [] }: { initialBlogs?
                       )}
                     </div>
                     <div className="p-5 flex flex-col flex-1">
-                      <h3 className="font-bold text-slate-900 group-hover:text-[#0A3D62] transition-colors mb-2 line-clamp-2 leading-snug">
+                      <h3 className="font-bold text-gray-900 group-hover:text-[#0A3D62] transition-colors mb-2 line-clamp-2 leading-snug">
                         {blog.title}
                       </h3>
                       {blog.excerpt && (
-                        <p className="text-xs sm:text-sm text-slate-500 mb-4 line-clamp-3 flex-1 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-gray-500 mb-4 line-clamp-3 flex-1 leading-relaxed">
                           {blog.excerpt}
                         </p>
                       )}
-                      <div className="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100 mt-auto">
+                      <div className="flex items-center justify-between text-xs text-gray-400 pt-3 border-t border-gray-100 mt-auto">
                         <span className="flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-[#ff6600]" /> {formatDate(blog.publishedAt || blog.createdAt)}
+                          <Calendar className="w-3.5 h-3.5 text-[#f85606]" /> {formatDate(blog.publishedAt || blog.createdAt)}
                         </span>
                         <span className="flex items-center gap-1 text-accent-orange-dark font-semibold group-hover:translate-x-1 transition-transform">
                           Read More <ArrowRight className="w-3.5 h-3.5" />

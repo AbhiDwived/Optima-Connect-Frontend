@@ -118,7 +118,7 @@ const ResetPasswordForm = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full p-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition duration-300 disabled:opacity-50"
+          className="w-full p-4 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition duration-300 disabled:opacity-50"
         >
           {isSubmitting ? "Resetting..." : "Reset Password"}
         </button>
@@ -138,7 +138,7 @@ export default function ResetPassword() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
-          <div className="w-8 h-8 border-4 border-[#F6550C] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-4 border-[#F85606] border-t-transparent rounded-full animate-spin"></div>
         </div>
       }
     >

@@ -91,7 +91,7 @@ const PincodeDeliveryChecker: React.FC<PincodeDeliveryCheckerProps> = ({
   return (
     <div className={`bg-gray-50 border border-gray-200 rounded-lg p-4 ${className}`}>
       <div className="flex items-center gap-2 mb-3">
-        <MapPin className="w-5 h-5 text-blue-600" />
+        <MapPin className="w-5 h-5 text-navy-600" />
         <h3 className="text-lg font-semibold text-gray-800">Check Delivery Time</h3>
       </div>
 
@@ -103,13 +103,13 @@ const PincodeDeliveryChecker: React.FC<PincodeDeliveryCheckerProps> = ({
           value={pincode}
           onChange={handlePincodeChange}
           placeholder="Enter pincode"
-          className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
           maxLength={6}
         />
         <button
           onClick={checkDelivery}
           disabled={loading || pincode.length !== 6}
-          className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
+          className="px-4 py-2 bg-navy-600 text-white rounded-md hover:bg-navy-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
         >
           {loading ? (
             <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
@@ -165,8 +165,8 @@ const PincodeDeliveryChecker: React.FC<PincodeDeliveryCheckerProps> = ({
           ))}
           
           {deliveryEstimates.length > 1 && (
-            <div className="bg-blue-50 border border-blue-200 rounded p-2 mt-2">
-              <p className="text-xs text-blue-800">
+            <div className="bg-navy-50 border border-navy-200 rounded p-2 mt-2">
+              <p className="text-xs text-navy-800">
                 Large orders may be delivered in more than one shipment.
               </p>
             </div>

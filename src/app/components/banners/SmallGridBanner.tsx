@@ -33,7 +33,7 @@ const SmallGridBanner: React.FC<SmallGridBannerProps> = ({ banner }) => {
         {banner.buttonText && banner.buttonLink && (
           <a
             href={banner.buttonLink}
-            className="inline-block bg-[#F6550C] text-white px-4 py-2 rounded text-sm font-medium hover:bg-[#e54a0b] transition"
+            className="inline-block bg-[#F85606] text-white px-4 py-2 rounded text-sm font-medium hover:bg-[#c24500] transition"
           >
             {banner.buttonText}
           </a>

@@ -129,7 +129,7 @@ const ForgotPassword = () => {
       <div className="mb-6">
         <a
           href="/login"
-          className="inline-flex items-center text-accent-orange-dark hover:text-orange-700 mb-4"
+          className="inline-flex items-center text-accent-orange-dark hover:text-brand-700 mb-4"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Login
@@ -147,7 +147,7 @@ const ForgotPassword = () => {
           type="button"
           onClick={() => setMethod("email")}
           className={`flex-1 py-2 flex items-center justify-center gap-2 font-medium ${
-            method === "email" ? "bg-orange-600 text-white" : "bg-gray-50 text-gray-600"
+            method === "email" ? "bg-brand-600 text-white" : "bg-gray-50 text-gray-600"
           }`}
         >
           <Mail className="w-4 h-4" /> Email
@@ -156,7 +156,7 @@ const ForgotPassword = () => {
           type="button"
           onClick={() => setMethod("phone")}
           className={`flex-1 py-2 flex items-center justify-center gap-2 font-medium ${
-            method === "phone" ? "bg-orange-600 text-white" : "bg-gray-50 text-gray-600"
+            method === "phone" ? "bg-brand-600 text-white" : "bg-gray-50 text-gray-600"
           }`}
         >
           <Phone className="w-4 h-4" /> Phone
@@ -170,13 +170,13 @@ const ForgotPassword = () => {
               Email Address
             </label>
             <div className="relative">
-              <Mail className="absolute top-1/2 left-3 transform -translate-y-1/2 text-orange-500 w-5 h-5" />
+              <Mail className="absolute top-1/2 left-3 transform -translate-y-1/2 text-brand-500 w-5 h-5" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 transition duration-200"
+                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 transition duration-200"
                 placeholder="Enter your email address"
               />
             </div>
@@ -185,7 +185,7 @@ const ForgotPassword = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full p-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition duration-300 disabled:opacity-50"
+            className="w-full p-4 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition duration-300 disabled:opacity-50"
           >
             {isSubmitting ? "Sending..." : "Send Reset Link"}
           </button>
@@ -199,13 +199,13 @@ const ForgotPassword = () => {
               Phone Number
             </label>
             <div className="relative">
-              <Phone className="absolute top-1/2 left-3 transform -translate-y-1/2 text-orange-500 w-5 h-5" />
+              <Phone className="absolute top-1/2 left-3 transform -translate-y-1/2 text-brand-500 w-5 h-5" />
               <input
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 transition duration-200"
+                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 transition duration-200"
                 placeholder="Enter your registered phone number"
               />
             </div>
@@ -214,7 +214,7 @@ const ForgotPassword = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full p-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition duration-300 disabled:opacity-50"
+            className="w-full p-4 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition duration-300 disabled:opacity-50"
           >
             {isSubmitting ? "Sending..." : "Send OTP"}
           </button>
@@ -233,7 +233,7 @@ const ForgotPassword = () => {
               onChange={(e) => setOtp(e.target.value)}
               maxLength={6}
               required
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 transition duration-200"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 transition duration-200"
               placeholder={`6-digit OTP sent to ${phone}`}
             />
           </div>
@@ -243,14 +243,14 @@ const ForgotPassword = () => {
               New Password
             </label>
             <div className="relative">
-              <Lock className="absolute top-1/2 left-3 transform -translate-y-1/2 text-orange-500 w-5 h-5" />
+              <Lock className="absolute top-1/2 left-3 transform -translate-y-1/2 text-brand-500 w-5 h-5" />
               <input
                 type={showPassword ? "text" : "password"}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 transition duration-200"
+                className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 transition duration-200"
                 placeholder="Enter new password"
               />
               <button
@@ -269,14 +269,14 @@ const ForgotPassword = () => {
               Confirm Password
             </label>
             <div className="relative">
-              <Lock className="absolute top-1/2 left-3 transform -translate-y-1/2 text-orange-500 w-5 h-5" />
+              <Lock className="absolute top-1/2 left-3 transform -translate-y-1/2 text-brand-500 w-5 h-5" />
               <input
                 type={showPassword ? "text" : "password"}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 transition duration-200"
+                className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 transition duration-200"
                 placeholder="Confirm new password"
               />
             </div>
@@ -285,7 +285,7 @@ const ForgotPassword = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full p-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition duration-300 disabled:opacity-50"
+            className="w-full p-4 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition duration-300 disabled:opacity-50"
           >
             {isSubmitting ? "Resetting..." : "Reset Password"}
           </button>

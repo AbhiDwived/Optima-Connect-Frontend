@@ -82,12 +82,12 @@ const ProductQA: React.FC<ProductQAProps> = ({ product }) => {
     <div className="mt-8 bg-white p-4 sm:p-6 border border-gray-200 rounded-lg shadow-md">
       <div className="flex items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-2">
-          <HiQuestionMarkCircle className="w-5 h-5 text-blue-600 shrink-0" />
+          <HiQuestionMarkCircle className="w-5 h-5 text-navy-600 shrink-0" />
           <h2 className="text-lg sm:text-xl font-bold text-gray-800">Questions & Answers</h2>
         </div>
         <button
           onClick={() => setShowAskForm(!showAskForm)}
-          className="px-3 sm:px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors shrink-0"
+          className="px-3 sm:px-4 py-2 bg-navy-600 text-white text-sm rounded-lg hover:bg-navy-700 transition-colors shrink-0"
         >
           Ask Question
         </button>
@@ -99,7 +99,7 @@ const ProductQA: React.FC<ProductQAProps> = ({ product }) => {
             value={newQuestion}
             onChange={(e) => setNewQuestion(e.target.value)}
             placeholder="Ask your question about this product..."
-            className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-navy-500 focus:border-navy-500"
             rows={3}
           />
           <p className="text-xs text-gray-500 mt-1">Your question opens in WhatsApp with this product link, and our team replies there.</p>

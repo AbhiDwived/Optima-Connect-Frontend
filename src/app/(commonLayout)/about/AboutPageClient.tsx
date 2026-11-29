@@ -159,7 +159,7 @@ export default function AboutPageClient() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className="bg-slate-50 min-h-screen text-slate-800 overflow-x-hidden">
+      <div className="bg-gray-50 min-h-screen text-gray-800 overflow-x-hidden">
       <BreadcrumbSchema crumbs={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
       <WebPageSchema
         path="/about"
@@ -171,7 +171,7 @@ export default function AboutPageClient() {
 
       <section className="pt-8 pb-12 md:pt-10 md:pb-14">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-24">
-          <nav aria-label="Breadcrumb" className="text-sm text-slate-500 mb-3 text-left">
+          <nav aria-label="Breadcrumb" className="text-sm text-gray-500 mb-3 text-left">
             <Link href="/" className="hover:text-accent-orange-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-orange-dark rounded">Home</Link>
             <span className="mx-2">/</span>
             <span className="text-navy-blue font-medium">About</span>
@@ -190,7 +190,7 @@ export default function AboutPageClient() {
               , compare brands, and buy tools, machinery, and electrical essentials directly from us—all in one place.
             </p>
 
-            <div className="text-lg text-slate-600 mb-3 space-y-3 text-justify">
+            <div className="text-lg text-gray-600 mb-3 space-y-3 text-justify">
               <p>
                 At Optima Connect, we&apos;re building a simple and reliable way for businesses across India to source industrial products. We understand that procurement can often be time-consuming and complicated, especially when dealing with multiple suppliers and unclear pricing.
               </p>
@@ -230,7 +230,7 @@ export default function AboutPageClient() {
                 .
               </p>
             </div>
-            <p className="text-xs text-slate-600 mb-4">Last updated: {LAST_UPDATED_LABEL}</p>
+            <p className="text-xs text-gray-600 mb-4">Last updated: {LAST_UPDATED_LABEL}</p>
             <div className="w-20 h-1 bg-accent-orange rounded-full"></div>
           </div>
           <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
@@ -275,7 +275,7 @@ export default function AboutPageClient() {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold mb-2">Our Vision</h3>
-                    <p className="text-slate-600 leading-relaxed">
+                    <p className="text-gray-600 leading-relaxed">
                       Our vision is to make industrial procurement in India simple, transparent, and accessible for every business.
                     </p>
                   </div>
@@ -287,7 +287,7 @@ export default function AboutPageClient() {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold mb-2">Our Mission</h3>
-                    <p className="text-slate-600 leading-relaxed">
+                    <p className="text-gray-600 leading-relaxed">
                       Our mission is to build a platform that helps businesses easily find the right products, buy from a supplier they can trust, and make better purchasing decisions—saving both time and cost in the process.
                     </p>
                   </div>
@@ -296,7 +296,7 @@ export default function AboutPageClient() {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/products"
-                    className="inline-flex items-center gap-2 bg-accent-orange hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-blue"
+                    className="inline-flex items-center gap-2 bg-accent-orange hover:bg-brand-600 text-white px-8 py-4 rounded-full font-bold shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-blue"
                   >
                     Explore Products <ArrowRight size={20} />
                   </Link>
@@ -325,7 +325,7 @@ export default function AboutPageClient() {
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-24 text-center mb-10">
           <p className="text-accent-orange-dark uppercase tracking-widest font-bold mb-2">The Process</p>
           <h2 className="text-3xl lg:text-4xl font-bold text-navy-blue mb-3">How Optima Connect Works</h2>
-          <p className="text-slate-600 max-w-none">
+          <p className="text-gray-600 max-w-none">
             Four steps take you from browsing to a completed order, whether you need one item or a bulk quote.
           </p>
           <div className="w-20 h-1 bg-accent-orange mx-auto rounded-full mt-4"></div>
@@ -340,11 +340,11 @@ export default function AboutPageClient() {
         >
           {steps.map((step, index) => (
             <m.li key={index} variants={itemVariants} className="relative text-center px-4">
-              <div className="w-16 h-16 mx-auto bg-slate-50 text-accent-orange-dark flex items-center justify-center rounded-2xl mb-5 shadow-md border border-slate-100">
+              <div className="w-16 h-16 mx-auto bg-gray-50 text-accent-orange-dark flex items-center justify-center rounded-2xl mb-5 shadow-md border border-gray-100">
                 {step.icon}
               </div>
               <h3 className="text-lg font-bold mb-2 text-navy-blue">{step.title}</h3>
-              <p className="text-slate-600 leading-relaxed text-sm mb-3">{step.description}</p>
+              <p className="text-gray-600 leading-relaxed text-sm mb-3">{step.description}</p>
               <Link
                 href={step.href}
                 className="inline-flex items-center gap-1 text-accent-orange-dark font-semibold text-sm hover:underline"
@@ -356,11 +356,11 @@ export default function AboutPageClient() {
         </m.ol>
       </section>
 
-      <section className="py-14 md:py-16 bg-slate-100">
+      <section className="py-14 md:py-16 bg-gray-100">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-24 text-center mb-10">
           <p className="text-accent-orange-dark uppercase tracking-widest font-bold mb-2">Our Promise</p>
           <h2 className="text-3xl lg:text-4xl font-bold text-navy-blue mb-3">Why Choose Us?</h2>
-          <p className="text-slate-600 max-w-none">
+          <p className="text-gray-600 max-w-none">
             Six reasons B2B buyers use Optima Connect instead of sourcing through scattered calls and emails.
           </p>
           <div className="w-20 h-1 bg-accent-orange mx-auto rounded-full mt-4"></div>
@@ -377,13 +377,13 @@ export default function AboutPageClient() {
             <m.div
               key={index}
               variants={itemVariants}
-              className="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col"
+              className="bg-white p-8 rounded-2xl shadow-md border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col"
             >
-              <div className="w-14 h-14 bg-slate-50 text-accent-orange-dark flex items-center justify-center rounded-xl mb-6 shadow-inner">
+              <div className="w-14 h-14 bg-gray-50 text-accent-orange-dark flex items-center justify-center rounded-xl mb-6 shadow-inner">
                 {feature.icon}
               </div>
               <h3 className="text-xl font-bold mb-3 text-navy-blue">{feature.title}</h3>
-              <p className="text-slate-600 leading-relaxed mb-4 flex-1">{feature.description}</p>
+              <p className="text-gray-600 leading-relaxed mb-4 flex-1">{feature.description}</p>
               {feature.href && (
                 <Link
                   href={feature.href}
@@ -407,20 +407,20 @@ export default function AboutPageClient() {
 
           <div className="space-y-6">
             {faqs.map((faq, index) => (
-              <div key={index} className="border-b border-slate-100 pb-6">
+              <div key={index} className="border-b border-gray-100 pb-6">
                 <h3 className="text-lg font-bold text-navy-blue mb-2">{faq.question}</h3>
-                <p className="text-slate-600 leading-relaxed">{faq.answer}</p>
+                <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-10 bg-slate-50">
+      <section className="py-10 bg-gray-50">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-24">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold text-navy-blue mb-2">Helpful Resources</h2>
-            <p className="text-slate-600">Policies and support, one click away.</p>
+            <p className="text-gray-600">Policies and support, one click away.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {highlights.map((item, index) => (
@@ -431,14 +431,14 @@ export default function AboutPageClient() {
               >
                 <m.div
                   whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-4 bg-white p-6 rounded-2xl border border-slate-100 h-full hover:border-accent-orange-dark/50 transition-colors"
+                  className="flex items-center gap-4 bg-white p-6 rounded-2xl border border-gray-100 h-full hover:border-accent-orange-dark/50 transition-colors"
                 >
                   <div className="text-accent-orange-dark">
                     {item.icon}
                   </div>
                   <div>
                     <h3 className="font-bold text-navy-blue text-base">{item.title}</h3>
-                    <p className="text-xs text-slate-500">{item.subtitle}</p>
+                    <p className="text-xs text-gray-500">{item.subtitle}</p>
                   </div>
                 </m.div>
               </Link>

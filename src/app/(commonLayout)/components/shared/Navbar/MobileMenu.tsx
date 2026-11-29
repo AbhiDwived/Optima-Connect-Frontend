@@ -69,7 +69,7 @@ const MobileMenu = () => {
         <>
           <div className="fixed inset-0 bg-black/50 z-[59]" onClick={close} />
           <div className="fixed top-0 right-0 h-full w-[75vw] max-w-xs bg-[#0A3D62] z-[60] flex flex-col shadow-2xl transition-transform duration-300 translate-x-0">
-            <div className="flex items-center justify-between px-4 py-3 bg-[#082f4a]">
+            <div className="flex items-center justify-between px-4 py-3 bg-[#072f4d]">
               <span className="text-white font-bold text-base tracking-wide">Optima Connect</span>
               <button onClick={close} className="text-white/70 hover:text-white p-2.5 flex items-center justify-center min-w-[44px] min-h-[44px]" aria-label="Close">
                 <X className="w-5 h-5" />
@@ -77,8 +77,8 @@ const MobileMenu = () => {
             </div>
 
         {user ? (
-          <div className="flex items-center gap-3 px-4 py-4 bg-[#0d4f7c] border-b border-[#0A3D62]">
-            <div className="bg-gradient-to-br from-[#FFB457] to-[#FF705B] w-10 h-10 shrink-0 rounded-full flex items-center justify-center">
+          <div className="flex items-center gap-3 px-4 py-4 bg-[#0a3d62] border-b border-[#0A3D62]">
+            <div className="bg-gradient-to-br from-[#FB8A45] to-[#F85606] w-10 h-10 shrink-0 rounded-full flex items-center justify-center">
               <UserCheck className="w-5 h-5 text-black/80" />
             </div>
             <div className="min-w-0">
@@ -89,7 +89,7 @@ const MobileMenu = () => {
             </div>
           </div>
         ) : (
-          <div className="flex gap-2 px-4 py-4 bg-[#0d4f7c] border-b border-[#0A3D62]">
+          <div className="flex gap-2 px-4 py-4 bg-[#0a3d62] border-b border-[#0A3D62]">
             <Link
               href="/login"
               onClick={close}
@@ -199,7 +199,7 @@ const MobileMenu = () => {
         </div>
 
         {user && (
-          <div className="px-4 py-3 border-t border-white/10 bg-[#082f4a]">
+          <div className="px-4 py-3 border-t border-white/10 bg-[#072f4d]">
             <button
               onClick={handleLogout}
               className="w-full flex items-center justify-center gap-2 bg-red-500/20 hover:bg-red-500/40 text-red-300 hover:text-white text-sm font-semibold py-2.5 rounded-lg transition"

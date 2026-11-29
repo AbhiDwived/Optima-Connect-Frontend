@@ -225,7 +225,7 @@ const Invoice: React.FC<InvoiceProps> = ({
         </button>
         <button
           onClick={handlePrint}
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+          className="bg-navy-600 text-white px-4 py-2 rounded hover:bg-navy-700"
         >
           Print Invoice
         </button>

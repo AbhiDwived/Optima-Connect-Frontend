@@ -1057,7 +1057,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                         <div className="flex flex-wrap items-center gap-2.5">
                           <a
                             href={`tel:${SUPPORT_PHONE_NUMBER}`}
-                            className="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-900 hover:bg-black text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm transition-colors"
+                            className="inline-flex items-center gap-2 px-3.5 py-2 bg-gray-900 hover:bg-black text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm transition-colors"
                           >
                             <HiPhone className="w-4 h-4 text-emerald-400" />
                             <span>Call {SUPPORT_PHONE_FORMATTED}</span>
@@ -1080,7 +1080,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                               });
                               setShowInquiryForm(true);
                             }}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-orange-50 text-orange-950 text-xs sm:text-sm font-semibold rounded-lg border border-orange-300 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-brand-50 text-brand-950 text-xs sm:text-sm font-semibold rounded-lg border border-brand-300 transition-colors cursor-pointer"
                           >
                             <span>Request Quote</span>
                           </button>
@@ -1109,7 +1109,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                             </span>
                             <span
                               id="product-gst-badge"
-                              className="text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 border border-slate-200/90 px-2 py-0.5 rounded-md"
+                              className="text-xs sm:text-sm font-semibold text-gray-700 bg-gray-100 border border-gray-200/90 px-2 py-0.5 rounded-md"
                             >
                               + {gstRate}% GST
                             </span>
@@ -1147,9 +1147,9 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                     )}
 
                     {/* B2B Trust & GST Badge */}
-                    <div className="flex flex-wrap items-center gap-2 text-xs py-2 px-3 bg-blue-50/90 border border-blue-200/80 rounded-lg text-blue-900 shadow-sm">
-                      <span className="font-semibold flex items-center gap-1.5 text-blue-800">
-                        <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
+                    <div className="flex flex-wrap items-center gap-2 text-xs py-2 px-3 bg-navy-50/90 border border-navy-200/80 rounded-lg text-navy-900 shadow-sm">
+                      <span className="font-semibold flex items-center gap-1.5 text-navy-800">
+                        <ShieldCheck className="w-4 h-4 text-navy-600 shrink-0" />
                         100% Tax-Deductible GST Invoice
                       </span>
                       <span className="text-gray-300 hidden sm:inline">•</span>
@@ -1163,12 +1163,12 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                   {topProductDescription && (
                     <div className="space-y-2 text-xs sm:text-sm leading-relaxed">
                       {topProductDescription.text && (
-                        <p className="text-slate-700 font-normal">
+                        <p className="text-gray-700 font-normal">
                           {topProductDescription.text}
                         </p>
                       )}
                       {topProductDescription.specs && (
-                        <p className="text-slate-800 font-medium text-xs sm:text-[13px] bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200/70 inline-block w-full">
+                        <p className="text-gray-800 font-medium text-xs sm:text-[13px] bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200/70 inline-block w-full">
                           {topProductDescription.specs}
                         </p>
                       )}
@@ -1256,7 +1256,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                                 {product.data.slug?.name ? product.data.slug.name.charAt(0).toUpperCase() + product.data.slug.name.slice(1) : 'Slug'}
                               </label>
                               <select
-                                className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                                className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-navy-500 focus:border-navy-500"
                                 value={variantState.innerSlug}
                                 onChange={(e) => handleInnerSlugChange(e.target.value)}
                               >
@@ -1278,7 +1278,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                                   {product.data.subSlug?.name ? product.data.subSlug.name.charAt(0).toUpperCase() + product.data.subSlug.name.slice(1) : 'SubSlug'}
                                 </label>
                                 <select
-                                  className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                                  className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-navy-500 focus:border-navy-500"
                                   value={variantState.innerSubSlug}
                                   onChange={(e) => handleInnerSubSlugChange(e.target.value)}
                                 >
@@ -1316,8 +1316,8 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                                   <label
                                     key={index}
                                     className={`cursor-pointer w-8 h-8 border rounded-full transition-all ${variantState.selected?.color === color
-                                      ? "border-orange-600 ring-2 ring-orange-500"
-                                      : "border-gray-300 hover:ring-1 hover:ring-orange-200"
+                                      ? "border-brand-600 ring-2 ring-brand-500"
+                                      : "border-gray-300 hover:ring-1 hover:ring-brand-200"
                                       }`}
                                     style={{ backgroundColor: color }}
                                     onClick={() => handleVariantChange("color", color)}
@@ -1350,8 +1350,8 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                                   <label
                                     key={index}
                                     className={`cursor-pointer px-3 py-1 border rounded transition-all ${variantState.selected?.size === size
-                                      ? "bg-orange-700 text-white border-orange-700"
-                                      : "border-gray-300 hover:bg-orange-100"
+                                      ? "bg-brand-700 text-white border-brand-700"
+                                      : "border-gray-300 hover:bg-brand-100"
                                       }`}
                                     onClick={() => handleVariantChange("size", size)}
                                   >
@@ -1413,7 +1413,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                             });
                             setShowInquiryForm(true);
                           }}
-                          className="w-full py-3.5 bg-orange-700 hover:bg-orange-800 text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md shadow-orange-700/20 flex items-center justify-center gap-2 cursor-pointer"
+                          className="w-full py-3.5 bg-brand-700 hover:bg-brand-800 text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md shadow-brand-700/20 flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <span>Get Best Quote</span>
                         </button>
@@ -1440,18 +1440,18 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                             });
                             setShowInquiryForm(true);
                           }}
-                          className="w-full py-2.5 px-4 bg-orange-50/70 hover:bg-orange-100/90 text-orange-950 font-semibold text-sm rounded-xl border border-dashed border-orange-300 hover:border-orange-500 transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                          className="w-full py-2.5 px-4 bg-brand-50/70 hover:bg-brand-100/90 text-brand-950 font-semibold text-sm rounded-xl border border-dashed border-brand-300 hover:border-brand-500 transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
                         >
                           <span className="text-base">🏢</span>
                           <span>Request Bulk Price / GST Quotation</span>
-                          <span className="text-[11px] bg-orange-700 text-white font-bold px-2 py-0.5 rounded-full ml-1 uppercase tracking-wide">B2B</span>
+                          <span className="text-[11px] bg-brand-700 text-white font-bold px-2 py-0.5 rounded-full ml-1 uppercase tracking-wide">B2B</span>
                         </button>
                       </div>
                     )}
                   </div>
 
                   {product?.data?.type === "affiliate" && (
-                    <div className="bg-orange-50 border border-orange-200 text-orange-800 px-4 py-3 rounded-lg text-sm mb-4">
+                    <div className="bg-brand-50 border border-brand-200 text-brand-800 px-4 py-3 rounded-lg text-sm mb-4">
                       <strong>Partner Listing:</strong> This product is sold via our affiliate partner. Clicking &ldquo;Buy Now&rdquo; will redirect you to their website to complete your purchase. Platform-level features (like Optima Connect GST invoicing, Optima Connect shipping, and local returns) do not apply to this transaction.
                     </div>
                   )}
@@ -1673,7 +1673,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                   value={userEmail}
                   onChange={(e) => setUserEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                  className="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
                 />
                 <div className="flex gap-3">
                   <button
@@ -1684,7 +1684,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
                   </button>
                   <button
                     onClick={handleStockAlert}
-                    className="flex-1 py-2 bg-orange-700 text-white rounded-lg hover:bg-orange-800"
+                    className="flex-1 py-2 bg-brand-700 text-white rounded-lg hover:bg-brand-800"
                   >
                     Notify Me
                   </button>
@@ -1693,7 +1693,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
             </div>
           )}
 
-          <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 sm:hidden z-40 shadow-lg pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+          <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-gray-200 px-3 py-2.5 sm:hidden z-40 shadow-lg pb-[max(0.625rem,env(safe-area-inset-bottom))]">
             <div className="flex gap-2">
               {product.data.type === "affiliate" ? (
                 <a

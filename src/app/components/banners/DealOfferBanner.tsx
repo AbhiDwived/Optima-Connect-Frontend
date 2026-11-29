@@ -46,7 +46,7 @@ const DealOfferBanner: React.FC = () => {
   if (banner.startDate && new Date(banner.startDate).getTime() > new Date().getTime()) return null;
 
   return (
-    <div className="relative bg-gradient-to-r from-green-500 to-blue-600 rounded-lg overflow-hidden mb-6 min-h-[250px]">
+    <div className="relative bg-gradient-to-r from-green-500 to-navy-600 rounded-lg overflow-hidden mb-6 min-h-[250px]">
       <Image
         src={banner.imageUrl}
         alt={banner.title || "Special Deal Offer"}

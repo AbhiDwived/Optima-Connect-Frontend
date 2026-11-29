@@ -16,7 +16,7 @@ const CheckoutBanner: React.FC = () => {
   if (!banner) return null;
 
   return (
-    <div className="relative bg-gradient-to-r from-green-500 to-blue-600 rounded-lg overflow-hidden mb-4">
+    <div className="relative bg-gradient-to-r from-green-500 to-navy-600 rounded-lg overflow-hidden mb-4">
       <Image
         src={banner.imageUrl}
         alt={banner.title || "Checkout Promotional Banner"}

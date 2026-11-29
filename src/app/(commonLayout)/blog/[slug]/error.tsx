@@ -18,7 +18,7 @@ export default function BlogPostError({
   return (
     <div className="min-h-[60vh] flex items-center justify-center bg-gray-50 px-4 py-16">
       <div className="max-w-md w-full bg-white rounded-2xl shadow-sm border border-gray-200 p-8 text-center">
-        <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-orange-50 flex items-center justify-center text-accent-orange-dark">
+        <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-brand-50 flex items-center justify-center text-accent-orange-dark">
           <AlertCircle className="w-8 h-8" />
         </div>
 
@@ -33,7 +33,7 @@ export default function BlogPostError({
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             onClick={() => reset()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-accent-orange-dark hover:bg-orange-800 text-white font-medium text-sm transition-colors cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-accent-orange-dark hover:bg-brand-800 text-white font-medium text-sm transition-colors cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" /> Try Again
           </button>

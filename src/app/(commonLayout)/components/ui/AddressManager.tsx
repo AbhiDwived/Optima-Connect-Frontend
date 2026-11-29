@@ -181,7 +181,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
         <h3 className="text-lg font-semibold">Delivery Address</h3>
         <button
           onClick={() => setShowForm(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          className="flex items-center gap-2 px-4 py-2 bg-navy-600 text-white rounded-lg hover:bg-navy-700"
         >
           <Plus size={16} />
           Add New Address
@@ -194,7 +194,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
             key={address._id}
             className={`border rounded-lg p-4 cursor-pointer transition-colors ${
               selectedAddressId === address._id 
-                ? 'border-blue-500 bg-blue-50' 
+                ? 'border-navy-500 bg-navy-50' 
                 : 'border-gray-200 hover:border-gray-300'
             }`}
             onClick={() => onAddressSelect?.(address)}
@@ -205,7 +205,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                   {address.addressType === 'Home' ? (
                     <Home size={16} className="text-green-600" />
                   ) : (
-                    <Briefcase size={16} className="text-blue-600" />
+                    <Briefcase size={16} className="text-navy-600" />
                   )}
                   <span className="font-medium">{address.name}</span>
                   <span className="text-sm text-gray-600">{address.phone}</span>
@@ -226,7 +226,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
               
               <div className="flex items-center gap-2">
                 {selectedAddressId === address._id && (
-                  <Check size={20} className="text-blue-600" />
+                  <Check size={20} className="text-navy-600" />
                 )}
                 <button
                   onClick={(e) => {
@@ -234,7 +234,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     handleEdit(address);
                   }}
                   aria-label="Edit address"
-                  className="p-1 text-gray-500 hover:text-blue-600"
+                  className="p-1 text-gray-500 hover:text-navy-600"
                 >
                   <Edit size={16} />
                 </button>
@@ -296,7 +296,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -308,7 +308,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     pattern="[0-9]{10}"
                     value={formData.phone}
                     onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -320,7 +320,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     pattern="[0-9]{6}"
                     value={formData.pincode}
                     onChange={(e) => setFormData({...formData, pincode: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -331,7 +331,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     required
                     value={formData.locality}
                     onChange={(e) => setFormData({...formData, locality: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -342,7 +342,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     rows={2}
                     value={formData.address}
                     onChange={(e) => setFormData({...formData, address: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -353,7 +353,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     required
                     value={formData.city}
                     onChange={(e) => setFormData({...formData, city: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -363,7 +363,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     required
                     value={formData.state}
                     onChange={(e) => setFormData({...formData, state: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
                   >
                     <option value="">--Select State--</option>
                     {states.map(state => (
@@ -378,7 +378,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     type="text"
                     value={formData.landmark}
                     onChange={(e) => setFormData({...formData, landmark: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -389,7 +389,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                     pattern="[0-9]{10}"
                     value={formData.alternatePhone}
                     onChange={(e) => setFormData({...formData, alternatePhone: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
                   />
                 </div>
 
@@ -424,7 +424,7 @@ const AddressManager: React.FC<AddressManagerProps> = ({ onAddressSelect, select
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400"
+                  className="flex-1 py-2 bg-navy-600 text-white rounded-md hover:bg-navy-700 disabled:bg-gray-400"
                 >
                   {loading ? 'Saving...' : 'SAVE'}
                 </button>

@@ -101,7 +101,7 @@ export default function ProductsSeoContent({
         </p>
 
         {/* Buyer's Guide + Related Guides */}
-        <div className="mb-6 p-4 rounded-xl bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <div className="mb-6 p-4 rounded-xl bg-gradient-to-r from-brand-50 to-amber-50 border border-brand-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
           <div>
             <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#0A3D62] text-white text-[11px] font-semibold mb-1.5 uppercase tracking-wide">
               📖 Buyer&apos;s Guide
@@ -116,7 +116,7 @@ export default function ProductsSeoContent({
           </div>
           <Link
             href="/blog"
-            className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 bg-accent-orange-dark hover:bg-orange-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 bg-accent-orange-dark hover:bg-brand-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors"
           >
             Read Blog →
           </Link>
@@ -203,7 +203,7 @@ export default function ProductsSeoContent({
               key={faq.id || index}
               className="group border-b border-gray-100 py-2.5 sm:py-3 w-full cursor-pointer hover:bg-gray-50/30 px-2 sm:px-3 rounded-lg transition duration-200"
             >
-              <summary className="flex justify-between items-center text-sm sm:text-base font-bold text-gray-900 list-none [&::-webkit-details-marker]:hidden group-hover:text-orange-700 transition duration-200">
+              <summary className="flex justify-between items-center text-sm sm:text-base font-bold text-gray-900 list-none [&::-webkit-details-marker]:hidden group-hover:text-brand-700 transition duration-200">
                 <h3 className="text-sm sm:text-base font-bold text-gray-900 inline m-0 p-0">{faq.question}</h3>
                 <svg
                   className="w-4 h-4 text-gray-400 transition-transform duration-300 group-open:rotate-180 flex-shrink-0 ml-4"
@@ -235,7 +235,7 @@ export default function ProductsSeoContent({
                 <Link
                   key={cat._id || cat.slug}
                   href={`/category/${cat.slug}`}
-                  className="group p-2 sm:p-2.5 rounded-xl border border-gray-200 hover:border-orange-500 hover:shadow-xs hover:bg-orange-50/20 text-gray-800 transition-all flex items-center gap-2.5 sm:gap-3 bg-white"
+                  className="group p-2 sm:p-2.5 rounded-xl border border-gray-200 hover:border-brand-500 hover:shadow-xs hover:bg-brand-50/20 text-gray-800 transition-all flex items-center gap-2.5 sm:gap-3 bg-white"
                 >
                   <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center p-1 shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
                     <CategoryImage
@@ -247,7 +247,7 @@ export default function ProductsSeoContent({
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="font-semibold block text-gray-900 text-xs sm:text-sm truncate group-hover:text-orange-600 transition-colors">
+                    <span className="font-semibold block text-gray-900 text-xs sm:text-sm truncate group-hover:text-brand-600 transition-colors">
                       {cat.name}
                     </span>
                     <span className="text-[11px] text-gray-500 block truncate">

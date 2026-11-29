@@ -98,7 +98,7 @@ const VerifyOTP = () => {
     return (
       <div className="flex justify-center items-center min-h-screen bg-gray-100">
         <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md text-center">
-          <h2 className="text-2xl font-semibold text-[#EA580C] mb-4">
+          <h2 className="text-2xl font-semibold text-[#C24500] mb-4">
             No Verification Data Found
           </h2>
           <p className="text-gray-600 mb-4">
@@ -106,7 +106,7 @@ const VerifyOTP = () => {
           </p>
           <a
             href="/register"
-            className="inline-block bg-[#EA580C] text-white px-6 py-2 rounded-md hover:bg-[#DC2626]"
+            className="inline-block bg-[#C24500] text-white px-6 py-2 rounded-md hover:bg-[#DC2626]"
           >
             Go to Register
           </a>
@@ -128,7 +128,7 @@ const VerifyOTP = () => {
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
-        <h2 className="text-2xl font-semibold text-center text-[#EA580C] mb-6">
+        <h2 className="text-2xl font-semibold text-center text-[#C24500] mb-6">
           Verify Your Phone
         </h2>
 
@@ -152,20 +152,20 @@ const VerifyOTP = () => {
           </label>
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-[#EA580C] w-5 h-5" />
+              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-[#C24500] w-5 h-5" />
               <input
                 type="text"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
                 placeholder="Enter 6-digit OTP"
-                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+                className="w-full pl-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#C24500]"
                 maxLength={6}
               />
             </div>
             <button
               onClick={() => sendOTP(phone)}
               disabled={resendLoading}
-              className="px-3 py-2 border border-[#EA580C] text-[#EA580C] rounded-md disabled:opacity-50"
+              className="px-3 py-2 border border-[#C24500] text-[#C24500] rounded-md disabled:opacity-50"
               title="Resend OTP"
             >
               {resendLoading ? (
@@ -180,7 +180,7 @@ const VerifyOTP = () => {
         <button
           onClick={handleVerify}
           disabled={loading}
-          className="w-full py-2 bg-[#EA580C] text-white rounded-md disabled:opacity-50"
+          className="w-full py-2 bg-[#C24500] text-white rounded-md disabled:opacity-50"
         >
           {loading ? "Verifying..." : "Verify Account"}
         </button>

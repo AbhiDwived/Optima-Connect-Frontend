@@ -283,7 +283,7 @@ export default function BrandPageClient({
         aria-label="Breadcrumb"
         className="text-xs sm:text-sm text-gray-500 mb-3 sm:mb-4 flex items-center gap-1.5"
       >
-        <Link href="/" className="hover:text-orange-600 transition-colors">
+        <Link href="/" className="hover:text-brand-600 transition-colors">
           Home
         </Link>
         <span className="text-gray-400 select-none" aria-hidden="true">
@@ -314,7 +314,7 @@ export default function BrandPageClient({
               <ShieldCheck size={15} className="text-green-600" /> 100% Genuine Brands
             </span>
             <span className="flex items-center gap-1 font-medium text-gray-700">
-              <Award size={15} className="text-orange-500" /> Authorized Distributors
+              <Award size={15} className="text-brand-500" /> Authorized Distributors
             </span>
             <span>• {totalBrands} Brands Listed</span>
           </div>
@@ -342,9 +342,9 @@ export default function BrandPageClient({
                   <Link
                     key={brand._id || brand.slug}
                     href={`/brand/${brand.slug}`}
-                    className="group flex flex-col items-center p-3 sm:p-4 rounded-xl border border-gray-200 bg-white hover:border-orange-500 hover:shadow-md transition-all duration-300 text-center"
+                    className="group flex flex-col items-center p-3 sm:p-4 rounded-xl border border-gray-200 bg-white hover:border-brand-500 hover:shadow-md transition-all duration-300 text-center"
                   >
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center p-1.5 sm:p-2 rounded-lg bg-gray-50 group-hover:bg-orange-50/50 transition-colors">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center p-1.5 sm:p-2 rounded-lg bg-gray-50 group-hover:bg-brand-50/50 transition-colors">
                       {brand.logo ? (
                         <Image
                           src={getOptimizedImageUrl(brand.logo, '400')}
@@ -359,13 +359,13 @@ export default function BrandPageClient({
                           className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
-                        <span className="text-lg sm:text-xl font-bold text-gray-400 group-hover:text-orange-600 transition-colors">
+                        <span className="text-lg sm:text-xl font-bold text-gray-400 group-hover:text-brand-600 transition-colors">
                           {getBrandInitials(brand.name)}
                         </span>
                       )}
                     </div>
 
-                    <span className="mt-2 sm:mt-3 text-xs sm:text-sm font-semibold text-gray-800 text-center group-hover:text-orange-600 transition-colors line-clamp-1">
+                    <span className="mt-2 sm:mt-3 text-xs sm:text-sm font-semibold text-gray-800 text-center group-hover:text-brand-600 transition-colors line-clamp-1">
                       {brand.name}
                     </span>
 
@@ -384,7 +384,7 @@ export default function BrandPageClient({
                   {currentPage > 1 ? (
                     <Link
                       href={brandPageUrl(currentPage - 1)}
-                      className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
+                      className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
                     >
                       Previous
                     </Link>
@@ -410,7 +410,7 @@ export default function BrandPageClient({
                       <span
                         key={p}
                         aria-current="page"
-                        className="min-w-[36px] sm:min-w-[40px] min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-orange-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
+                        className="min-w-[36px] sm:min-w-[40px] min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-brand-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center shadow-xs"
                       >
                         {p}
                       </span>
@@ -418,7 +418,7 @@ export default function BrandPageClient({
                       <Link
                         key={p}
                         href={brandPageUrl(p as number)}
-                        className="min-w-[36px] sm:min-w-[40px] min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
+                        className="min-w-[36px] sm:min-w-[40px] min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
                       >
                         {p}
                       </Link>
@@ -428,7 +428,7 @@ export default function BrandPageClient({
                   {currentPage < totalPages ? (
                     <Link
                       href={brandPageUrl(currentPage + 1)}
-                      className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
+                      className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-gray-300 text-xs sm:text-sm text-gray-700 hover:border-brand-500 hover:text-brand-600 transition-colors flex items-center justify-center font-medium cursor-pointer"
                     >
                       Next
                     </Link>
@@ -474,7 +474,7 @@ export default function BrandPageClient({
                   key={faq.id || index}
                   className="group border-b border-gray-100 py-2.5 sm:py-3 w-full cursor-pointer hover:bg-gray-50/30 px-2 sm:px-3 rounded-lg transition duration-200"
                 >
-                  <summary className="flex justify-between items-center text-sm sm:text-base font-bold text-gray-900 list-none [&::-webkit-details-marker]:hidden group-hover:text-orange-700 transition duration-200">
+                  <summary className="flex justify-between items-center text-sm sm:text-base font-bold text-gray-900 list-none [&::-webkit-details-marker]:hidden group-hover:text-brand-700 transition duration-200">
                     <h3 className="text-sm sm:text-base font-bold text-gray-900 inline m-0 p-0">{faq.question}</h3>
                     <ChevronDown className="w-4 h-4 text-gray-400 transition-transform duration-300 group-open:rotate-180 flex-shrink-0 ml-4" />
                   </summary>
@@ -522,10 +522,10 @@ export default function BrandPageClient({
                     <Link
                       key={`brand-featured-${bIdx}`}
                       href={`/brand/${brandSlug}`}
-                      className="group relative flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-white rounded-xl border border-gray-200/90 shadow-2xs hover:shadow-md hover:border-orange-500 transition-all duration-200 hover:-translate-y-0.5"
+                      className="group relative flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-white rounded-xl border border-gray-200/90 shadow-2xs hover:shadow-md hover:border-brand-500 transition-all duration-200 hover:-translate-y-0.5"
                     >
                     {logoUrl ? (
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-white border border-gray-100 p-1 flex items-center justify-center flex-shrink-0 shadow-2xs group-hover:border-orange-200 transition-colors overflow-hidden">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-white border border-gray-100 p-1 flex items-center justify-center flex-shrink-0 shadow-2xs group-hover:border-brand-200 transition-colors overflow-hidden">
                         <Image
                           src={getOptimizedImageUrl(logoUrl, '400')}
                           alt={`${displayName} Brand Logo`}
@@ -537,17 +537,17 @@ export default function BrandPageClient({
                         />
                       </div>
                     ) : (
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-100/90 flex items-center justify-center flex-shrink-0 text-xs sm:text-sm font-bold text-orange-700 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-200 shadow-2xs">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-gradient-to-br from-brand-50 to-amber-50 border border-brand-100/90 flex items-center justify-center flex-shrink-0 text-xs sm:text-sm font-bold text-brand-700 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-200 shadow-2xs">
                         {initials}
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs sm:text-sm font-semibold text-gray-900 group-hover:text-orange-600 transition-colors truncate">
+                      <div className="text-xs sm:text-sm font-semibold text-gray-900 group-hover:text-brand-600 transition-colors truncate">
                         {displayName}
                       </div>
                     </div>
                     <svg
-                      className="w-3.5 h-3.5 text-gray-300 group-hover:text-orange-500 transition-transform duration-200 group-hover:translate-x-0.5 flex-shrink-0"
+                      className="w-3.5 h-3.5 text-gray-300 group-hover:text-brand-500 transition-transform duration-200 group-hover:translate-x-0.5 flex-shrink-0"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"

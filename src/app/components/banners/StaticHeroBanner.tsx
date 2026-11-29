@@ -105,7 +105,7 @@ export default function StaticHeroBanner({ firstBanner }: StaticHeroBannerProps)
                 {firstBanner.buttonText && firstBanner.buttonLink && (
                   <a
                     href={firstBanner.buttonLink}
-                    className="inline-block bg-[#F39C12] hover:bg-[#E67E22] text-white font-semibold px-4 py-1.5 sm:px-6 sm:py-2.5 rounded-lg transition-all duration-300 transform hover:scale-105 text-xs sm:text-base shadow-md"
+                    className="inline-block bg-[#F39C12] hover:bg-[#F85606] text-white font-semibold px-4 py-1.5 sm:px-6 sm:py-2.5 rounded-lg transition-all duration-300 transform hover:scale-105 text-xs sm:text-base shadow-md"
                   >
                     {firstBanner.buttonText}
                   </a>

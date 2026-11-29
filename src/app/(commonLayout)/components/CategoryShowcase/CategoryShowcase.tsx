@@ -227,7 +227,7 @@ export default async function CategoryShowcase({
                   {topBrands.map((brand) => {
                     const content = (
                       <>
-                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-gray-200 bg-white shadow-xs group-hover:shadow-md group-hover:border-orange-300 flex items-center justify-center overflow-hidden p-1.5 sm:p-2 transition-all">
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-gray-200 bg-white shadow-xs group-hover:shadow-md group-hover:border-brand-300 flex items-center justify-center overflow-hidden p-1.5 sm:p-2 transition-all">
                           {getSafeImageUrl(brand.logo, '') ? (
                             <Image
                               src={getSafeImageUrl(brand.logo)}

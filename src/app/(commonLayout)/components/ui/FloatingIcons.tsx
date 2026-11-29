@@ -89,7 +89,7 @@ const FloatingIcons: React.FC<FloatingIconsProps> = ({
           {formattedPhone && (
             <a
               href={`tel:+${formattedPhone}`}
-              className="w-12 h-12 min-w-[48px] min-h-[48px] bg-[#0088cc] text-white p-3 sm:p-3.5 rounded-full shadow-2xl hover:scale-110 hover:bg-[#0077b5] transition-all duration-300 text-2xl sm:text-3xl flex items-center justify-center group"
+              className="w-12 h-12 min-w-[48px] min-h-[48px] bg-[#0a3d62] text-white p-3 sm:p-3.5 rounded-full shadow-2xl hover:scale-110 hover:bg-[#072f4d] transition-all duration-300 text-2xl sm:text-3xl flex items-center justify-center group"
               aria-label="Call Customer Support"
             >
               <MdLocalPhone />
@@ -103,14 +103,14 @@ const FloatingIcons: React.FC<FloatingIconsProps> = ({
       {!isProductPage && (
         <div 
           id="mobile-bottom-lead-bar"
-          className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/90 py-2 px-3 flex items-center justify-between gap-2 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
+          className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200/90 py-2 px-3 flex items-center justify-between gap-2 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
         >
         {formattedPhone && (
           <a
             href={`tel:+${formattedPhone}`}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 bg-slate-100 active:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition-colors border border-slate-200/60"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 bg-gray-100 active:bg-gray-200 text-gray-800 rounded-xl text-xs font-bold transition-colors border border-gray-200/60"
           >
-            <MdLocalPhone className="w-4 h-4 text-[#0088cc]" />
+            <MdLocalPhone className="w-4 h-4 text-[#0a3d62]" />
             <span>Call</span>
           </a>
         )}
@@ -130,7 +130,7 @@ const FloatingIcons: React.FC<FloatingIconsProps> = ({
 
         <Link
           href="/bulk-order"
-          className="flex-1 flex items-center justify-center gap-1 py-2.5 px-2 bg-accent-orange-dark active:bg-orange-700 text-white rounded-xl text-xs font-bold transition-colors shadow-xs"
+          className="flex-1 flex items-center justify-center gap-1 py-2.5 px-2 bg-accent-orange-dark active:bg-brand-700 text-white rounded-xl text-xs font-bold transition-colors shadow-xs"
         >
           <span>Get Quote →</span>
         </Link>

@@ -111,7 +111,7 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
   return (
     <div className="hidden lg:flex relative z-20 shrink-0" onMouseLeave={leaveMenu} onMouseEnter={keepOpen}>
       <aside aria-label="Shop by category" className={asideClass}>
-        <div className="flex items-center gap-2 px-4 py-2.5 bg-[#0B3366] text-white rounded-t-xl">
+        <div className="flex items-center gap-2 px-4 py-2.5 bg-[#0A3D62] text-white rounded-t-xl">
           <LayoutGrid className="w-4 h-4" />
           <span className="text-sm font-bold tracking-wide uppercase">Categories</span>
         </div>
@@ -122,7 +122,7 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
                 href={`/category/${m.slug}`}
                 prefetch={false}
                 className={`flex items-center gap-2.5 px-3 py-[5px] text-[13px] transition-colors ${
-                  mainSlug === m.slug ? "bg-orange-50 text-[#C24500]" : "text-gray-800 hover:bg-orange-50"
+                  mainSlug === m.slug ? "bg-brand-50 text-[#C24500]" : "text-gray-800 hover:bg-brand-50"
                 }`}
               >
                 <Thumb src={m.image} name={m.name} size="w-5 h-5" />
@@ -139,7 +139,7 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
         <div className="absolute left-full top-0 h-full flex" onMouseEnter={keepOpen}>
           {/* Column 2: sub-categories */}
           <div className="w-72 h-full bg-white border border-gray-200 -ml-px shadow-lg p-3 flex flex-col">
-            <Link href={`/category/${main.slug}`} prefetch={false} className="block text-base font-bold text-[#0B3366] hover:text-[#C24500] mb-2 px-2">
+            <Link href={`/category/${main.slug}`} prefetch={false} className="block text-base font-bold text-[#0A3D62] hover:text-[#C24500] mb-2 px-2">
               {main.name} →
             </Link>
             <ul className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col gap-0.5">
@@ -148,8 +148,8 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
                   <Link
                     href={`/category/${c.slug}`}
                     prefetch={false}
-                    className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-sm hover:bg-orange-50 hover:text-[#C24500] ${
-                      subSlug === c.slug ? "bg-orange-50 text-[#C24500]" : "text-gray-700"
+                    className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-sm hover:bg-brand-50 hover:text-[#C24500] ${
+                      subSlug === c.slug ? "bg-brand-50 text-[#C24500]" : "text-gray-700"
                     }`}
                   >
                     <Thumb src={c.image} name={c.name} size="w-6 h-6" />
@@ -165,7 +165,7 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
           {/* Column 3: all products of the hovered sub-category */}
           {sub && (
             <div className="w-[300px] h-full bg-white border border-gray-200 -ml-px shadow-lg p-2.5 flex flex-col rounded-r-xl">
-              <Link href={`/category/${sub.slug}`} prefetch={false} className="block text-sm font-bold text-[#0B3366] hover:text-[#C24500] mb-2 px-2 truncate">
+              <Link href={`/category/${sub.slug}`} prefetch={false} className="block text-sm font-bold text-[#0A3D62] hover:text-[#C24500] mb-2 px-2 truncate">
                 {sub.name}
                 {products ? ` (${products.length})` : ""} → View page
               </Link>
@@ -181,7 +181,7 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
                       <Link
                         href={`/product/${p.urlSlug || p._id}`}
                         prefetch={false}
-                        className="flex items-center gap-2 px-1.5 py-2 rounded-md hover:bg-orange-50/60 group/p"
+                        className="flex items-center gap-2 px-1.5 py-2 rounded-md hover:bg-brand-50/60 group/p"
                       >
                         <span className="relative h-9 w-9 flex-shrink-0 rounded-lg bg-gray-50 border border-gray-200/70 overflow-hidden">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -198,18 +198,18 @@ export default function CategoryMegaMenu({ tree, asideClass }: { tree: CategoryT
                           />
                         </span>
                         <span className="flex flex-col flex-grow min-w-0">
-                          <span className="text-xs font-semibold line-clamp-1 leading-snug text-gray-800 group-hover/p:text-[#ff6600]" title={p.name}>
+                          <span className="text-xs font-semibold line-clamp-1 leading-snug text-gray-800 group-hover/p:text-[#f85606]" title={p.name}>
                             {p.name}
                           </span>
                           <span className="flex items-center justify-between gap-2 mt-0.5">
                             <span className="text-[11px] text-gray-400 truncate">{p.brand || ""}</span>
                             <span className="flex items-center gap-1.5 shrink-0 text-xs">
                               {p.isPriceOnRequest || !selling ? (
-                                <span className="text-[#ff6600] font-bold text-xs">Price on request</span>
+                                <span className="text-[#f85606] font-bold text-xs">Price on request</span>
                               ) : (
                                 <>
                                   {hasDiscount && <span className="text-gray-400 line-through text-[11px]">{inr(mrp)}</span>}
-                                  <span className="text-[#ff6600] font-bold text-xs">{inr(selling)}</span>
+                                  <span className="text-[#f85606] font-bold text-xs">{inr(selling)}</span>
                                   <span className="text-[10px] text-gray-500">+ GST</span>
                                 </>
                               )}

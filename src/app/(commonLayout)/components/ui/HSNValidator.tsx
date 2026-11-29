@@ -49,7 +49,7 @@ const HSNValidator = ({ initialHSN = "", onHSNSelect }: HSNValidatorProps) => {
             value={hsnCode}
             onChange={(e) => setHsnCode(e.target.value)}
             className={`w-full p-3 border rounded-md focus:outline-none focus:ring-2 ${
-              isValid ? 'border-green-300 focus:ring-green-500' : 'border-gray-300 focus:ring-blue-500'
+              isValid ? 'border-green-300 focus:ring-green-500' : 'border-gray-300 focus:ring-navy-500'
             }`}
           />
           {hsnCode && (
@@ -64,7 +64,7 @@ const HSNValidator = ({ initialHSN = "", onHSNSelect }: HSNValidatorProps) => {
             placeholder="GST Rate (%)"
             value={gstRate}
             onChange={(e) => setGstRate(Number(e.target.value))}
-            className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-navy-500"
           />
         </div>
       </div>
@@ -77,7 +77,7 @@ const HSNValidator = ({ initialHSN = "", onHSNSelect }: HSNValidatorProps) => {
               key={item.code}
               type="button"
               onClick={() => handleHSNSelect(item.code, item.gst)}
-              className="text-left p-2 hover:bg-blue-50 rounded text-sm border"
+              className="text-left p-2 hover:bg-navy-50 rounded text-sm border"
             >
               <span className="font-medium">{item.code}</span> - {item.description} ({item.gst}%)
             </button>

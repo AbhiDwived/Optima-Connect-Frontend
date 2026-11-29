@@ -57,7 +57,7 @@ export default function MyInquiriesPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#F6550C] mx-auto mb-2"></div>
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#F85606] mx-auto mb-2"></div>
           <p className="text-gray-600">Loading...</p>
         </div>
       </div>
@@ -69,7 +69,7 @@ export default function MyInquiriesPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-800 mb-4">Please Login</h1>
-          <a href="/login" className="text-blue-600 hover:underline">
+          <a href="/login" className="text-navy-600 hover:underline">
             Go to Login
           </a>
         </div>
@@ -88,7 +88,7 @@ export default function MyInquiriesPage() {
           <button
             onClick={fetchInquiries}
             disabled={loading}
-            className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+            className="flex items-center px-4 py-2 bg-navy-600 text-white rounded-lg hover:bg-navy-700 disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -97,7 +97,7 @@ export default function MyInquiriesPage() {
 
         {loading ? (
           <div className="text-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-navy-600 mx-auto"></div>
             <p className="mt-4 text-gray-600">Loading your inquiries...</p>
           </div>
         ) : inquiries.length > 0 ? (
@@ -113,7 +113,7 @@ export default function MyInquiriesPage() {
                   </div>
                   <span className={`px-3 py-1 text-sm font-medium rounded-full ${
                     inquiry.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                    inquiry.status === 'contacted' ? 'bg-blue-100 text-blue-800' :
+                    inquiry.status === 'contacted' ? 'bg-navy-100 text-navy-800' :
                     'bg-green-100 text-green-800'
                   }`}>
                     {inquiry.status.charAt(0).toUpperCase() + inquiry.status.slice(1)}
@@ -138,9 +138,9 @@ export default function MyInquiriesPage() {
                 </div>
 
                 {inquiry.message && (
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <p className="text-sm font-medium text-blue-800 mb-2">Your Message:</p>
-                    <p className="text-blue-700">{inquiry.message}</p>
+                  <div className="bg-navy-50 p-4 rounded-lg">
+                    <p className="text-sm font-medium text-navy-800 mb-2">Your Message:</p>
+                    <p className="text-navy-700">{inquiry.message}</p>
                   </div>
                 )}
               </div>
@@ -155,7 +155,7 @@ export default function MyInquiriesPage() {
             </p>
             <a
               href="/products"
-              className="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="inline-flex items-center px-6 py-3 bg-navy-600 text-white rounded-lg hover:bg-navy-700 transition-colors"
             >
               Browse Products
             </a>

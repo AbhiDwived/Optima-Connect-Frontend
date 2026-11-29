@@ -22,25 +22,25 @@ export default function NotFoundContent() {
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/"
-          className="bg-orange-600 text-white px-6 py-2 rounded-lg hover:bg-orange-700 transition"
+          className="bg-brand-600 text-white px-6 py-2 rounded-lg hover:bg-brand-700 transition"
         >
           Go Home
         </Link>
         <Link
           href="/products"
-          className="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:border-orange-500 hover:text-orange-600 transition"
+          className="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:border-brand-500 hover:text-brand-600 transition"
         >
           Browse Products
         </Link>
         <Link
           href="/category"
-          className="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:border-orange-500 hover:text-orange-600 transition"
+          className="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:border-brand-500 hover:text-brand-600 transition"
         >
           Browse Categories
         </Link>
         <Link
           href="/products"
-          className="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:border-orange-500 hover:text-orange-600 transition"
+          className="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:border-brand-500 hover:text-brand-600 transition"
         >
           Browse Products
         </Link>

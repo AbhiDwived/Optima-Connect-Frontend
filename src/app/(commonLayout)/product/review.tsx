@@ -394,7 +394,7 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
           <div className="mt-4 flex items-center space-x-6">
             <button
               onClick={() => onLikeReview(review._id)}
-              className="text-blue-600 hover:text-blue-800"
+              className="text-navy-600 hover:text-navy-800"
             >
               👍 {review.likes.length}
             </button>
@@ -410,7 +410,7 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
               editingReviewId !== review._id && (
                 <button
                   onClick={() => handleStartEditReview(review)}
-                  className="text-accent-orange-dark hover:text-orange-800"
+                  className="text-accent-orange-dark hover:text-brand-800"
                 >
                   ✏️ Edit
                 </button>
@@ -479,7 +479,7 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
             onClick={() =>
               setVisibleCount((prev) => Math.min(prev + 5, REVIEWS_MAX))
             }
-            className="px-6 py-2 rounded-md border border-orange-700 text-orange-800 font-semibold hover:bg-orange-700 hover:text-white transition-colors"
+            className="px-6 py-2 rounded-md border border-brand-700 text-brand-800 font-semibold hover:bg-brand-700 hover:text-white transition-colors"
           >
             See More
           </button>

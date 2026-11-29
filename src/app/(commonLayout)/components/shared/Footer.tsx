@@ -65,7 +65,7 @@ const FooterSSR = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-50 mt-4 overflow-hidden bg-[#072F4D] text-slate-300">
+    <footer className="relative z-50 mt-4 overflow-hidden bg-[#072F4D] text-gray-300">
       {/* subtle dot texture + glow */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -91,7 +91,7 @@ const FooterSSR = () => {
                 </span>
                 <div>
                   <p className="text-sm font-semibold text-white">{title}</p>
-                  <p className="text-xs text-slate-400">{text}</p>
+                  <p className="text-xs text-gray-400">{text}</p>
                 </div>
               </li>
             ))}
@@ -115,7 +115,7 @@ const FooterSSR = () => {
             <p className="mt-5 text-[15px] font-bold tracking-wide text-white">
               <span style={{ color: ACCENT }}>OPTIMA</span> CONNECT PVT. LTD.
             </p>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-400">
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-gray-400">
               Industrial tools, test &amp; measurement instruments and soldering equipment for factories, labs and
               service teams.
             </p>
@@ -133,7 +133,7 @@ const FooterSSR = () => {
                       <Link
                         href={link.href}
                         prefetch={false}
-                        className="group inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-white"
+                        className="group inline-flex items-center gap-1.5 text-gray-300 transition-colors hover:text-white"
                       >
                         <ChevronRight
                           className="h-3 w-3 shrink-0 text-[#F39C12] opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100"
@@ -169,7 +169,7 @@ const FooterSSR = () => {
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </IconBox>
                   <span>
-                    <span className="block text-[11px] uppercase tracking-wider text-slate-500">Call / WhatsApp</span>
+                    <span className="block text-[11px] uppercase tracking-wider text-gray-500">Call / WhatsApp</span>
                     <span className="block font-semibold text-white group-hover:text-[#F5B041]">
                       {SUPPORT_PHONE_FORMATTED}
                     </span>
@@ -182,7 +182,7 @@ const FooterSSR = () => {
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </IconBox>
                   <span>
-                    <span className="block text-[11px] uppercase tracking-wider text-slate-500">Email</span>
+                    <span className="block text-[11px] uppercase tracking-wider text-gray-500">Email</span>
                     <span
                       className="block font-semibold text-white group-hover:text-[#F5B041]"
                       dangerouslySetInnerHTML={{ __html: "<!--email_off-->info@optimaconnect.in<!--email_on-->" }}
@@ -195,8 +195,8 @@ const FooterSSR = () => {
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </IconBox>
                 <span>
-                  <span className="block text-[11px] uppercase tracking-wider text-slate-500">Address</span>
-                  <address className="not-italic leading-relaxed text-slate-300">
+                  <span className="block text-[11px] uppercase tracking-wider text-gray-500">Address</span>
+                  <address className="not-italic leading-relaxed text-gray-300">
                     Plot no. 11, Kharsa No. 921, New Karhera Colony, Mohan Nagar, Ghaziabad, U.P. 201007
                   </address>
                 </span>
@@ -208,14 +208,14 @@ const FooterSSR = () => {
 
       {/* Bottom bar */}
       <div className="relative border-t border-white/10 bg-black/20">
-        <div className="container mx-auto flex flex-col gap-2 px-4 py-4 text-xs text-slate-400 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className="container mx-auto flex flex-col gap-2 px-4 py-4 text-xs text-gray-400 sm:px-6 md:flex-row md:items-center md:justify-between">
           <p>&copy; {year} Optima Connect Pvt. Ltd. All rights reserved.</p>
           <p>
-            GSTIN: <span className="text-slate-300">09AAECO2485N1ZU</span>
+            GSTIN: <span className="text-gray-300">09AAECO2485N1ZU</span>
             <span className="mx-2" aria-hidden="true">
               ·
             </span>
-            CIN: <span className="text-slate-300">U47912UP2023PTC193933</span>
+            CIN: <span className="text-gray-300">U47912UP2023PTC193933</span>
           </p>
           <nav aria-label="Legal" className="flex gap-4">
             <Link href="/terms-of-use" prefetch={false} className="hover:text-white">
