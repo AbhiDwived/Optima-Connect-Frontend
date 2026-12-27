@@ -17,6 +17,7 @@ import {
   ClipboardList,
   Boxes,
   Tags,
+  Layers,
   Award,
   Share2,
   ShoppingBag,
@@ -36,6 +37,8 @@ import {
   ReceiptText,
   Newspaper,
   Clock,
+  Star,
+  Trash2,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -73,27 +76,6 @@ const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
-    title: "Enquiries & Quotes",
-    items: [
-      {
-        label: "Quotations",
-        href: "/dashboard/admin/quotations",
-        icon: ReceiptText,
-        aliases: ["/dashboard/admin/quotations/create"],
-      },
-      {
-        label: "Product Enquiries",
-        href: "/dashboard/admin/inquiries",
-        icon: MessageSquareQuote,
-      },
-      {
-        label: "Contact Messages",
-        href: "/dashboard/admin/contacts",
-        icon: Mail,
-      },
-    ],
-  },
-  {
     title: "User Management",
     items: [
       {
@@ -116,6 +98,27 @@ const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    title: "Seller Management",
+    items: [
+      {
+        label: "Sellers",
+        href: "/dashboard/admin/sellers",
+        icon: Store,
+        aliases: ["/dashboard/admin/seller-management"],
+      },
+      {
+        label: "Seller Requests",
+        href: "/dashboard/admin/sellerrequest",
+        icon: UserCheck,
+      },
+      {
+        label: "Seller Validity",
+        href: "/dashboard/admin/seller-validtill",
+        icon: ShieldCheck,
+      },
+    ],
+  },
+  {
     title: "Product Catalog",
     items: [
       {
@@ -129,7 +132,12 @@ const NAV_SECTIONS: NavSection[] = [
         icon: Archive,
       },
       {
-        label: "Pending Products",
+        label: "Deleted Products",
+        href: "/dashboard/admin/deleted-products",
+        icon: Trash2,
+      },
+      {
+        label: "Product Requests",
         href: "/dashboard/admin/products-request",
         icon: ClipboardList,
       },
@@ -142,6 +150,11 @@ const NAV_SECTIONS: NavSection[] = [
         label: "Categories",
         href: "/dashboard/admin/categories",
         icon: Tags,
+      },
+      {
+        label: "Sub-Categories",
+        href: "/dashboard/admin/sub-categories",
+        icon: Layers,
       },
       {
         label: "Brands",
@@ -166,8 +179,103 @@ const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
-    title: "Promotions",
+    title: "Orders & Fulfillment",
     items: [
+      {
+        label: "Orders",
+        href: "/dashboard/admin/orders",
+        icon: ShoppingBag,
+      },
+      {
+        label: "Return & Refund",
+        href: "/dashboard/admin/return",
+        icon: RotateCcw,
+      },
+      {
+        label: "Shiprocket Logistics",
+        href: "/dashboard/admin/shiprocket",
+        icon: Truck,
+      },
+    ],
+  },
+  {
+    title: "Inquiries & Leads",
+    items: [
+      {
+        label: "Quotations",
+        href: "/dashboard/admin/quotations",
+        icon: ReceiptText,
+        aliases: [
+          "/dashboard/admin/quotations/create",
+          "/dashboard/admin/bulk-quotations",
+          "/dashboard/admin/bulk-quotations/create",
+        ],
+      },
+      {
+        label: "Bulk Order Inquiries",
+        href: "/dashboard/admin/inquiries",
+        icon: MessageSquareQuote,
+      },
+      {
+        label: "Contact Messages",
+        href: "/dashboard/admin/contacts",
+        icon: Mail,
+      },
+      {
+        label: "Reviews",
+        href: "/dashboard/admin/reviews",
+        icon: Star,
+      },
+    ],
+  },
+  {
+    title: "Sales Management",
+    items: [
+      {
+        label: "Platform Revenue",
+        href: "/dashboard/admin/revenue",
+        icon: IndianRupee,
+      },
+      {
+        label: "Sales Analytics",
+        href: "/dashboard/admin/sales",
+        icon: TrendingUp,
+      },
+      {
+        label: "Not Dispatched",
+        href: "/dashboard/admin/sales?tab=items",
+        icon: Clock,
+      },
+      {
+        label: "Purchase Orders",
+        href: "/dashboard/admin/purchase",
+        icon: Receipt,
+      },
+      {
+        label: "Seller Withdrawals",
+        href: "/dashboard/admin/withdrawals",
+        icon: CreditCard,
+      },
+      {
+        label: "Commission Management",
+        href: "/dashboard/admin/commission",
+        icon: Percent,
+      },
+      {
+        label: "Subscription Requests",
+        href: "/dashboard/admin/subscription-requests",
+        icon: BadgeCheck,
+      },
+    ],
+  },
+  {
+    title: "Marketing & Promotions",
+    items: [
+      {
+        label: "Discount Coupons",
+        href: "/dashboard/admin/coupons",
+        icon: TicketPercent,
+      },
       {
         label: "Banner Management",
         href: "/dashboard/admin/banner",
@@ -182,6 +290,7 @@ const NAV_SECTIONS: NavSection[] = [
         label: "Page Content",
         href: "/dashboard/admin/content",
         icon: FileText,
+        aliases: ["/dashboard/marketing/content"],
       },
       {
         label: "Blog Management",
@@ -217,6 +326,11 @@ const isItemActive = (
     return true;
   }
 
+  if (item.href === "/dashboard/admin/sales") {
+    if (pathname === "/dashboard/admin/sales" && searchParams.get("tab") === "items") {
+      return false;
+    }
+  }
 
   if (pathname === item.href) return true;
   if (item.aliases?.some((alias) => pathname.startsWith(alias))) return true;
@@ -229,6 +343,24 @@ const isItemActive = (
 const AdminSidebar = ({ isOpen, setIsOpen }: AdminSidebarProps) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const [pendingReviewsCount, setPendingReviewsCount] = React.useState<number>(0);
+
+  React.useEffect(() => {
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+    if (!apiBase) return;
+    let cancelled = false;
+    fetch(`${apiBase}/reviews/admin/pending-count`, { credentials: "include" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!cancelled && typeof json?.data?.count === "number") {
+          setPendingReviewsCount(json.data.count);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname]);
 
   return (
     <>
@@ -298,6 +430,12 @@ const AdminSidebar = ({ isOpen, setIsOpen }: AdminSidebarProps) => {
                           <span className="truncate">{item.label}</span>
                         </span>
 
+                        {item.href === "/dashboard/admin/reviews" && pendingReviewsCount > 0 && (
+                          <span className="ml-2 shrink-0 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                            {pendingReviewsCount}
+                          </span>
+                        )}
+
                         {item.badge && item.badge.variant === "pulse" && (
                           <span className="flex items-center gap-1 shrink-0 ml-2">
                             <span className="relative flex h-2 w-2">
@@ -307,6 +445,12 @@ const AdminSidebar = ({ isOpen, setIsOpen }: AdminSidebarProps) => {
                             <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded-full border border-emerald-200">
                               {item.badge.text}
                             </span>
+                          </span>
+                        )}
+
+                        {item.badge && item.badge.variant === "solid" && (
+                          <span className="ml-2 shrink-0 text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-full border border-emerald-200">
+                            {item.badge.text}
                           </span>
                         )}
                       </Link>
