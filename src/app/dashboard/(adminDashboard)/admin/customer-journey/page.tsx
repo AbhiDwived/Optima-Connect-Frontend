@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo, Suspense } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef, Suspense } from "react";
 import axios from "axios";
 import { useSelector } from "react-redux";
 import { RootState } from "@/app/lib/redux/store";
@@ -136,9 +136,25 @@ function CustomerJourneyContent() {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const inFlightRef = useRef<boolean>(false);
+
   // Fetch live sessions from backend with pagination & filters
   const fetchLiveSessions = useCallback(
     async (isSilent = false) => {
+      // Prevent auto-refresh polling from piling up while a request is already in-flight
+      if (isSilent && inFlightRef.current) {
+        return;
+      }
+
+      // Abort any previous in-flight request so stale responses never overwrite newer filters
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+      }
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+      inFlightRef.current = true;
+
       if (!isSilent) setLoading(true);
       else setRefreshing(true);
 
@@ -164,7 +180,10 @@ function CustomerJourneyContent() {
           },
           headers: getAuthHeaders(),
           withCredentials: true,
+          signal: controller.signal,
         });
+
+        if (controller.signal.aborted) return;
 
         if (res.data?.success && Array.isArray(res.data.data)) {
           const customerOnly = res.data.data.filter(
@@ -202,6 +221,9 @@ function CustomerJourneyContent() {
           setSessions([]);
         }
       } catch (err: any) {
+        if (axios.isCancel(err) || err?.code === "ERR_CANCELED" || err?.name === "CanceledError") {
+          return;
+        }
         console.error("Failed to fetch live sessions:", err);
         const errMsg =
           err?.response?.data?.message ||
@@ -209,16 +231,24 @@ function CustomerJourneyContent() {
           "Could not connect to live customer telemetry stream.";
         setFetchError(errMsg);
       } finally {
-        setLoading(false);
-        setRefreshing(false);
+        if (abortControllerRef.current === controller) {
+          inFlightRef.current = false;
+          setLoading(false);
+          setRefreshing(false);
+        }
       }
     },
     [pagination.page, pagination.limit, minSteps, debouncedSearch, timeRange, startDate, endDate, statusFilter, channelFilter, getAuthHeaders]
   );
 
-  // Fetch live sessions on filter or pagination change
+  // Fetch live sessions on filter or pagination change, aborting on unmount/re-run
   useEffect(() => {
     fetchLiveSessions();
+    return () => {
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+      }
+    };
   }, [fetchLiveSessions]);
 
   // Custom date handlers

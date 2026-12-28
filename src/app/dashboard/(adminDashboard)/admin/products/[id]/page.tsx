@@ -529,7 +529,7 @@ const AdminEditProduct = () => {
                 {renderInputField("Materials", "materials", "text", Box, "#F39C12")}
                 <div className="flex flex-col gap-2">
                   <label className="font-semibold text-navy-blue mb-1 flex items-center gap-1">
-                    Weight (grams)
+                    Weight (kg)
                   </label>
                   <div className="relative">
                     <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-steel-gray">
@@ -1108,10 +1108,10 @@ const AdminEditProduct = () => {
                       </h5>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-navy-blue mb-2">Weight (grams)</label>
+                          <label className="block text-sm font-medium text-navy-blue mb-2">Weight (kg)</label>
                           <input
                             type="number"
-                            placeholder="Weight (grams)"
+                            placeholder="Weight (kg)"
                             value={variant.weight || ''}
                             onChange={(e) => {
                               const newVariants = [...variants];

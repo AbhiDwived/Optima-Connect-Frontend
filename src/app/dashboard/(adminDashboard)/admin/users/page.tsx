@@ -132,6 +132,9 @@ const UserViewPage = () => {
     return headers;
   };
 
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const inFlightRef = useRef<boolean>(false);
+
   const fetchUsers = async (
     isManualRefresh = false,
     pageToFetch = currentPage,
@@ -139,6 +142,13 @@ const UserViewPage = () => {
     currentRole = roleFilter,
     currentSort = sortBy
   ) => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    inFlightRef.current = true;
+
     if (isManualRefresh) {
       setRefreshing(true);
     } else if (users.length === 0) {
@@ -173,8 +183,10 @@ const UserViewPage = () => {
         {
           headers: getAuthHeaders(),
           withCredentials: true,
+          signal: controller.signal,
         }
       );
+      if (controller.signal.aborted) return;
       const data = response.data?.data || [];
       setUsers(data);
       if (response.data?.meta) {
@@ -189,11 +201,17 @@ const UserViewPage = () => {
         toast.success("Users refreshed successfully");
       }
     } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
+      const err = error as { code?: string; name?: string; response?: { data?: { message?: string } } };
+      if (axios.isCancel(error) || err?.code === "ERR_CANCELED" || err?.name === "CanceledError") {
+        return;
+      }
       toast.error(err.response?.data?.message || "Failed to load users");
     } finally {
-      setLoading(false);
-      setRefreshing(false);
+      if (abortControllerRef.current === controller) {
+        inFlightRef.current = false;
+        setLoading(false);
+        setRefreshing(false);
+      }
     }
   };
 
@@ -254,7 +272,7 @@ const UserViewPage = () => {
   useEffect(() => {
     if (!isInitialized || !currentUser || currentUser.role !== "admin") return;
     const interval = setInterval(() => {
-      if (typeof document !== "undefined" && document.visibilityState === "visible") {
+      if (typeof document !== "undefined" && document.visibilityState === "visible" && !inFlightRef.current) {
         fetchUsers(false, currentPage, searchQuery, roleFilter, sortBy);
       }
     }, 30000);

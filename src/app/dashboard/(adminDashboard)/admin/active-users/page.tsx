@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -91,8 +91,20 @@ const ActiveUsersPage = () => {
   const [autoRefresh, setAutoRefresh] = useState<boolean>(true);
   const [selectedUserDetails, setSelectedUserDetails] = useState<ActiveUser | null>(null);
 
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const inFlightRef = useRef<boolean>(false);
+
   const fetchActiveUsers = useCallback(async (isSilent = false) => {
     if (!apiBase) return;
+    if (isSilent && inFlightRef.current) return;
+
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    inFlightRef.current = true;
+
     if (!isSilent) setLoading(true);
     else setRefreshing(true);
 
@@ -113,7 +125,10 @@ const ActiveUsersPage = () => {
       }>(`${apiBase}/users/active-users`, {
         params,
         withCredentials: true,
+        signal: controller.signal,
       });
+
+      if (controller.signal.aborted) return;
 
       if (res.data?.success && res.data?.data) {
         setUsers(res.data.data.users || []);
@@ -121,11 +136,17 @@ const ActiveUsersPage = () => {
           setStats(res.data.data.stats);
         }
       }
-    } catch (err) {
+    } catch (err: any) {
+      if (axios.isCancel(err) || err?.code === "ERR_CANCELED" || err?.name === "CanceledError") {
+        return;
+      }
       console.error("Failed to fetch active users:", err);
     } finally {
-      setLoading(false);
-      setRefreshing(false);
+      if (abortControllerRef.current === controller) {
+        inFlightRef.current = false;
+        setLoading(false);
+        setRefreshing(false);
+      }
     }
   }, [selectedRole, timeWindow]);
 
@@ -136,12 +157,18 @@ const ActiveUsersPage = () => {
       return;
     }
     fetchActiveUsers();
+    return () => {
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+      }
+    };
   }, [fetchActiveUsers, currentUser, isInitialized, router]);
 
   // Auto refresh interval
   useEffect(() => {
     if (!autoRefresh) return;
     const interval = setInterval(() => {
+      if (typeof document !== "undefined" && document.hidden) return;
       fetchActiveUsers(true);
     }, 15000); // 15s auto refresh for live status
 

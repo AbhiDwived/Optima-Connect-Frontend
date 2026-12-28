@@ -14,6 +14,8 @@ interface Category {
   name: string;
   slug: string;
   bannerImage: string;
+  image?: string;
+  parentCategory?: string | null;
   sellerId?: string;
   sellerName?: string;
   createdBy?: string;
@@ -61,7 +63,12 @@ const AdminCategoriesPage = () => {
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/category`);
       const data = await res.json();
-      setCategories(Array.isArray(data.data) ? data.data : []);
+      const raw: Category[] = Array.isArray(data.data) ? data.data : [];
+      const byId = new Map(raw.map((c) => [String(c._id), c]));
+      const mainOnly = raw.filter(
+        (c) => !c.parentCategory || !byId.has(String(c.parentCategory))
+      );
+      setCategories(mainOnly);
     } catch (error) {
 
       setCategories([]);
@@ -377,20 +384,22 @@ const AdminCategoriesPage = () => {
       </div>
 
       <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md w-full">
-        <h2 className="text-lg font-semibold mb-4">All Seller Categories ({filteredCategories.length})</h2>
+        <h2 className="text-lg font-semibold mb-4">All Main Categories ({filteredCategories.length})</h2>
         {filteredCategories.length === 0 ? (
           <p className="text-gray-500 text-center py-8">No categories found.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4">
-            {filteredCategories.map((category) => (
+            {filteredCategories.map((category) => {
+              const imgSrc = category.bannerImage || category.image;
+              return (
               <div key={category._id} className="border rounded-lg p-4 hover:shadow-md transition">
-                <div className="relative w-full h-32 bg-gray-200 rounded-md mb-3 overflow-hidden">
-                  {category.bannerImage && (
+                <div className="relative w-full h-32 bg-gray-100 rounded-md mb-3 overflow-hidden">
+                  {imgSrc && (
                     <Image
-                      src={category.bannerImage}
+                      src={imgSrc}
                       alt={category.name}
                       fill
-                      className="object-cover"
+                      className="object-contain p-1"
                       unoptimized
                     />
                   )}
@@ -488,7 +497,8 @@ const AdminCategoriesPage = () => {
                   </div>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

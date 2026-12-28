@@ -24,6 +24,7 @@ import {
   X,
   ExternalLink,
   Download,
+  Layers,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import QuotationDocument from '@/app/(commonLayout)/components/ui/QuotationDocument';
@@ -252,7 +253,7 @@ function QuotationsPage() {
             WhatsApp sharing.
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => fetchQuotations()}
             className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
@@ -260,6 +261,18 @@ function QuotationsPage() {
           >
             <RotateCcw className="h-4 w-4" /> Refresh
           </button>
+          <Link
+            href="/dashboard/admin/bulk-quotations"
+            className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-sm font-semibold text-indigo-700 shadow-sm hover:bg-indigo-100"
+          >
+            <Layers className="h-4 w-4" /> Bulk Quotations
+          </Link>
+          <Link
+            href="/dashboard/admin/bulk-quotations/create"
+            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+          >
+            <Plus className="h-4 w-4" /> New Bulk Quotation
+          </Link>
           <Link
             href="/dashboard/admin/quotations/create"
             className="inline-flex items-center gap-2 rounded-lg bg-[#F6550C] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#d94806]"

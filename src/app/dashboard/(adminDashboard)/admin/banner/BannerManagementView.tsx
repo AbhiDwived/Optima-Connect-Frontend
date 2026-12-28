@@ -26,6 +26,7 @@ export function BannerManagementView() {
     title: "",
     subtitle: "",
     imageUrl: "",
+    bannerUrl: "",
     buttonText: "",
     buttonLink: "",
     titleColor: "#000000",
@@ -191,6 +192,19 @@ export function BannerManagementView() {
     try {
       let imageUrl = formData.imageUrl || "";
 
+      if (activeTab === BannerType.HOMEPAGE_HERO) {
+        if (!selectedFile && !imageUrl) {
+          toast.error("Banner image is required");
+          setUploading(false);
+          return;
+        }
+        if (!formData.bannerUrl?.trim()) {
+          toast.error("Banner URL is required");
+          setUploading(false);
+          return;
+        }
+      }
+
       if (selectedFile) {
         imageUrl = await uploadImage(selectedFile);
         if (!imageUrl) {
@@ -204,6 +218,7 @@ export function BannerManagementView() {
         subtitle: formData.subtitle?.trim() || '',
         buttonText: formData.buttonText?.trim() || '',
         buttonLink: formData.buttonLink?.trim() || '',
+        bannerUrl: formData.bannerUrl?.trim() || '',
         imageUrl,
         type: activeTab,
         titleColor: formData.titleColor || '#000000',
@@ -309,6 +324,7 @@ export function BannerManagementView() {
       title: "",
       subtitle: "",
       imageUrl: "",
+      bannerUrl: "",
       buttonText: "",
       buttonLink: "",
       titleColor: "#000000",
@@ -339,6 +355,7 @@ export function BannerManagementView() {
       title: banner.title,
       subtitle: banner.subtitle || "",
       imageUrl: banner.imageUrl,
+      bannerUrl: banner.bannerUrl || "",
       buttonText: banner.buttonText || "",
       buttonLink: banner.buttonLink || "",
       titleColor: banner.titleColor || "#000000",
