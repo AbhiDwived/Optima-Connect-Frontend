@@ -9,8 +9,6 @@ import {
   Activity,
   Footprints,
   Store,
-  UserCheck,
-  ShieldCheck,
   Package,
   Archive,
   Link2,
@@ -28,7 +26,6 @@ import {
   Mail,
   IndianRupee,
   TrendingUp,
-  CreditCard,
   Percent,
   BadgeCheck,
   TicketPercent,
@@ -94,27 +91,6 @@ const NAV_SECTIONS: NavSection[] = [
         href: "/dashboard/admin/customer-journey",
         icon: Footprints,
         badge: { text: "Live", variant: "solid" },
-      },
-    ],
-  },
-  {
-    title: "Seller Management",
-    items: [
-      {
-        label: "Sellers",
-        href: "/dashboard/admin/sellers",
-        icon: Store,
-        aliases: ["/dashboard/admin/seller-management"],
-      },
-      {
-        label: "Seller Requests",
-        href: "/dashboard/admin/sellerrequest",
-        icon: UserCheck,
-      },
-      {
-        label: "Seller Validity",
-        href: "/dashboard/admin/seller-validtill",
-        icon: ShieldCheck,
       },
     ],
   },
@@ -250,11 +226,6 @@ const NAV_SECTIONS: NavSection[] = [
         label: "Purchase Orders",
         href: "/dashboard/admin/purchase",
         icon: Receipt,
-      },
-      {
-        label: "Seller Withdrawals",
-        href: "/dashboard/admin/withdrawals",
-        icon: CreditCard,
       },
       {
         label: "Commission Management",
